@@ -135,6 +135,16 @@ Melina's "Cherry Red" design. Source: `design-sources/royal-luxury/`. Code: `src
 - **Motion.** No animation library: one IntersectionObserver marks reveal targets and CSS animates them. Parallax
   and the timeline's draw-on use CSS scroll-driven animations where supported. Everything respects
   `prefers-reduced-motion` (the intro then skips the video, which is never downloaded).
+- **Hero lace.** `scripts/design-assets/hero-lace.mjs` splits the hero composite (`hero.webp`) into a lace-free paper
+  plate (`hero-paper.webp`, deckle-edged, emboss slightly deepened), the two lace bands (`hero-lace-top/bottom.webp`)
+  and colour-free maps in `hero-lace/`: a stitch order (geodesic distance along the lace, so the reveal follows the
+  embroidery's curves and each medallion blooms from its heart) and a sheen mask (lit thread only). It also writes
+  `hero-lace.generated.ts` (band boxes). Paper + lace recompose the composite exactly. Re-run it, then
+  `colourway.mjs`, if `hero.webp` changes. In the page, `hero/HeroLace.tsx` server-renders the finished lace;
+  `hero/LaceStitch.tsx` (a ~2.5s WebGL pass, then the canvas and its context are dropped) stitches it in on first
+  view. Without JS, with reduced motion or without WebGL the lace is simply there (or fades in). Afterwards only CSS
+  transform/opacity runs: light along the threads, medallions breathing a fraction of a degree, a few motes, a slow
+  light across the paper.
 - **Intro video.** Paused on a poster image; buffering starts on intent (hover, focus, touch) and playback on tap.
 - **Animated pearls (countdown).** `design-sources/royal-luxury/pearls_animated.mp4` was made on a cream background
   with no transparency, so the pipeline keys it (`scripts/design-assets/keyed-video.mjs`): one clean matte from the

@@ -27,7 +27,7 @@ const SOURCE = path.join(PUBLIC, colourways["cherry-red"].base);
 /** Belong to the colourway's own envelope video, delivered by the designer. */
 const NOT_RECOLOURED = new Set(["intro-poster.webp"]);
 /** Same encoder settings as royal-luxury-v2.mjs. */
-const QUALITY = { "hero.webp": 88, default: 90 };
+const QUALITY = { "hero.webp": 88, "hero-paper.webp": 88, default: 90 };
 
 const files = [
   ...readdirSync(SOURCE).filter((f) => f.endsWith(".webp") && !NOT_RECOLOURED.has(f)),

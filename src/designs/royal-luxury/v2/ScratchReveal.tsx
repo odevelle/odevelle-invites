@@ -8,8 +8,11 @@ import { box, sizesFor } from "./psd";
  * "Scratch to reveal" inside the oval frame. The cover is painted from the
  * frame's own grey opening plus the PSD's lettering, so before scratching it
  * looks exactly like the design. Scratching erases it (destination-out);
- * past half cleared, the rest dissolves. Keyboard and screen reader users get
- * a reveal button. With several gallery photos, they then cross-fade.
+ * once a fifth is cleared, the rest dissolves and the photos show. Keyboard and screen reader users get
+ * a reveal button. With several gallery photos, they then play as a
+ * slideshow: each shows for about two seconds, then the next fades in over
+ * it (the previous one stays fully visible underneath, so the frame never
+ * dims mid-fade). It pauses while off screen or in a background tab.
  */
 
 type Photo = { src: string; alt: string; width?: number; height?: number };
@@ -27,15 +30,18 @@ type Props = {
 
 type State = "covered" | "ready" | "revealing" | "revealed";
 
-const REVEAL_AT = 0.5;
-const CYCLE_MS = 4500;
+/** Share of the oval scratched away before the rest dissolves on its own. */
+const REVEAL_AT = 0.2;
+/** One photo's turn: ~2 s fully shown + the 1 s fade in of the next (CSS, .rl2-scratch__photo). */
+const CYCLE_MS = 3000;
 
 export function ScratchReveal({ frameSrc, frame, opening, photos, fallback, fontFamily }: Props) {
   const { cx, cy, rx, ry } = opening;
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<State>("covered");
-  const [index, setIndex] = useState(0);
+  // The photo showing, and the one fading out beneath it (held fully visible).
+  const [{ index, previous }, setSlide] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null });
   const strokes = useRef(0);
   const last = useRef<{ x: number; y: number } | null>(null);
 
@@ -91,11 +97,21 @@ export function ScratchReveal({ frameSrc, frame, opening, photos, fallback, font
     window.setTimeout(() => setState("revealed"), 1100);
   }, []);
 
-  // Cross-fade through the gallery once revealed.
+  // The slideshow, once revealed: advances only while the frame is on screen and the tab visible.
   useEffect(() => {
-    if (state !== "revealed" || photos.length < 2) return;
-    const id = window.setInterval(() => !document.hidden && setIndex((i) => (i + 1) % photos.length), CYCLE_MS);
-    return () => window.clearInterval(id);
+    const wrap = wrapRef.current;
+    if (state !== "revealed" || photos.length < 2 || !wrap) return;
+    let onScreen = true;
+    const io = new IntersectionObserver(([entry]) => (onScreen = entry.isIntersecting));
+    io.observe(wrap);
+    const id = window.setInterval(() => {
+      if (!onScreen || document.hidden) return;
+      setSlide(({ index: i }) => ({ index: (i + 1) % photos.length, previous: i }));
+    }, CYCLE_MS);
+    return () => {
+      window.clearInterval(id);
+      io.disconnect();
+    };
   }, [state, photos.length]);
 
   const point = (e: ReactPointerEvent<HTMLCanvasElement>) => {
@@ -117,7 +133,13 @@ export function ScratchReveal({ frameSrc, frame, opening, photos, fallback, font
     ctx.lineTo(to.x + 0.01, to.y);
     ctx.stroke();
     ctx.globalCompositeOperation = "source-over";
-    if (++strokes.current % 10 === 0 && cleared(canvas) > REVEAL_AT) reveal();
+    if (++strokes.current % 6 === 0) checkCleared();
+  };
+
+  /** Reveal once enough is scratched (checked every few strokes and when the finger lifts). */
+  const checkCleared = () => {
+    const canvas = canvasRef.current;
+    if (canvas && strokes.current > 0 && cleared(canvas) >= REVEAL_AT) reveal();
   };
 
   const interactive = state === "ready";
@@ -135,6 +157,7 @@ export function ScratchReveal({ frameSrc, frame, opening, photos, fallback, font
               sizes={sizesFor(2 * rx)}
               className="rl2-scratch__photo"
               data-active={i === index ? "" : undefined}
+              data-previous={i === previous && i !== index ? "" : undefined}
             />
           ))
         ) : (
@@ -167,7 +190,10 @@ export function ScratchReveal({ frameSrc, frame, opening, photos, fallback, font
               scratch(last.current, p);
               last.current = p;
             }}
-            onPointerUp={() => (last.current = null)}
+            onPointerUp={() => {
+              last.current = null;
+              if (interactive) checkCleared();
+            }}
             onPointerCancel={() => (last.current = null)}
           />
           <button type="button" className="rl2-scratch__key" onClick={reveal} disabled={state === "revealing"}>

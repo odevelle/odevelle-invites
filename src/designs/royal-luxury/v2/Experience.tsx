@@ -1,13 +1,15 @@
 "use client";
 
-import { type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { IntroductionScreen, type IntroductionProps } from "./intro/IntroductionScreen";
+import { useReveal } from "./reveal";
 
 /*
  * The client shell around the (server-rendered) invitation:
  *  - the envelope intro overlay, if the invitation uses it;
- *  - scroll reveals: one IntersectionObserver marks `[data-reveal]` elements
- *    and `[data-reveal-group]` containers as shown; CSS does the animating;
+ *  - scroll reveals (reveal.ts): each `[data-reveal]` element or
+ *    `[data-reveal-group]` is marked shown once it is properly on screen; CSS
+ *    does the animating;
  *  - background music, started by the tap that opens the envelope.
  *
  * While the intro covers the page, the invitation behind it is inert; once it
@@ -91,29 +93,4 @@ export function Experience({
       )}
     </div>
   );
-}
-
-/**
- * Marks reveal targets as shown when they scroll into view. Standalone
- * `[data-reveal]` elements trigger on their own; inside a
- * `[data-reveal-group]` the group triggers and children stagger via CSS.
- */
-function useReveal(rootRef: RefObject<HTMLElement | null>, enabled: boolean) {
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!enabled || !root) return;
-    const targets = root.querySelectorAll<HTMLElement>("[data-reveal-group], [data-reveal]:not([data-reveal-group] [data-reveal])");
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-shown", "");
-          io.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -9% 0px" },
-    );
-    targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
-  }, [rootRef, enabled]);
 }

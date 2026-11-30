@@ -38,7 +38,7 @@ export type GroundColours = {
   intro1: string;
   intro2: string;
   intro3: string;
-  /** Text shadow and the Skip button behind the intro. */
+  /** Text shadow behind the intro's tap hint. */
   introShade: string;
 };
 

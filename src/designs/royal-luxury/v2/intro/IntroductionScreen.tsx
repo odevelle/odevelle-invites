@@ -7,11 +7,12 @@ import type { Asset } from "../assets";
 /*
  * The opening: the envelope video, paused on its first frame (a small poster
  * image; no video data is fetched yet). Intent to tap (hover, focus, touch)
- * starts buffering; a tap breaks the seal with a burst of pearl light and plays
- * the envelope opening. As the flaps part, shimmering pearl light fills the
- * opening (the video's plain white paper is never seen): the video is cut
- * there, the glow flares, and the overlay dissolves into the invitation
- * rendered underneath.
+ * starts buffering; a tap breaks the seal: the ring around it opens into a
+ * bloom of pearl light that settles before the flaps move (during the video's
+ * still first second); then the envelope opening plays untouched. Only
+ * once both flaps have swung fully clear does pearl light rise over the open
+ * paper: the glow shimmers, flares, and the overlay dissolves into the
+ * invitation rendered underneath.
  *
  * Reduced motion: the tap skips the video and fades straight in.
  */
@@ -35,13 +36,23 @@ type Props = IntroductionProps & {
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Video time at which we cut to the invitation: the flaps have parted and the frame is all pearl light. */
-const CUT_AT = 3.1;
-/** The flaps begin to part (white paper would show) just after this; the pearl is full by PEARL_FULL. */
-const PEARL_FROM = 1.15;
-const PEARL_FULL = 1.6;
+/*
+ * The video's timeline (4.5 s): the flaps start to part at ~1.4 s, the left
+ * flap is clear by ~2.3 s, the right flap by ~3.3 s, then plain paper to the end.
+ * No light touches the opening itself: it all happens on the open paper.
+ */
+/** Both flaps have swung fully clear: pearl light may begin. */
+const OPEN_AT = 3.35;
+/** The pearl tint is full (a soft, quick rise so the paper never flashes white). */
+const PEARL_FULL = 3.75;
+/** The shimmer (flare, nacre, dust) is full. */
+const GLOW_FULL = 4.2;
+/** Cut to the invitation, a moment after the glow peaks (the video ends at 4.5 s). */
+const CUT_AT = 4.3;
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+/** Ease in and out, so the light swells and settles rather than switching on. */
+const smooth = (v: number) => v * v * (3 - 2 * v);
 const FADE_MS = 1300;
 
 export function IntroductionScreen({ videoSrc, poster, seal, hostsLine, onOpen, onReveal }: Props) {
@@ -85,11 +96,12 @@ export function IntroductionScreen({ videoSrc, poster, seal, hostsLine, onOpen, 
       return;
     }
     warm();
+    // From the very start: the video's still first second is the seal's moment of light.
     v.play().catch(leave);
   }, [phase, onOpen, warm, leave]);
 
-  // Pearl light, locked to the video's own clock (not wall time), so no white
-  // paper can show even if playback stutters. Runs only while the video plays.
+  // Pearl light, locked to the video's own clock (not wall time), so it can
+  // never start over a moving flap even if playback stutters. Runs only while the video plays.
   useEffect(() => {
     if (phase !== "opening") return;
     const v = videoRef.current;
@@ -99,8 +111,10 @@ export function IntroductionScreen({ videoSrc, poster, seal, hostsLine, onOpen, 
     let vfc = 0;
     const paint = () => {
       const t = v.currentTime;
-      stage.style.setProperty("--pearl", String(clamp01((t - PEARL_FROM) / (PEARL_FULL - PEARL_FROM))));
-      stage.style.setProperty("--glow", String(clamp01((t - PEARL_FROM - 0.1) / (CUT_AT - PEARL_FROM - 0.1))));
+      stage.style.setProperty("--pearl", String(smooth(clamp01((t - OPEN_AT) / (PEARL_FULL - OPEN_AT)))));
+      stage.style.setProperty("--glow", String(smooth(clamp01((t - OPEN_AT) / (GLOW_FULL - OPEN_AT)))));
+      // Cut on the exact frame: "timeupdate" only fires ~4 times a second.
+      if (t >= CUT_AT) leave();
     };
     const onFrame = () => {
       paint();
@@ -116,9 +130,9 @@ export function IntroductionScreen({ videoSrc, poster, seal, hostsLine, onOpen, 
       if (vfc) v.cancelVideoFrameCallback(vfc);
       cancelAnimationFrame(raf);
     };
-  }, [phase]);
+  }, [phase, leave]);
 
-  // Fade out as the envelope finishes; never strand the guest if the video stalls.
+  // Fallbacks for the cut (no frame callbacks, a stall, an error): never strand the guest.
   useEffect(() => {
     if (phase !== "opening") return;
     const v = videoRef.current;
@@ -176,7 +190,6 @@ export function IntroductionScreen({ videoSrc, poster, seal, hostsLine, onOpen, 
         <span aria-hidden="true" className="rl2-intro__flare" />
         <span aria-hidden="true" className="rl2-intro__nacre" />
         <span aria-hidden="true" className="rl2-intro__dust" />
-        <span aria-hidden="true" className="rl2-intro__glint" />
         <span aria-hidden="true" className="rl2-intro__wash" />
         <span aria-hidden="true" className="rl2-intro__halo" />
         <span aria-hidden="true" className="rl2-intro__bloom" />
@@ -194,11 +207,6 @@ export function IntroductionScreen({ videoSrc, poster, seal, hostsLine, onOpen, 
             Tap the seal to open
           </span>
         </button>
-        {phase === "opening" && (
-          <button type="button" className="rl2-intro__skip" onClick={leave}>
-            Skip
-          </button>
-        )}
       </div>
     </div>
   );

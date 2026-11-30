@@ -100,6 +100,12 @@ export function dottedDate(inv: InvitationView): string | undefined {
   return inv.date?.compact.split(/\D+/).filter(Boolean).join(" . ");
 }
 
+/** The hero's venue line: the ceremony's venue, else the first venue given. */
+export function heroVenue(inv: InvitationView): string | undefined {
+  const withVenue = inv.events.filter((e) => e.venueName);
+  return (withVenue.find((e) => CEREMONY_KINDS.includes(e.kind)) ?? withVenue[0])?.venueName;
+}
+
 /* ------------------------------------------------------------- calendar */
 
 const icsText = (s: string) => s.replace(/[\\;,]/g, (c) => `\\${c}`).replace(/\r?\n/g, "\\n");
