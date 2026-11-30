@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { submitRsvpAction } from "@/invitation/rsvp/actions";
 import { RSVP_FIELDS, type RsvpFormState } from "@/invitation/rsvp/types";
 import type { RsvpView } from "@/invitation/view";
@@ -27,9 +27,11 @@ type Props = {
   hostsLine: string;
   rsvp: RsvpView;
   classes?: Partial<RsvpFormClasses>;
+  /** Optional decoration shown above the thank-you (e.g. a wax seal); purely visual. */
+  seal?: ReactNode;
 };
 
-export function RsvpForm({ slug, hostsLine, rsvp, classes }: Props) {
+export function RsvpForm({ slug, hostsLine, rsvp, classes, seal }: Props) {
   const c = resolveRsvpClasses(classes);
   const [action] = useState(() => submitRsvpAction.bind(null, slug));
   const [state, formAction, pending] = useActionState(action, idle);
@@ -58,6 +60,7 @@ export function RsvpForm({ slug, hostsLine, rsvp, classes }: Props) {
         attending={state.attending}
         hostsLine={hostsLine}
         c={c}
+        seal={seal}
         onAgain={() => {
           setDismissed(state);
           setRound((r) => r + 1);

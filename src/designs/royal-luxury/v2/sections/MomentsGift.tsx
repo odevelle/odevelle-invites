@@ -1,6 +1,7 @@
 import type { MediaView } from "@/invitation/view";
 import { type Artwork, ovalOpening } from "../assets";
 import { ScratchReveal } from "../ScratchReveal";
+import { MomentsPearls } from "./MomentsPearls";
 import { Art, box, centred, delay, u } from "../psd";
 
 /*
@@ -37,8 +38,8 @@ export function MomentsGift({ photos, isGallery, names, date, fontFamily, art }:
             Our Moments
           </h2>
           <div className="rl2-drift rl2-drift--float rl2-fill" aria-hidden="true">
-            <Art asset={art.a4.pearlsLeft} y={art.a4.pearlsLeft.y} data-reveal="fade" style={delay(300)} className="rl2-z2" />
-            <Art asset={art.a4.pearlsRight} y={art.a4.pearlsRight.y} data-reveal="fade" style={delay(450)} className="rl2-z2" />
+            <MomentsPearls asset={art.a4.pearlsLeft} side="left" ms={300} />
+            <MomentsPearls asset={art.a4.pearlsRight} side="right" ms={450} />
           </div>
           <Art asset={art.a4.bouquetLeft} y={art.a4.bouquetLeft.y} data-reveal="from-left" style={delay(400)} className="rl2-z3" />
           <Art asset={art.a4.bouquetRight} y={art.a4.bouquetRight.y} data-reveal="from-right" style={delay(550)} className="rl2-z3" />
@@ -56,7 +57,8 @@ export function MomentsGift({ photos, isGallery, names, date, fontFamily, art }:
         </div>
 
         <div className="rl2-fill" data-section="gift" data-reveal-group>
-          <Art asset={art.a4.velvet} y={art.a4.velvet.y} data-reveal="fade" className="rl2-z1" />
+          {/* The velvet is simply there; only the lace card, its shadow and the words animate in. */}
+          <Art asset={art.a4.velvet} y={art.a4.velvet.y} className="rl2-z1" />
           <div aria-hidden="true" className="rl2-gift__shadow rl2-z3" data-reveal="fade" style={{ ...box(-15, 2012, 750, 56), ...delay(900) }} />
           <Art asset={art.a4.envelope} y={art.a4.envelope.y} data-reveal="rise-slow" style={delay(150)} className="rl2-z4" />
           <h2 className="rl2-script rl2-ink rl2-gift__title rl2-z5" data-reveal="write" style={{ ...centred(359.5, 1233, 320), ...delay(650) }}>

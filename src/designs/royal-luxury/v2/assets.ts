@@ -130,4 +130,7 @@ export function artworkFor(key: ColourwayKey): Artwork {
 }
 
 /** The oval frame's opening (artboard 04), where the scratch card sits. */
+/** The theme's own music, for invitations that include music but haven't chosen a track. Shared by every colourway. */
+export const themeMusic = { src: "/designs/royal-luxury/v2/royal-music.mp3", type: "audio/mpeg" } as const;
+
 export const ovalOpening = { cx: 369.5, cy: 546.5, rx: 152, ry: 199 } as const;

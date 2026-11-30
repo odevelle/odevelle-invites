@@ -1,10 +1,9 @@
 import type { CSSProperties } from "react";
 import type { RsvpView } from "@/invitation/view";
-import { RsvpForm } from "../../../shared/rsvp/RsvpForm";
-import type { RsvpFormClasses } from "../../../shared/rsvp/parts";
 import type { Artwork } from "../assets";
 import { capsFont } from "../fonts";
 import { Amp, Art, centred, delay, u } from "../psd";
+import { RsvpCard } from "./RsvpCard";
 
 /*
  * RSVP (artboard 04, y 2010–3135) and the veiled finale (y 3135–4035).
@@ -44,21 +43,7 @@ export function Rsvp({ note, closing, art, form }: { note?: string; closing?: st
       <div className="rl2-col" style={{ minHeight: u(FINALE_TOP - BODY_TOP) }}>
         <div className="rl2-rsvp__body" data-reveal-group>
           {form ? (
-            <div className="rl2-rsvp-card" data-reveal="rise" style={delay(150)}>
-              <header className="rl2-rsvp-card__head">
-                <div className="rl2-rsvp-card__crest" aria-hidden="true">
-                  <span className="rl2-rsvp-card__rule" />
-                  <span className="rl2-rsvp-card__initials">{initials(form.hostsLine)}</span>
-                  <span className="rl2-rsvp-card__rule" />
-                </div>
-                <p className="rl2-rsvp-card__title">Kindly RSVP</p>
-                <span className="rl2-rsvp-card__divider" aria-hidden="true" />
-                <p className="rl2-rsvp-card__lede">Please let us know if you’ll be joining us</p>
-                {note && <p className="rl2-rsvp-card__note">{note}</p>}
-              </header>
-              <RsvpForm slug={form.slug} hostsLine={form.hostsLine} rsvp={form.rsvp} classes={formClasses} />
-              <p className="rl2-rsvp-card__foot">Thank you for responding</p>
-            </div>
+            <RsvpCard slug={form.slug} hostsLine={form.hostsLine} rsvp={form.rsvp} note={note} />
           ) : (
             <>
               {note && (
@@ -81,37 +66,6 @@ export function Rsvp({ note, closing, art, form }: { note?: string; closing?: st
     </section>
   );
 }
-
-/** "Rafael & Isabel" → "R & I": the card's monogram. */
-const initials = (hostsLine: string) =>
-  hostsLine
-    .split(/\s*(?:&|,| and )\s*/)
-    .filter(Boolean)
-    .map((name) => [...name.trim()][0]?.toUpperCase() ?? "")
-    .join(" & ");
-
-/** The shared form, in this theme's own classes (theme.css, "rsvp form"). */
-const formClasses: Partial<RsvpFormClasses> = {
-  form: "rl2-form",
-  field: "rl2-form__field",
-  label: "rl2-form__label",
-  hint: "rl2-form__hint",
-  input: "rl2-form__input",
-  textarea: "rl2-form__input rl2-form__textarea",
-  select: "rl2-form__input rl2-form__select",
-  group: "rl2-form__group",
-  legend: "rl2-form__label rl2-form__legend",
-  choices: "rl2-form__choices",
-  choice: "rl2-form__choice",
-  choiceInput: "rl2-form__choice-input",
-  error: "rl2-form__error",
-  alert: "rl2-form__alert",
-  privacy: "rl2-form__privacy",
-  submit: "rl2-form__submit",
-  status: "rl2-form__status",
-  statusTitle: "rl2-form__status-title",
-  again: "rl2-form__again",
-};
 
 export function Finale({ hosts, date, art }: { hosts: string[]; date?: string; art: Artwork }) {
   const line = hosts.length === 2 ? `${hosts[0]} & ${hosts[1]}` : hosts.join(", ");

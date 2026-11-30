@@ -1,6 +1,6 @@
 import type { ThemeProps } from "../../theme";
 import { appearanceVars } from "../../shared/appearance";
-import { artworkFor } from "./assets";
+import { artworkFor, themeMusic } from "./assets";
 import { royalLuxuryV2 } from "./definition";
 import { Experience } from "./Experience";
 import { fontFamilies, serifFont } from "./fonts";
@@ -35,7 +35,7 @@ export default function RoyalLuxuryTheme({ invitation, options, appearance, feat
     <div className="rl2-root" style={{ ...appearanceVars(appearance, fontFamilies), ...art.style }}>
       <Experience
         intro={o.intro === "envelope-video" && art.intro ? { videoSrc: art.intro.video, poster: art.intro.poster, seal: art.intro.seal, hostsLine: invitation.hostsLine } : undefined}
-        audio={features.music && media.audio ? { src: media.audio.url, type: media.audio.mimeType } : undefined}
+        audio={features.music ? (media.audio ? { src: media.audio.url, type: media.audio.mimeType } : themeMusic) : undefined}
       >
         <main className="rl2">
           <Hero invitation={invitation} art={art} />
