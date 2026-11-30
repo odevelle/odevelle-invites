@@ -417,14 +417,14 @@ const rafaelIsabelRecord = {
   designId: "royal-luxury",
   designVersion: 2,
   locale: "en-GB",
-  timeZone: "Asia/Kolkata",
-  primaryDate: "2027-12-10",
+  timeZone: "Europe/Madrid",
+  primaryDate: "2027-03-16",
   content: {
     hosts: [
       { displayName: "Rafael", parents: ["Mr Anthony Fernandes", "Mrs Maria Fernandes"] },
       { displayName: "Isabel", parents: ["Mr Joseph D’Souza", "Mrs Clara D’Souza"] },
     ],
-    rsvpNote: "Kindly reply by 10 November 2027",
+    rsvpNote: "Kindly reply by 16 February 2027",
     closingMessage: "With love and gratitude, we look forward to celebrating with you.",
   },
   appearance: {
@@ -437,15 +437,17 @@ const rafaelIsabelRecord = {
   features: {},
   publishedAt: "2026-11-26T12:00:00+00:00",
   events: [
-    { id: "65ac96b9-d84e-40ac-ac14-e77d53a15e47", kind: "welcome", title: "Guests to arrive", startsAt: "2027-12-10T14:45:00+05:30", endsAt: null, venueName: null, address: null, latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: false, sortOrder: 0 },
-    { id: "c41f731e-7cdd-45d8-a703-a6ccf8606adf", kind: "ceremony", title: "Ceremony commences", startsAt: "2027-12-10T15:00:00+05:30", endsAt: "2027-12-10T16:30:00+05:30", venueName: "Our Lady of Grace Church", address: "Panjim, Goa", latitude: 15.4989, longitude: 73.8278, mapUrl: null, dressCode: "Formal attire", notes: null, rsvpEnabled: true, sortOrder: 1 },
-    { id: "1355a59c-8b58-4fbe-85e0-005a15442a22", kind: "reception", title: "Cocktail hour & dinner", startsAt: "2027-12-10T17:00:00+05:30", endsAt: "2027-12-10T18:00:00+05:30", venueName: "Villa Bougainvillea", address: "Candolim, Goa", latitude: 15.5167, longitude: 73.7619, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: true, sortOrder: 2 },
-    { id: "a9b3575a-53d5-4559-9408-b004168e50fb", kind: "party", title: "Reception & dancing", startsAt: "2027-12-10T18:00:00+05:30", endsAt: "2027-12-10T20:00:00+05:30", venueName: "Villa Bougainvillea", address: "Candolim, Goa", latitude: 15.5167, longitude: 73.7619, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: false, sortOrder: 3 },
-    { id: "dd9581b7-2089-4552-93c3-1a743699169b", kind: "other", title: "Last dance", startsAt: "2027-12-10T20:00:00+05:30", endsAt: null, venueName: "Villa Bougainvillea", address: null, latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: false, sortOrder: 4 },
+    { id: "65ac96b9-d84e-40ac-ac14-e77d53a15e47", kind: "welcome", title: "Guests to arrive", startsAt: "2027-03-16T14:45:00+01:00", endsAt: null, venueName: null, address: null, latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: false, sortOrder: 0 },
+    { id: "c41f731e-7cdd-45d8-a703-a6ccf8606adf", kind: "ceremony", title: "Ceremony commences", startsAt: "2027-03-16T15:00:00+01:00", endsAt: "2027-03-16T16:30:00+01:00", venueName: "Iglesia de Santa Ana", address: "Triana, Sevilla", latitude: 37.3836, longitude: -6.0027, mapUrl: null, dressCode: "Formal attire", notes: null, rsvpEnabled: true, sortOrder: 1 },
+    { id: "1355a59c-8b58-4fbe-85e0-005a15442a22", kind: "reception", title: "Cocktail hour & dinner", startsAt: "2027-03-16T17:00:00+01:00", endsAt: "2027-03-16T18:00:00+01:00", venueName: "Hacienda Las Buganvillas", address: "Dos Hermanas, Sevilla", latitude: 37.2830, longitude: -5.9208, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: true, sortOrder: 2 },
+    { id: "a9b3575a-53d5-4559-9408-b004168e50fb", kind: "party", title: "Reception & dancing", startsAt: "2027-03-16T18:00:00+01:00", endsAt: "2027-03-16T20:00:00+01:00", venueName: "Hacienda Las Buganvillas", address: "Dos Hermanas, Sevilla", latitude: 37.2830, longitude: -5.9208, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: false, sortOrder: 3 },
+    { id: "dd9581b7-2089-4552-93c3-1a743699169b", kind: "other", title: "Last dance", startsAt: "2027-03-16T20:00:00+01:00", endsAt: null, venueName: "Hacienda Las Buganvillas", address: null, latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: null, rsvpEnabled: false, sortOrder: 4 },
   ],
   media: [
-    { id: "5013d575-3d7f-48f2-8359-824e14b986e4", kind: "gallery", path: "c5fc827d-5b16-4778-9d3e-6f8bb2f7ed03/gallery/r1.webp", mimeType: "image/webp", width: 1200, height: 1560, durationMs: null, alt: "Rafael and Isabel at sunset in Fontainhas", blurDataUrl: null, sortOrder: 0 },
-    { id: "384f1819-779b-45b4-8da5-9e9b3161d3f5", kind: "gallery", path: "c5fc827d-5b16-4778-9d3e-6f8bb2f7ed03/gallery/r2.webp", mimeType: "image/webp", width: 1200, height: 1560, durationMs: null, alt: "The proposal on Miramar beach", blurDataUrl: null, sortOrder: 1 },
+    { id: "5013d575-3d7f-48f2-8359-824e14b986e4", kind: "gallery", path: "c5fc827d-5b16-4778-9d3e-6f8bb2f7ed03/gallery/moment-1.webp", mimeType: "image/webp", width: 960, height: 1280, durationMs: null, alt: "Rafael and Isabel close together among the pines", blurDataUrl: null, sortOrder: 0 },
+    { id: "384f1819-779b-45b4-8da5-9e9b3161d3f5", kind: "gallery", path: "c5fc827d-5b16-4778-9d3e-6f8bb2f7ed03/gallery/moment-2.webp", mimeType: "image/webp", width: 960, height: 1280, durationMs: null, alt: "Rafael holding Isabel from behind as she smiles", blurDataUrl: null, sortOrder: 1 },
+    { id: "4c51523e-5717-411a-9c05-1d34402f8db2", kind: "gallery", path: "c5fc827d-5b16-4778-9d3e-6f8bb2f7ed03/gallery/moment-3.webp", mimeType: "image/webp", width: 960, height: 1200, durationMs: null, alt: "Rafael and Isabel walking hand in hand through the woods", blurDataUrl: null, sortOrder: 2 },
+    { id: "0f3c41b3-34de-42a8-ac5b-5c0b9a6e6231", kind: "gallery", path: "c5fc827d-5b16-4778-9d3e-6f8bb2f7ed03/gallery/moment-4.webp", mimeType: "image/webp", width: 960, height: 1200, durationMs: null, alt: "Rafael and Isabel in a close embrace in the forest", blurDataUrl: null, sortOrder: 3 },
   ],
 } as const;
 
@@ -467,11 +469,11 @@ const royalLuxuryReferenceRecord = {
     ],
   },
   events: [
-    { ...rafaelIsabelRecord.events[0], title: "Guest to arrive", startsAt: "2026-12-10T14:45:00+05:30" },
-    { ...rafaelIsabelRecord.events[1], startsAt: "2026-12-10T15:00:00+05:30", endsAt: "2026-12-10T16:30:00+05:30", venueName: "Church Name", address: "Place of the Church" },
-    { ...rafaelIsabelRecord.events[2], startsAt: "2026-12-10T17:00:00+05:30", endsAt: "2026-12-10T18:00:00+05:30", venueName: "Reception Name", address: "Place of the Reception" },
-    { ...rafaelIsabelRecord.events[3], startsAt: "2026-12-10T18:00:00+05:30", endsAt: "2026-12-10T20:00:00+05:30", venueName: "Reception Name", address: "Place of the Reception" },
-    { ...rafaelIsabelRecord.events[4], startsAt: "2026-12-10T20:00:00+05:30", venueName: "Reception Name" },
+    { ...rafaelIsabelRecord.events[0], title: "Guest to arrive", startsAt: "2026-12-10T14:45:00+01:00" },
+    { ...rafaelIsabelRecord.events[1], startsAt: "2026-12-10T15:00:00+01:00", endsAt: "2026-12-10T16:30:00+01:00", venueName: "Church Name", address: "Place of the Church" },
+    { ...rafaelIsabelRecord.events[2], startsAt: "2026-12-10T17:00:00+01:00", endsAt: "2026-12-10T18:00:00+01:00", venueName: "Reception Name", address: "Place of the Reception" },
+    { ...rafaelIsabelRecord.events[3], startsAt: "2026-12-10T18:00:00+01:00", endsAt: "2026-12-10T20:00:00+01:00", venueName: "Reception Name", address: "Place of the Reception" },
+    { ...rafaelIsabelRecord.events[4], startsAt: "2026-12-10T20:00:00+01:00", venueName: "Reception Name" },
   ],
   media: [],
   designOptions: { intro: "none", timelineTimes: false },
@@ -487,6 +489,7 @@ const chloeShaneRecord = {
   id: "1c400235-5c54-4e84-8a65-4d11fcbdcca7",
   slug: "chloe-shane",
   title: "Chloe & Shane",
+  timeZone: "Asia/Kolkata",
   primaryDate: "2027-09-18",
   content: {
     hosts: [
@@ -514,8 +517,8 @@ const chloeShaneRecord = {
   ],
   media: [
     // Each invitation owns its own media folder (enforced by the database), so these are copies.
-    { ...rafaelIsabelRecord.media[0], id: "be804674-c8e1-4949-84b2-28d962ad6172", path: "1c400235-5c54-4e84-8a65-4d11fcbdcca7/gallery/r1.webp", alt: "Chloe and Shane" },
-    { ...rafaelIsabelRecord.media[1], id: "ea4c534d-1d11-4bd1-b71d-856f9c31cbe8", path: "1c400235-5c54-4e84-8a65-4d11fcbdcca7/gallery/r2.webp", alt: "The proposal" },
+    { ...rafaelIsabelRecord.media[0], id: "be804674-c8e1-4949-84b2-28d962ad6172", path: "1c400235-5c54-4e84-8a65-4d11fcbdcca7/gallery/r1.webp", width: 1200, height: 1560, alt: "Chloe and Shane" },
+    { ...rafaelIsabelRecord.media[1], id: "ea4c534d-1d11-4bd1-b71d-856f9c31cbe8", path: "1c400235-5c54-4e84-8a65-4d11fcbdcca7/gallery/r2.webp", width: 1200, height: 1560, alt: "The proposal" },
   ],
 } as const;
 

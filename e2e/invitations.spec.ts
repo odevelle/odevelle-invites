@@ -204,7 +204,9 @@ test.describe("Royal Luxury v2 (released design)", () => {
     await expect(page.locator(".rl2-intro")).toHaveCount(0);
     await expect(page.locator(".rl2")).toHaveCSS("background-color", "rgb(75, 91, 69)");
     const heroSrc = await page.locator('[data-section="hero"] img').first().getAttribute("src");
-    expect(decodeURIComponent(heroSrc ?? "")).toContain("/designs/royal-luxury/v2/colourways/sage-green/hero.webp");
+    expect(decodeURIComponent(heroSrc ?? "")).toContain("/designs/royal-luxury/v2/colourways/sage-green/hero-paper.webp");
+    const laceSrc = await page.locator('[data-section="hero"] .rl2-hlace--top img').first().getAttribute("src");
+    expect(decodeURIComponent(laceSrc ?? "")).toContain("/designs/royal-luxury/v2/colourways/sage-green/hero-lace-top.webp");
     await expect(page.locator('[data-section="hero"] h1')).toHaveText("Shane & Chloe");
     expect(video).toHaveLength(0);
   });
@@ -214,9 +216,15 @@ test.describe("Royal Luxury v2 (released design)", () => {
     await page.locator(".rl2-intro__tap").click();
     await expect(page.locator(".rl2-intro")).toHaveCount(0, { timeout: 15_000 });
     const scratch = page.locator('[data-section="gallery"] .rl2-scratch');
-    await expect(scratch.locator("img")).toHaveCount(2);
+    await expect(scratch.locator("img")).toHaveCount(4);
     await scratch.getByRole("button", { name: "Reveal the photo" }).press("Enter");
     await expect(scratch).toHaveAttribute("data-state", "revealed");
-    await expect(scratch.getByAltText("Rafael and Isabel at sunset in Fontainhas")).toBeVisible();
+    await expect(scratch.getByAltText("Rafael and Isabel close together among the pines")).toBeVisible();
+
+    // Then a slideshow: every ~3 s the next photo fades in over the previous one, which stays visible beneath it.
+    const active = scratch.locator("img[data-active]");
+    await expect(active).toHaveAttribute("alt", "Rafael and Isabel close together among the pines");
+    await expect(active).toHaveAttribute("alt", "Rafael holding Isabel from behind as she smiles", { timeout: 4_500 });
+    await expect(scratch.locator("img[data-previous]")).toHaveAttribute("alt", "Rafael and Isabel close together among the pines");
   });
 });

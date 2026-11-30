@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { type Colourway, type ColourwayKey, cherryGrounds, colourways, type GroundColours } from "./colourways";
+import { heroLaceBands } from "./hero-lace.generated";
 import { recolourHex } from "./recolour";
 
 /*
@@ -16,13 +17,32 @@ import { recolourHex } from "./recolour";
  */
 
 export type Asset = { src: string; w: number; h: number; x: number; y: number };
+export type LaceBand = { art: Asset; stitch: string; sheen: string; flower: { cx: number; cy: number; r: number } };
+
+const laceBand = (base: string, band: "top" | "bottom"): LaceBand => {
+  const { y, h, flower } = heroLaceBands[band];
+  const maps = `${colourways["cherry-red"].base}/hero-lace/${band}`;
+  return { art: { src: `${base}/hero-lace-${band}.webp`, w: 720, h, x: 0, y }, stitch: `${maps}-stitch.webp`, sheen: `${maps}-sheen.webp`, flower };
+};
 
 function layout(base: string) {
   const asset = (name: string, w: number, h: number, x = 0, y = 0): Asset => ({ src: `${base}/${name}.webp`, w, h, x, y });
   return {
+    /**
+     * The hero, in layers (scripts/design-assets/hero-lace.mjs splits the
+     * composite, hero.webp): paper, and the two lace bands that animate on it.
+     * The stitch-order and sheen maps carry no colour, so every colourway
+     * shares Cherry red's.
+     */
+    hero: {
+      paper: asset("hero-paper", 720, 1290),
+      lace: {
+        top: laceBand(base, "top"),
+        bottom: laceBand(base, "bottom"),
+      },
+    },
     /** Artboard 03. */
     a3: {
-      hero: asset("hero", 720, 1290),
       countdownBouquetLeft: asset("countdown-bouquet-left", 222, 278, -31, 1518),
       countdownBouquetRight: asset("countdown-bouquet-right", 222, 278, 524, 1508),
       frame: asset("location-frame", 762, 1049, -24, 2235),

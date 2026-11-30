@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Artwork, Asset, IconKey } from "../assets";
 import type { Moment } from "../model";
 import { Art, box, centred, delay, u } from "../psd";
+import { Thread } from "./Thread";
 
 /*
  * Order of the day + dress code (artboard 03, y 4400–7142) on burgundy silk.
@@ -24,6 +25,51 @@ const PSD_DOTS: readonly [number, number][] = [
   [354.5, 6338.5 - ORDER_TOP],
 ];
 const LINE_START: [number, number] = [379, 5063 - ORDER_TOP];
+
+/*
+ * The hanging strands in crystal-strands.webp (629 × 358): each one's column in
+ * the artwork (drop included), left to right. They swing on their own from
+ * their tops, under the lace; the draped swags stay still. Shorter strands
+ * swing a touch further and those nearer the chandelier follow it sooner, so
+ * every drop moves about the same few pixels, in a breeze passing outwards.
+ */
+const STRANDS_W = 629;
+const STRANDS: readonly { left: number; right: number; swing: number; lag: number }[] = [
+  { left: 97, right: 111, swing: 0.8, lag: 0.68 },
+  { left: 143, right: 159, swing: 0.65, lag: 0.48 },
+  { left: 189, right: 199, swing: 0.55, lag: 0.28 },
+  { left: 438, right: 448, swing: 0.55, lag: 0.36 },
+  { left: 478, right: 494, swing: 0.65, lag: 0.56 },
+  { left: 526, right: 540, swing: 0.8, lag: 0.76 },
+];
+/**
+ * The still artwork between the strands, as windows too: adjacent windows
+ * snap to the same pixel edges, so at rest the pieces join seamlessly at any
+ * screen density (a mask edge and a box edge round differently).
+ */
+const STILL: readonly [number, number][] = [...STRANDS.map((s) => s.left), STRANDS_W].map((to, i) => [i === 0 ? 0 : STRANDS[i - 1].right + 1, to]);
+
+function Strands({ asset }: { asset: Asset }) {
+  return (
+    <div className="rl2-order__strands" data-reveal="fade" style={box(asset.x, asset.y - ORDER_TOP, asset.w, asset.h)}>
+      {STILL.map(([from, to]) => (
+        <span key={`still-${from}`} aria-hidden="true" className="rl2-strands__still" style={box(from, 0, to - from, asset.h)}>
+          <Art asset={asset} x={-from} y={0} />
+        </span>
+      ))}
+      {STRANDS.map((s) => (
+        <span
+          key={s.left}
+          aria-hidden="true"
+          className="rl2-strand"
+          style={{ ...box(s.left, 0, s.right + 1 - s.left, asset.h), "--rl2-swing": `${s.swing}deg`, "--rl2-lag": `${s.lag}s` } as CSSProperties}
+        >
+          <Art asset={asset} x={-s.left} y={0} />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function dotsFor(count: number): [number, number][] {
   const dots = PSD_DOTS.slice(0, count).map((d) => [...d] as [number, number]);
@@ -73,7 +119,7 @@ export function OrderOfTheDay({ items, showTimes, art }: { items: Moment[]; show
   return (
     <section data-section="timeline" className="rl2-section rl2-order" aria-labelledby="rl2-order-title">
       <div className="rl2-col" style={{ height: u(height) }}>
-        <Art asset={art.a3.strands} y={art.a3.strands.y - ORDER_TOP} data-reveal="fade" className="rl2-order__strands" />
+        <Strands asset={art.a3.strands} />
         <div className="rl2-sway" style={box(art.a3.chandelier.x, art.a3.chandelier.y - ORDER_TOP, art.a3.chandelier.w, art.a3.chandelier.h)}>
           <Art asset={art.a3.chandelier} x={0} y={0} data-reveal="descend" className="rl2-order__chandelier" />
         </div>
@@ -97,15 +143,13 @@ export function OrderOfTheDay({ items, showTimes, art }: { items: Moment[]; show
           </p>
         </div>
 
-        <svg className="rl2-order__line" aria-hidden="true" viewBox={`0 0 720 ${height}`} style={box(0, 0, 720, height)} data-reveal="line">
-          <path d={linePath(dots)} pathLength={1} />
-        </svg>
-
-        <ol className="rl2-order__list">
-          {items.map((item, i) => (
-            <TimelineItem key={item.id} item={item} icon={art.icons[item.icon]} dot={dots[i]} first={i === 0} labelRight={i % 2 === 0} showTime={showTimes} />
-          ))}
-        </ol>
+        <Thread d={linePath(dots)} height={height} dots={dots}>
+          <ol className="rl2-order__list">
+            {items.map((item, i) => (
+              <TimelineItem key={item.id} item={item} icon={art.icons[item.icon]} dot={dots[i]} first={i === 0} labelRight={i % 2 === 0} showTime={showTimes} />
+            ))}
+          </ol>
+        </Thread>
       </div>
     </section>
   );
@@ -120,11 +164,21 @@ function TimelineItem({ item, icon, dot, first, labelRight, showTime }: { item: 
   // 296u: wide enough for "COCKTAIL HOUR" on one line, narrow enough to wrap like the PSD.
   const labelStyle: CSSProperties = labelRight ? box(378, dy, 296) : box(377 - 296, dy, 296);
   return (
-    <li className="rl2-moment" data-reveal-group>
-      <span aria-hidden="true" className="rl2-moment__dot" data-reveal="pop" style={centred(dx, dy - 10.5, 21)} />
-      <Art asset={icon} x={iconCentre.x - icon.w / 2} y={iconCentre.y - icon.h / 2} data-reveal="rise" style={delay(200)} className="rl2-moment__icon" />
+    // Revealed by the golden thread reaching its dot (Thread.tsx), not by scrolling into view.
+    <li className="rl2-moment" data-reveal-group data-reveal-manual>
+      <span aria-hidden="true" className="rl2-moment__dot" style={centred(dx, dy - 10.5, 21)} />
+      <span
+        className="rl2-moment__icon"
+        data-icon={item.icon}
+        data-reveal={item.icon === "arch" ? "part" : "rise"}
+        style={{ ...box(iconCentre.x - icon.w / 2, iconCentre.y - icon.h / 2, icon.w, icon.h), ...delay(150) }}
+      >
+        <Art asset={icon} x={0} y={0} />
+        {/* Light passing through the illustration, clipped to its own shape. */}
+        <span aria-hidden="true" className="rl2-moment__sheen" style={{ maskImage: `url(${icon.src})`, WebkitMaskImage: `url(${icon.src})` }} />
+      </span>
       <p className={`rl2-serif rl2-cream-warm rl2-caps rl2-moment__label rl2-moment__label--${labelRight ? "right" : "left"}`} style={labelStyle}>
-        <span data-reveal={labelRight ? "from-right" : "from-left"} style={delay(120)} className="rl2-moment__text">
+        <span data-reveal="lift" style={delay(300)} className="rl2-moment__text">
           {showTime && <time className="rl2-moment__time">{item.time}</time>}
           {item.title}
         </span>
