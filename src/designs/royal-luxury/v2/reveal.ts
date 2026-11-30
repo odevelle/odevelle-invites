@@ -5,32 +5,33 @@ import { type RefObject, useEffect } from "react";
 /*
  * Scroll reveals for the whole theme. Marks `[data-reveal]` elements and
  * `[data-reveal-group]` containers with `data-shown`, once, at the moment they
- * are properly on screen; CSS does the animating (theme.css, "reveals"), and a
+ * are well on screen; CSS does the animating (theme.css, "reveals"), and a
  * group's children keep their staggered delays.
  *
  * "Properly on screen", measured vertically only (several artworks spill past
  * the sides on purpose, so they could never be wholly visible sideways):
- *  - an element that fits in the viewport must be entirely within it;
- *  - one taller than the viewport reveals once it fills half of it, rather
- *    than waiting for a fit it can never reach.
+ *  - an element plays once three quarters of it is on screen;
+ *  - a large one plays once it fills 40% of the screen, rather than waiting
+ *    for a share it would only reach late (or never).
  * A group is measured by what it actually draws: the box around its animated
  * children (many groups are whole-section layers, far taller than their content).
  *
- * Anything already scrolled past (above the viewport, after a fast fling or
- * a page restored part-way down) is revealed, so nothing is left hidden behind
- * the guest. Groups marked `[data-reveal-manual]` are left to their own
- * component (the timeline's golden thread).
+ * Anything that leaves through the top of the screen unrevealed (or starts
+ * there, on a page opened part-way down) is shown, so nothing hides behind the
+ * guest; anything jumped over entirely plays when they scroll back to it.
+ * Groups marked `[data-reveal-manual]` are left to their own component (the
+ * timeline's golden thread).
  *
- * Cost: an IntersectionObserver shortlists the targets near the screen; only
- * those are measured, at most once a frame, while scrolling. Everything
- * detaches once all targets are shown.
+ * Cost: an IntersectionObserver on each target's parts shortlists those on
+ * screen; only they are measured, at most once a frame, while scrolling.
+ * Everything detaches once all targets are shown.
  */
 
 const SELECTOR = "[data-reveal-group]:not([data-reveal-manual]), [data-reveal]:not([data-reveal-group] [data-reveal])";
-/** Share of the viewport an element taller than the viewport must fill. */
-const TALL_FILL = 0.5;
-/** Rounding slack, in px, for "entirely within". */
-const SLACK = 2;
+/** Share of an element that must be on screen… */
+const SHARE = 0.75;
+/** …or, for a large element, share of the screen it must fill. */
+const SCREEN_FILL = 0.4;
 
 /**
  * What a target draws: for a group, its animated children (or, with none,
@@ -64,8 +65,7 @@ export function isRevealable({ top, bottom }: { top: number; bottom: number }, v
   const height = bottom - top;
   const visible = Math.min(bottom, viewport) - Math.max(top, 0);
   if (visible <= 0) return false;
-  if (height <= viewport) return top >= -SLACK && bottom <= viewport + SLACK;
-  return visible >= viewport * TALL_FILL;
+  return visible >= Math.min(height * SHARE, viewport * SCREEN_FILL) - 1;
 }
 
 export function useReveal(rootRef: RefObject<HTMLElement | null>, enabled: boolean) {
@@ -102,12 +102,6 @@ export function useReveal(rootRef: RefObject<HTMLElement | null>, enabled: boole
     };
 
     const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const target = ownerOf.get(entry.target);
-        if (!target || !parts.has(target)) continue;
-        const count = (onScreen.get(target) ?? 0) + (entry.isIntersecting ? 1 : 0) - (!entry.isIntersecting && onScreen.has(target) && (entry as IntersectionObserverEntry & { wasOn?: boolean }).wasOn ? 1 : 0);
-        void count;
-      }
       recount(entries);
       schedule();
     });

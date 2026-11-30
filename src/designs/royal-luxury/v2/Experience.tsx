@@ -2,6 +2,7 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { IntroductionScreen, type IntroductionProps } from "./intro/IntroductionScreen";
+import { Music, type MusicHandle } from "./Music";
 import { useReveal } from "./reveal";
 
 /*
@@ -10,7 +11,8 @@ import { useReveal } from "./reveal";
  *  - scroll reveals (reveal.ts): each `[data-reveal]` element or
  *    `[data-reveal-group]` is marked shown once it is properly on screen; CSS
  *    does the animating;
- *  - background music, started by the tap that opens the envelope.
+ *  - background music (Music.tsx), started by the tap that opens the envelope,
+ *    or, without the intro, as soon as the browser allows.
  *
  * While the intro covers the page, the invitation behind it is inert; once it
  * opens, focus moves to the names so keyboard and screen reader users land at
@@ -27,28 +29,31 @@ export function Experience({
   children: ReactNode;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const musicRef = useRef<MusicHandle>(null);
   const [revealed, setRevealed] = useState(!intro);
-  const [music, setMusic] = useState<"off" | "on" | "paused">("off");
 
   useReveal(rootRef, revealed);
 
-  const startMusic = useCallback(() => {
-    audioRef.current
-      ?.play()
-      .then(() => setMusic("on"))
-      .catch(() => setMusic("paused"));
-  }, []);
+  const startMusic = useCallback(() => musicRef.current?.start(), []);
 
-  const toggleMusic = useCallback(() => {
-    const a = audioRef.current;
-    if (!a) return;
-    if (a.paused) a.play().then(() => setMusic("on")).catch(() => {});
-    else {
-      a.pause();
-      setMusic("paused");
-    }
-  }, []);
+  // Without the envelope intro, try once the page has loaded and the browser is idle
+  // (visuals first); if autoplay is blocked, Music waits for the guest's first tap.
+  const autoplay = !intro && !!audio;
+  useEffect(() => {
+    if (!autoplay) return;
+    const idle = typeof requestIdleCallback === "function";
+    let handle = 0;
+    const later = () => {
+      handle = idle ? requestIdleCallback(startMusic, { timeout: 2500 }) : window.setTimeout(startMusic, 1200);
+    };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => {
+      window.removeEventListener("load", later);
+      if (idle) cancelIdleCallback(handle);
+      else clearTimeout(handle);
+    };
+  }, [autoplay, startMusic]);
 
   const focusNames = useRef(false);
   const reveal = useCallback(() => {
@@ -72,25 +77,7 @@ export function Experience({
     <div ref={rootRef} className="rl2-experience" data-revealed={revealed ? "" : undefined}>
       <div inert={!revealed}>{children}</div>
       {intro && <IntroductionScreen {...intro} onOpen={startMusic} onReveal={reveal} />}
-      {audio && (
-        <div data-section="music">
-          <audio ref={audioRef} preload="none" loop onPause={() => setMusic("paused")} onPlay={() => setMusic("on")}>
-            <source src={audio.src} type={audio.type} />
-          </audio>
-          <button
-            type="button"
-            className="rl2-music"
-            onClick={music === "off" ? startMusic : toggleMusic}
-            aria-pressed={music === "on"}
-            aria-label={music === "on" ? "Pause music" : "Play music"}
-            data-state={music}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.9 0 1.7.5 2.1 1.2V5.6l10-2.1v12.9a2.5 2.5 0 1 1-2.5-2.5c.9 0 1.7.5 2.1 1.2V7.2L9 8.7z" fill="currentColor" />
-            </svg>
-          </button>
-        </div>
-      )}
+      {audio && <Music ref={musicRef} src={audio.src} type={audio.type} />}
     </div>
   );
 }

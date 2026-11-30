@@ -435,6 +435,7 @@
   z-index: 1;
   display: flex;
   justify-content: space-between;
+  
 }
 
 .rl2-btn {
@@ -449,6 +450,8 @@
   color: var(--inv-secondary);
   font: 500 max(10px, calc(19 * var(--rl2-u))) / 1 var(--inv-body-font);
   letter-spacing: 0.16em;
+  /* balances the spacing trailing the last letter */
+  text-indent: 0.16em;
   text-decoration: none;
   text-transform: uppercase;
   transition:
@@ -456,8 +459,9 @@
     filter 0.5s var(--rl2-ease);
 }
 
-.rl2-btn--start { padding-right: calc(86 * var(--rl2-u)); }
-.rl2-btn--end { padding-left: calc(86 * var(--rl2-u)); }
+/* centres each label in the red left visible beside the bouquet */
+.rl2-btn--start { padding-right: calc(36 * var(--rl2-u)); }
+.rl2-btn--end { padding-left: calc(36 * var(--rl2-u)); }
 
 a.rl2-btn:hover {
   box-shadow: 0 0 calc(22 * var(--rl2-u)) rgb(240 168 48 / 0.45);
@@ -939,6 +943,70 @@ a.rl2-btn:focus-visible {
   outline-offset: 2px;
 }
 
+/* moments pearls (MomentsPearls.tsx): one window per pearl onto the spray image */
+
+.rl2-spray {
+  position: absolute;
+  pointer-events: none;
+}
+
+.rl2-spray__pearl {
+  position: absolute;
+  background-image: var(--rl2-spray);
+  background-repeat: no-repeat;
+  clip-path: circle(50%);
+}
+
+/* a soft band of candlelight, kept to the pearl itself (not its shadow) */
+.rl2-spray__pearl--lit::after {
+  content: "";
+  position: absolute;
+  inset: var(--rl2-pearl);
+  border-radius: 50%;
+  background: linear-gradient(125deg, transparent 38%, rgb(255 247 230 / 0.7) 50%, rgb(236 212 165 / 0.25) 56%, transparent 66%) 0 0 / 320% 320% no-repeat;
+  opacity: 0;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rl2 .rl2-spray[data-reveal] {
+    transition-duration: 1.4s;
+  }
+
+  /* rise and sway on different periods: a slow curve that never quite repeats */
+  .rl2-spray__pearl {
+    animation:
+      rl2-pearl-rise var(--rl2-rise-t) cubic-bezier(0.37, 0, 0.63, 1) var(--rl2-rise-at) infinite alternate,
+      rl2-pearl-sway var(--rl2-sway-t) cubic-bezier(0.37, 0, 0.63, 1) var(--rl2-sway-at) infinite alternate;
+  }
+
+  [data-shown] .rl2-spray__pearl--lit::after {
+    animation: rl2-pearl-light var(--rl2-light-t) ease-in-out var(--rl2-light-at) infinite;
+  }
+
+  .rl2-spray[data-paused] .rl2-spray__pearl,
+  .rl2-spray[data-paused] .rl2-spray__pearl::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes rl2-pearl-rise {
+    from { translate: 0 0; }
+    to { translate: 0 calc(var(--rl2-rise) * -1); }
+  }
+
+  @keyframes rl2-pearl-sway {
+    from { transform: translateX(calc(var(--rl2-sway) * -0.5)); }
+    to { transform: translateX(calc(var(--rl2-sway) * 0.5)); }
+  }
+
+  /* about 5 s of light, then rest until the next pass */
+  @keyframes rl2-pearl-light {
+    0% { opacity: 0; background-position: 100% 100%; }
+    10% { opacity: 1; }
+    26% { opacity: 1; }
+    34%, 100% { opacity: 0; background-position: 0 0; }
+  }
+}
+
 /* ------------------------------------------------------- rsvp and finale */
 
 .rl2-rsvp,
@@ -987,155 +1055,240 @@ a.rl2-btn:focus-visible {
 }
 
 /*
- * rsvp card: the shared RsvpForm on a sheet of paper, laid on the colourway
- * ground. Dark ink on cream reads far better than small cream text on red.
- * Contrast on the paper: ink 15:1, muted 7:1, placeholder 4.8:1, borders 3.9:1.
+ * rsvp card: the shared RsvpForm on royal stationery (RsvpCard.tsx). Ivory
+ * handmade paper, an antique-gold double rule with notched corners, Baroque
+ * corner flourishes and fleurons, all in CSS and inline SVG.
+ * Contrast at the paper's darkest: ink 12:1, muted 6.9:1; on fields: placeholders 5.3:1, edges 4.3:1.
  */
 
-/*
- * Frosted glass: a soft gold and rose glow sits behind the card, and the card
- * blurs it through warm, mostly opaque glass. Light glass keeps dark ink
- * readable: at its most transparent the glass reads about #dbbbb7 on Cherry
- * red, where ink is 8.8:1 and muted text 5.5:1. Inputs stay solid white.
- */
+/* a faint candlelit warmth on the ground behind the card */
 .rl2-rsvp__body:has(.rl2-rsvp-card)::before {
   content: "";
   position: absolute;
   z-index: -1;
-  /* ends a little below the card, clear of the closing line */
-  inset: calc(-30 * var(--rl2-u)) calc(-50 * var(--rl2-u)) calc(250 * var(--rl2-u));
-  /* every glow fades out inside the box, and the blur softens what's left */
-  background:
-    radial-gradient(28% 18% at 28% 14%, color-mix(in srgb, var(--inv-accent) 70%, transparent), transparent),
-    radial-gradient(24% 16% at 74% 48%, color-mix(in srgb, var(--inv-secondary) 40%, transparent), transparent),
-    radial-gradient(28% 18% at 30% 84%, color-mix(in srgb, var(--inv-accent) 50%, transparent), transparent);
-  filter: blur(30px);
+  inset: calc(-40 * var(--rl2-u)) calc(-60 * var(--rl2-u)) calc(240 * var(--rl2-u));
+  background: radial-gradient(50% 40% at 50% 30%, rgb(236 215 164 / 0.16), transparent 70%);
   pointer-events: none;
 }
 
 .rl2-rsvp-card {
-  --rl2-paper: color-mix(in srgb, var(--inv-secondary) 28%, #fffcf8);
-  --rl2-glass-hi: rgb(255 251 247 / 0.88);
-  --rl2-glass-lo: rgb(255 243 236 / 0.78);
-  --rl2-ink: #2b211d;
-  --rl2-ink-muted: #4e423c;
-  --rl2-ink-faint: #7a6b63;
-  --rl2-line: #8c7c72;
+  --rl2-ink: #35251f;
+  --rl2-ink-muted: #5c4a3f;
+  --rl2-ink-faint: #7b6656;
+  --rl2-gold: #b08f58;
+  --rl2-gold-deep: #94733f;
+  --rl2-champagne: #e6cf9c;
+  --rl2-field: #fffdf8;
   --rl2-action: var(--inv-primary);
+  /* frame geometry: rule inset, corner size, gap between the two rules, notch, fleuron */
+  --rl2-e: max(9px, calc(16 * var(--rl2-u)));
+  --rl2-c: max(58px, calc(96 * var(--rl2-u)));
+  --rl2-g: calc(var(--rl2-c) * 0.0625);
+  --rl2-r: calc(var(--rl2-c) * 0.28);
+  --rl2-fw: max(104px, calc(176 * var(--rl2-u)));
+  --rl2-f: calc(var(--rl2-fw) * 0.44);
   position: relative;
   box-sizing: border-box;
   margin: 0 calc(-32 * var(--rl2-u));
-  padding: max(30px, calc(56 * var(--rl2-u))) max(22px, calc(56 * var(--rl2-u))) max(26px, calc(44 * var(--rl2-u)));
-  border: 1px solid rgb(255 255 255 / 0.55);
-  border-radius: max(14px, calc(26 * var(--rl2-u)));
-  background: linear-gradient(150deg, var(--rl2-glass-hi), var(--rl2-glass-lo) 55%, var(--rl2-glass-hi));
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  backdrop-filter: blur(22px) saturate(1.4);
+  padding:
+    max(26px, calc(44 * var(--rl2-u)))
+    calc(var(--rl2-e) + var(--rl2-g) + max(18px, calc(40 * var(--rl2-u))))
+    calc(var(--rl2-e) + var(--rl2-c) * 0.8);
+  border-radius: 3px;
+  background:
+    radial-gradient(130% 95% at 50% 42%, transparent 58%, rgb(150 112 66 / 0.16) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23a9874f' stroke-opacity='.08' stroke-width='.7'%3E%3Ccircle cx='28' cy='22' r='6'/%3E%3Ccircle cx='34' cy='28' r='6'/%3E%3Ccircle cx='28' cy='34' r='6'/%3E%3Ccircle cx='22' cy='28' r='6'/%3E%3Cpath d='M0 3 3 0 0-3-3 0zM56 3l3-3-3-3-3 3zM0 59l3-3-3-3-3 3zM56 59l3-3-3-3-3 3z'/%3E%3C/g%3E%3C/svg%3E") center / 56px 56px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #fbf8f1, #f6efe2 55%, #f1e8d8);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    inset 0 -1px 0 rgb(255 255 255 / 0.25),
-    0 24px 60px rgb(0 0 0 / 0.32),
-    0 2px 8px rgb(0 0 0 / 0.12);
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 0 calc(60 * var(--rl2-u)) rgb(176 143 88 / 0.12),
+    0 calc(30 * var(--rl2-u)) calc(60 * var(--rl2-u)) calc(-18 * var(--rl2-u)) rgb(0 0 0 / 0.55),
+    0 4px 12px rgb(0 0 0 / 0.18);
   color: var(--rl2-ink);
   font-family: var(--inv-body-font);
   text-align: center;
 }
 
-/* a gold hairline just inside the glass edge */
-.rl2-rsvp-card::after {
-  content: "";
+.rl2-foil-defs {
   position: absolute;
-  inset: max(6px, calc(10 * var(--rl2-u)));
-  border: 1px solid color-mix(in srgb, var(--inv-accent) 60%, transparent);
-  border-radius: calc(max(14px, calc(26 * var(--rl2-u))) - max(6px, calc(10 * var(--rl2-u))));
+  width: 0;
+  height: 0;
+}
+
+/* ---- the frame: two hairlines per edge, traced as one continuous rule */
+
+.rl2-rsvp-frame {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
 
-/* No blur support, or the visitor asked for less transparency: solid paper. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .rl2-rsvp-card { background: var(--rl2-paper); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .rl2-rsvp-card {
-    background: var(--rl2-paper);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+.rl2-rule {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  border: 0 solid var(--rl2-gold);
 }
 
+/* the inner hairline, stopping short of each corner's notch */
+.rl2-rule::after {
+  content: "";
+  position: absolute;
+  background: var(--rl2-gold);
+}
+
+.rl2-rule--top,
+.rl2-rule--bottom {
+  height: calc(var(--rl2-g) + 1px);
+}
+.rl2-rule--top { top: var(--rl2-e); border-top-width: 1px; }
+.rl2-rule--bottom { bottom: var(--rl2-e); border-bottom-width: 1px; }
+.rl2-rule--top::after,
+.rl2-rule--bottom::after {
+  height: 1px;
+}
+.rl2-rule--top::after { top: calc(var(--rl2-g) - 1px); }
+.rl2-rule--bottom::after { bottom: calc(var(--rl2-g) - 1px); }
+
+.rl2-rule--top.rl2-rule--l,
+.rl2-rule--bottom.rl2-rule--l {
+  left: var(--rl2-e);
+  right: calc(50% + var(--rl2-f));
+}
+.rl2-rule--top.rl2-rule--r,
+.rl2-rule--bottom.rl2-rule--r {
+  left: calc(50% + var(--rl2-f));
+  right: var(--rl2-e);
+}
+.rl2-rule--top.rl2-rule--l::after,
+.rl2-rule--bottom.rl2-rule--l::after { left: var(--rl2-r); right: 0; }
+.rl2-rule--top.rl2-rule--r::after,
+.rl2-rule--bottom.rl2-rule--r::after { left: 0; right: var(--rl2-r); }
+
+/* traced from the top fleuron outwards, down both sides, and in to the bottom fleuron */
+.rl2-rule--top.rl2-rule--l { transform-origin: 100% 0; }
+.rl2-rule--top.rl2-rule--r { transform-origin: 0 0; }
+.rl2-rule--bottom.rl2-rule--l { transform-origin: 0 0; }
+.rl2-rule--bottom.rl2-rule--r { transform-origin: 100% 0; }
+
+.rl2-rule--side {
+  top: var(--rl2-e);
+  bottom: var(--rl2-e);
+  width: calc(var(--rl2-g) + 1px);
+  transform-origin: 0 0;
+}
+.rl2-rule--side.rl2-rule--l { left: var(--rl2-e); border-left-width: 1px; }
+.rl2-rule--side.rl2-rule--r { right: var(--rl2-e); border-right-width: 1px; }
+.rl2-rule--side::after {
+  top: var(--rl2-r);
+  bottom: var(--rl2-r);
+  width: 1px;
+}
+.rl2-rule--side.rl2-rule--l::after { left: calc(var(--rl2-g) - 1px); }
+.rl2-rule--side.rl2-rule--r::after { right: calc(var(--rl2-g) - 1px); }
+
+/* ---- ornaments (inline SVG in gold foil) */
+
+.rl2-orn {
+  display: block;
+  overflow: visible;
+  fill: none;
+}
+
+.rl2-orn__line {
+  fill: none;
+  stroke: url(#rl2-foil);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* straight and hairline strokes: one solid gold, matching the CSS rules exactly */
+.rl2-orn__hair {
+  stroke: var(--rl2-gold);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.rl2-orn__fill {
+  fill: url(#rl2-foil);
+}
+
+.rl2-corner {
+  position: absolute;
+  width: var(--rl2-c);
+  height: var(--rl2-c);
+}
+/* the SVG's origin sits on the outer rule's centre line */
+.rl2-corner--tl { top: calc(var(--rl2-e) + 0.5px); left: calc(var(--rl2-e) + 0.5px); }
+.rl2-corner--tr { top: calc(var(--rl2-e) + 0.5px); right: calc(var(--rl2-e) + 0.5px); transform: scaleX(-1); }
+.rl2-corner--bl { bottom: calc(var(--rl2-e) + 0.5px); left: calc(var(--rl2-e) + 0.5px); transform: scaleY(-1); }
+.rl2-corner--br { bottom: calc(var(--rl2-e) + 0.5px); right: calc(var(--rl2-e) + 0.5px); transform: scale(-1); }
+
+.rl2-fleuron {
+  position: absolute;
+  left: 50%;
+  width: var(--rl2-fw);
+  height: calc(var(--rl2-fw) * 0.2);
+}
+.rl2-fleuron--top {
+  top: calc(var(--rl2-e) + var(--rl2-g) / 2 + 0.5px);
+  transform: translate(-50%, -50%);
+}
+.rl2-fleuron--bottom {
+  bottom: calc(var(--rl2-e) + var(--rl2-g) / 2 + 0.5px);
+  transform: translate(-50%, 50%) scaleY(-1);
+}
+
+/* ---- heading */
+
 .rl2-rsvp-card__head {
+  position: relative;
   display: grid;
   justify-items: center;
 }
 
-.rl2-rsvp-card__crest {
-  display: flex;
-  align-items: center;
-  gap: max(12px, calc(22 * var(--rl2-u)));
-  width: 100%;
-  color: var(--rl2-ink-faint);
-}
-
-.rl2-rsvp-card__rule {
+.rl2-mono {
   position: relative;
-  flex: 1;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
+  display: grid;
+  place-items: center;
+  width: max(150px, calc(236 * var(--rl2-u)));
+  aspect-ratio: 200 / 130;
 }
 
-/* a small diamond on the inner end of each rule */
-.rl2-rsvp-card__rule::after {
-  content: "";
+.rl2-mono__frame {
   position: absolute;
-  top: 50%;
-  right: 12%;
-  width: 5px;
-  height: 5px;
-  background: currentColor;
-  transform: translate(50%, -50%) rotate(45deg);
-}
-.rl2-rsvp-card__rule:last-child::after {
-  right: auto;
-  left: 12%;
-  transform: translate(-50%, -50%) rotate(45deg);
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.rl2-rsvp-card__initials {
+.rl2-mono__letters {
+  position: relative;
+  /* room for the script's swashes */
+  padding: 0.2em 0.3em;
   color: var(--inv-primary);
   font-family: var(--inv-heading-font);
-  font-size: max(34px, calc(62 * var(--rl2-u)));
+  font-size: max(27px, calc(44 * var(--rl2-u)));
   line-height: 1;
   white-space: nowrap;
 }
 
 .rl2-rsvp-card__title {
-  margin: max(6px, calc(12 * var(--rl2-u))) 0 0;
+  margin: max(10px, calc(18 * var(--rl2-u))) 0 0;
   color: var(--rl2-ink);
-  font-size: max(34px, calc(64 * var(--rl2-u)));
+  font-size: max(32px, calc(60 * var(--rl2-u)));
   font-variation-settings: "opsz" 72;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: 0.005em;
   line-height: 1.05;
 }
 
 .rl2-rsvp-card__divider {
-  position: relative;
-  width: max(110px, calc(200 * var(--rl2-u)));
-  height: 1px;
-  margin: max(10px, calc(18 * var(--rl2-u))) 0;
-  background: var(--rl2-ink-faint);
-  opacity: 0.6;
-}
-.rl2-rsvp-card__divider::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  background: var(--rl2-ink-muted);
-  transform: translate(-50%, -50%) rotate(45deg);
+  width: max(130px, calc(220 * var(--rl2-u)));
+  height: auto;
+  margin: max(10px, calc(18 * var(--rl2-u))) 0 max(12px, calc(20 * var(--rl2-u)));
 }
 
 .rl2-rsvp-card__lede {
@@ -1147,18 +1300,20 @@ a.rl2-btn:focus-visible {
 }
 
 .rl2-rsvp-card__note {
-  margin: max(6px, calc(10 * var(--rl2-u))) 0 0;
+  margin: max(10px, calc(16 * var(--rl2-u))) 0 0;
   color: var(--rl2-ink-muted);
-  font-size: max(14px, calc(22 * var(--rl2-u)));
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--rl2-caps), var(--inv-body-font);
+  font-size: max(11px, calc(18 * var(--rl2-u)));
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .rl2-rsvp-card__foot {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin: max(24px, calc(40 * var(--rl2-u))) 0 0;
+  gap: 14px;
+  margin: max(26px, calc(44 * var(--rl2-u))) 0 0;
   color: var(--rl2-ink-muted);
   font-size: max(16px, calc(26 * var(--rl2-u)));
   font-style: italic;
@@ -1168,16 +1323,18 @@ a.rl2-btn:focus-visible {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--rl2-line);
-  opacity: 0.45;
+  background: linear-gradient(90deg, transparent, var(--rl2-gold));
+}
+.rl2-rsvp-card__foot::after {
+  background: linear-gradient(90deg, var(--rl2-gold), transparent);
 }
 
 /* rsvp form, inside the card */
 
 .rl2-form {
   display: grid;
-  gap: max(20px, calc(34 * var(--rl2-u)));
-  margin: max(24px, calc(44 * var(--rl2-u))) 0 0;
+  gap: max(22px, calc(36 * var(--rl2-u)));
+  margin: max(26px, calc(46 * var(--rl2-u))) 0 0;
   color: var(--rl2-ink);
   color-scheme: light;
   font-family: var(--inv-body-font);
@@ -1199,6 +1356,7 @@ a.rl2-btn:focus-visible {
   color: var(--rl2-ink);
   font-size: max(16px, calc(26 * var(--rl2-u)));
   font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1.3;
 }
 
@@ -1219,36 +1377,58 @@ a.rl2-btn:focus-visible {
   font-style: normal;
 }
 
+/*
+ * Fields: warm ivory with a fine antique-gold edge and a small engraved
+ * bracket in each corner (background layers, so they follow any size).
+ */
 .rl2-form__input {
+  --rl2-tick: color-mix(in srgb, var(--rl2-gold) 75%, transparent);
+  --rl2-tick-at: 4px;
+  --rl2-tick-len: 9px;
   box-sizing: border-box;
   width: 100%;
-  min-height: max(48px, calc(72 * var(--rl2-u)));
-  padding: 10px max(14px, calc(22 * var(--rl2-u)));
-  border: 1px solid var(--rl2-line);
-  border-radius: max(6px, calc(10 * var(--rl2-u)));
-  background: rgb(255 255 255 / 0.9);
+  min-height: max(50px, calc(76 * var(--rl2-u)));
+  padding: 10px max(16px, calc(26 * var(--rl2-u)));
+  border: 1px solid var(--rl2-gold-deep);
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) top var(--rl2-tick-at) / var(--rl2-tick-len) 1px,
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) top var(--rl2-tick-at) / 1px var(--rl2-tick-len),
+    linear-gradient(var(--rl2-tick) 0 0) right var(--rl2-tick-at) top var(--rl2-tick-at) / var(--rl2-tick-len) 1px,
+    linear-gradient(var(--rl2-tick) 0 0) right var(--rl2-tick-at) top var(--rl2-tick-at) / 1px var(--rl2-tick-len),
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) bottom var(--rl2-tick-at) / var(--rl2-tick-len) 1px,
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) bottom var(--rl2-tick-at) / 1px var(--rl2-tick-len),
+    linear-gradient(var(--rl2-tick) 0 0) right var(--rl2-tick-at) bottom var(--rl2-tick-at) / var(--rl2-tick-len) 1px,
+    linear-gradient(var(--rl2-tick) 0 0) right var(--rl2-tick-at) bottom var(--rl2-tick-at) / 1px var(--rl2-tick-len),
+    var(--rl2-field);
+  background-repeat: no-repeat;
+  box-shadow: inset 0 1px 2px rgb(110 80 40 / 0.08);
   color: var(--rl2-ink);
   font: inherit;
   /* 16px minimum: iOS zooms into smaller inputs. */
   font-size: max(16px, calc(26 * var(--rl2-u)));
   font-weight: 500;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .rl2-form__input::placeholder {
   color: var(--rl2-ink-faint);
+  font-style: italic;
   font-weight: 400;
   opacity: 1;
 }
 
 .rl2-form__input:hover {
-  border-color: var(--rl2-ink-muted);
+  border-color: #7d5f30;
 }
 
 .rl2-form__input:focus-visible {
+  --rl2-tick: var(--rl2-gold-deep);
   outline: none;
-  border-color: var(--rl2-action);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rl2-action) 22%, transparent);
+  border-color: #7d5f30;
+  box-shadow:
+    inset 0 1px 2px rgb(110 80 40 / 0.08),
+    0 0 0 3px rgb(214 184 124 / 0.45);
 }
 
 .rl2-form__input[aria-invalid="true"] {
@@ -1256,7 +1436,7 @@ a.rl2-btn:focus-visible {
 }
 
 .rl2-form__textarea {
-  min-height: max(96px, calc(150 * var(--rl2-u)));
+  min-height: max(100px, calc(156 * var(--rl2-u)));
   line-height: 1.45;
   resize: vertical;
 }
@@ -1264,79 +1444,93 @@ a.rl2-btn:focus-visible {
 .rl2-form__select {
   padding-right: 2.6em;
   appearance: none;
-  background: rgb(255 255 255 / 0.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232b211d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") right 0.9em center / 1.1em no-repeat;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2394733f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") right 0.9em center / 1.1em no-repeat,
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) top var(--rl2-tick-at) / var(--rl2-tick-len) 1px no-repeat,
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) top var(--rl2-tick-at) / 1px var(--rl2-tick-len) no-repeat,
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) bottom var(--rl2-tick-at) / var(--rl2-tick-len) 1px no-repeat,
+    linear-gradient(var(--rl2-tick) 0 0) left var(--rl2-tick-at) bottom var(--rl2-tick-at) / 1px var(--rl2-tick-len) no-repeat,
+    var(--rl2-field);
   cursor: pointer;
 }
 
-/* Side by side at equal widths when both fit on one line, stacked when not. */
+/* ---- attendance: engraved selectors that fill with a gold-ringed seal when chosen */
+
 .rl2-form__choices {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5em), 1fr));
   gap: max(10px, calc(16 * var(--rl2-u)));
 }
 
 .rl2-form__choice {
-  flex: 1 1 0;
-  min-width: min(100%, max-content);
-  white-space: nowrap;
   display: flex;
   align-items: center;
-  gap: 0.6em;
-  min-height: max(52px, calc(76 * var(--rl2-u)));
-  padding: 8px max(14px, calc(18 * var(--rl2-u)));
-  border: 1px solid var(--rl2-line);
-  border-radius: max(6px, calc(10 * var(--rl2-u)));
-  background: rgb(255 255 255 / 0.9);
+  gap: 0.8em;
+  min-height: max(54px, calc(80 * var(--rl2-u)));
+  padding: 8px max(16px, calc(26 * var(--rl2-u)));
+  border: 1px solid var(--rl2-gold-deep);
+  border-radius: 2px;
+  background: var(--rl2-field);
   cursor: pointer;
-  font-size: max(16px, calc(24 * var(--rl2-u)));
+  font-size: max(17px, calc(28 * var(--rl2-u)));
   font-style: italic;
   font-weight: 500;
   line-height: 1.2;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .rl2-form__choice:hover {
-  border-color: var(--rl2-ink-muted);
+  border-color: #7d5f30;
 }
 
 .rl2-form__choice:has(:checked) {
-  border-color: var(--rl2-action);
-  background: color-mix(in srgb, var(--rl2-action) 6%, #fff);
-  box-shadow: inset 0 0 0 1px var(--rl2-action);
+  border-color: #7d5f30;
+  background:
+    radial-gradient(140% 180% at 0% 50%, rgb(236 215 164 / 0.55), transparent 62%),
+    var(--rl2-field);
+  box-shadow:
+    inset 0 0 0 1px #7d5f30,
+    0 0 0 3px rgb(230 207 156 / 0.4),
+    0 8px 20px -12px rgb(150 112 60 / 0.7);
 }
 
 .rl2-form__choice:has(:focus-visible) {
-  outline: 2px solid var(--rl2-action);
-  outline-offset: 2px;
+  outline: 2px solid var(--rl2-gold-deep);
+  outline-offset: 3px;
 }
 
-/* A real radio, drawn as a ring that fills when chosen. */
+/* A real radio, drawn as an engraved double ring that fills when chosen. */
 .rl2-form__choice-input {
   flex: none;
   display: grid;
   place-content: center;
-  width: 1.2em;
-  height: 1.2em;
+  width: 1.3em;
+  height: 1.3em;
   margin: 0;
-  border: 1.5px solid var(--rl2-ink-muted);
+  border: 1px solid var(--rl2-gold-deep);
   border-radius: 50%;
-  background: #fff;
+  background: var(--rl2-field);
+  box-shadow:
+    inset 0 0 0 2px var(--rl2-field),
+    inset 0 0 0 2.6px rgb(176 143 88 / 0.55);
   appearance: none;
   cursor: pointer;
+  transition: border-color 0.3s ease;
 }
 
 .rl2-form__choice-input::before {
   content: "";
-  width: 0.6em;
-  height: 0.6em;
+  width: 0.62em;
+  height: 0.62em;
   border-radius: 50%;
-  background: var(--rl2-action);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rl2-action) 70%, #fff), var(--rl2-action) 60%);
+  box-shadow: 0 0 0 1.5px var(--rl2-champagne);
   transform: scale(0);
-  transition: transform 0.15s ease;
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
 .rl2-form__choice-input:checked {
-  border-color: var(--rl2-action);
+  border-color: #7d5f30;
 }
 
 .rl2-form__choice-input:checked::before {
@@ -1358,7 +1552,7 @@ a.rl2-btn:focus-visible {
   margin: 0;
   padding: 12px 16px;
   border: 1px solid #e3a8ae;
-  border-radius: 6px;
+  border-radius: 2px;
   background: #fbeceb;
   color: #7a1020;
   font-size: max(15px, calc(24 * var(--rl2-u)));
@@ -1373,47 +1567,135 @@ a.rl2-btn:focus-visible {
   text-align: center;
 }
 
+/*
+ * The button: burgundy velvet (a soft sheen from above), a fine gold edge
+ * with a champagne hairline just inside it, and a small diamond either side
+ * of the words. A light passes over it on hover.
+ */
 .rl2-form__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
   width: 100%;
-  min-height: max(52px, calc(78 * var(--rl2-u)));
+  min-height: max(54px, calc(84 * var(--rl2-u)));
   margin-top: max(4px, calc(8 * var(--rl2-u)));
   padding: 0 24px;
-  border: 0;
-  border-radius: max(6px, calc(10 * var(--rl2-u)));
-  background: var(--rl2-action);
-  color: #fff;
+  border: 1px solid var(--rl2-gold-deep);
+  border-radius: 2px;
+  background:
+    linear-gradient(105deg, transparent 40%, rgb(255 238 205 / 0.34) 50%, transparent 60%) 160% 0 / 260% 100% no-repeat,
+    radial-gradient(130% 190% at 50% -10%, color-mix(in srgb, var(--rl2-action) 82%, #fff), var(--rl2-action) 48%, color-mix(in srgb, var(--rl2-action) 68%, #000));
+  box-shadow:
+    inset 0 0 0 3px color-mix(in srgb, var(--rl2-action) 85%, #000),
+    inset 0 0 0 4px rgb(230 207 156 / 0.7),
+    0 10px 22px -12px rgb(0 0 0 / 0.55);
+  color: #f9f1de;
   cursor: pointer;
-  font-family: var(--inv-body-font);
-  font-size: max(17px, calc(30 * var(--rl2-u)));
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: background 0.2s ease;
+  font-family: var(--rl2-caps), var(--inv-body-font);
+  font-size: max(14px, calc(22 * var(--rl2-u)));
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  transition: background-position 1.1s var(--rl2-ease-ink), filter 0.4s ease;
+}
+
+.rl2-form__submit::before,
+.rl2-form__submit::after {
+  content: "";
+  flex: none;
+  width: 0.36em;
+  height: 0.36em;
+  background: var(--rl2-champagne);
+  transform: rotate(45deg);
 }
 
 .rl2-form__submit:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--rl2-action) 82%, #000);
+  background-position: -60% 0, 0 0;
+  filter: brightness(1.08);
 }
 
 .rl2-form__submit:focus-visible {
-  outline: 2px solid var(--rl2-action);
+  outline: 2px solid var(--rl2-gold-deep);
   outline-offset: 3px;
 }
 
 .rl2-form__submit:disabled {
   cursor: progress;
-  opacity: 0.7;
+  opacity: 0.75;
 }
+
+/* ---- after replying: the couple's initials pressed into wax */
 
 .rl2-form__status {
   display: grid;
+  justify-items: center;
   gap: max(8px, calc(14 * var(--rl2-u)));
-  margin: max(24px, calc(40 * var(--rl2-u))) 0 0;
+  margin: max(26px, calc(44 * var(--rl2-u))) 0 0;
   color: var(--rl2-ink);
   text-align: center;
 }
 
 .rl2-form__status:focus {
   outline: none;
+}
+
+/* once the reply is sent, the card's invitation to reply gives way to the thank-you */
+.rl2-rsvp-card:has([data-rsvp-state="sent"]) :is(.rl2-rsvp-card__title, .rl2-rsvp-card__divider, .rl2-rsvp-card__lede, .rl2-rsvp-card__note) {
+  display: none;
+}
+
+.rl2-seal {
+  --rl2-seal: max(96px, calc(156 * var(--rl2-u)));
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--rl2-seal);
+  height: var(--rl2-seal);
+  margin-bottom: max(6px, calc(10 * var(--rl2-u)));
+}
+
+.rl2-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 5px rgb(60 20 20 / 0.35));
+}
+
+.rl2-seal__hi { stop-color: color-mix(in srgb, var(--inv-primary) 82%, #fff); }
+.rl2-seal__mid { stop-color: var(--inv-primary); }
+.rl2-seal__lo { stop-color: color-mix(in srgb, var(--inv-primary) 58%, #000); }
+
+.rl2-seal__press {
+  fill: color-mix(in srgb, var(--inv-primary) 88%, #000);
+  stroke: rgb(0 0 0 / 0.28);
+  stroke-width: 1.6;
+}
+
+.rl2-seal__ring {
+  fill: none;
+  stroke: rgb(236 215 164 / 0.55);
+  stroke-width: 0.8;
+}
+
+.rl2-seal__letters {
+  position: relative;
+  color: #ecd7a4;
+  font-family: var(--inv-heading-font);
+  font-size: calc(var(--rl2-seal) * 0.25);
+  line-height: 1;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 230 190 / 0.25);
+  white-space: nowrap;
+}
+
+.rl2-seal__glint {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 236 210 / 0.5) 50%, transparent 62%) 140% 0 / 260% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .rl2-form__status-title {
@@ -1424,7 +1706,9 @@ a.rl2-btn:focus-visible {
 }
 
 .rl2-form__status .rl2-form__hint {
+  max-width: 26em;
   font-size: max(16px, calc(26 * var(--rl2-u)));
+  line-height: 1.45;
 }
 
 .rl2-form__again {
@@ -1438,12 +1722,110 @@ a.rl2-btn:focus-visible {
   font-style: italic;
   font-weight: 500;
   text-decoration: underline;
+  text-decoration-color: var(--rl2-gold);
   text-underline-offset: 4px;
+}
+
+/* ---- entrance and confirmation motion */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rl2 [data-reveal="draw-y"] { scale: 1 0; }
+
+  .rl2 .rl2-rsvp-frame .rl2-rule {
+    transition:
+      opacity 0.3s var(--rl2-ease) var(--rl2-d, 0ms),
+      scale 0.7s cubic-bezier(0.55, 0, 0.35, 1) var(--rl2-d, 0ms);
+  }
+
+  /* ornaments draw their strokes, then their leaves and pearls fill in */
+  .rl2 .rl2-orn[data-reveal="trace"] {
+    transition: opacity 0.4s var(--rl2-ease) var(--rl2-d, 0ms);
+  }
+  .rl2 [data-reveal="trace"] .rl2-orn__line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s var(--rl2-ease-ink) var(--rl2-d, 0ms);
+  }
+  .rl2 [data-reveal="trace"] .rl2-orn__fill {
+    opacity: 0;
+    transition: opacity 0.8s var(--rl2-ease) calc(var(--rl2-d, 0ms) + 0.45s);
+  }
+  .rl2 [data-shown] [data-reveal="trace"] .rl2-orn__line { stroke-dashoffset: 0; }
+  .rl2 [data-shown] [data-reveal="trace"] .rl2-orn__fill { opacity: 1; }
+
+  /* once drawn, light catches the foil */
+  .rl2 [data-shown] .rl2-rsvp-frame .rl2-orn,
+  .rl2 [data-shown] .rl2-mono__frame {
+    animation: rl2-foil 1.4s ease-in-out calc(var(--rl2-d, 0ms) + 1s) both;
+  }
+
+  /* then the fields, one after another */
+  .rl2 .rl2-rsvp-card .rl2-form > * {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity 0.7s var(--rl2-ease) var(--rl2-fd, 0.6s),
+      translate 0.9s var(--rl2-ease-out) var(--rl2-fd, 0.6s);
+  }
+  .rl2 .rl2-rsvp-card .rl2-form > :nth-child(2) { --rl2-fd: 0.7s; }
+  .rl2 .rl2-rsvp-card .rl2-form > :nth-child(3) { --rl2-fd: 0.8s; }
+  .rl2 .rl2-rsvp-card .rl2-form > :nth-child(4) { --rl2-fd: 0.9s; }
+  .rl2 .rl2-rsvp-card .rl2-form > :nth-child(n + 5) { --rl2-fd: 1s; }
+  .rl2 [data-shown] .rl2-rsvp-card .rl2-form > * {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* and a light passes over the button */
+  .rl2 [data-shown] .rl2-rsvp-card .rl2-form__submit {
+    animation: rl2-submit-sheen 1.3s var(--rl2-ease-ink) 1.7s;
+  }
+
+  .rl2-seal {
+    animation: rl2-seal-press 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .rl2-seal__glint {
+    animation: rl2-seal-glint 1.5s ease-in-out 1s both;
+  }
+  .rl2-form__status > :not(.rl2-seal) {
+    animation: rl2-status-in 0.9s var(--rl2-ease) 0.55s both;
+  }
+  .rl2-form__status > :nth-child(3) { animation-delay: 0.7s; }
+  .rl2-form__status > :nth-child(4) { animation-delay: 0.85s; }
+
+  @keyframes rl2-foil {
+    0%, 100% { filter: none; }
+    45% { filter: brightness(1.3) drop-shadow(0 0 2px rgb(255 228 170 / 0.7)); }
+  }
+
+  @keyframes rl2-submit-sheen {
+    from { background-position: 160% 0, 0 0; }
+    to { background-position: -60% 0, 0 0; }
+  }
+
+  @keyframes rl2-seal-press {
+    0% { opacity: 0; scale: 1.5; rotate: -10deg; }
+    55% { opacity: 1; scale: 0.95; rotate: 1.5deg; }
+    78% { scale: 1.02; rotate: 0deg; }
+    100% { opacity: 1; scale: 1; rotate: 0deg; }
+  }
+
+  @keyframes rl2-seal-glint {
+    0% { opacity: 0; background-position: 140% 0; }
+    20%, 75% { opacity: 1; }
+    100% { opacity: 0; background-position: -40% 0; }
+  }
+
+  @keyframes rl2-status-in {
+    from { opacity: 0; translate: 0 10px; }
+    to { opacity: 1; translate: none; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rl2-form__input,
   .rl2-form__choice,
+  .rl2-form__choice-input,
   .rl2-form__choice-input::before,
   .rl2-form__submit {
     transition: none;
@@ -1473,31 +1855,155 @@ a.rl2-btn:focus-visible {
 
 /* ------------------------------------------------------------------ music */
 
+/*
+ * The music medallion (Music.tsx): a burgundy (colourway) disc in a beaded
+ * double ring of antique gold, a golden harp at its heart. Playing, the
+ * beaded ring turns very slowly, a soft gold light breathes round it and
+ * light runs across the strings now and then, like a glissando; paused, the
+ * ring rests where it is, the light fades and a fine gold stroke crosses the harp. 44px to tap; the medallion itself is 40px.
+ */
 .rl2-music {
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(6px, calc(env(safe-area-inset-right) + 6px));
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
   z-index: 40;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--inv-accent);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--rl2-music) 82%, transparent);
-  box-shadow: 0 6px 22px rgb(0 0 0 / 0.28);
-  color: var(--inv-secondary);
-  backdrop-filter: blur(6px);
-  transition: opacity 0.6s var(--rl2-ease);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.6s var(--rl2-ease), scale 0.35s var(--rl2-ease);
 }
 
-.rl2-music svg { width: 20px; height: 20px; }
-.rl2-music[data-state="paused"] svg { opacity: 0.55; }
-.rl2-music:focus-visible { outline: 2px solid var(--inv-accent); outline-offset: 3px; }
+/* the disc */
+.rl2-music::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--rl2-music) 78%, #fff 22%), var(--rl2-music) 62%, color-mix(in srgb, var(--rl2-music) 70%, #000));
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.32), inset 0 1px 0 rgb(255 240 210 / 0.18);
+}
+
+/* the gold light round it, shown while playing */
+.rl2-music::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px rgb(213 187 138 / 0.5);
+  opacity: 0;
+  transition: opacity 0.9s var(--rl2-ease);
+  pointer-events: none;
+}
+.rl2-music[data-state="playing"]::after { opacity: 1; }
+
+.rl2-music svg {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+  transition: filter 0.35s var(--rl2-ease);
+}
+
+.rl2-music__line {
+  fill: none;
+  stroke: url(#rl2-music-gold);
+  stroke-width: 0.9;
+}
+.rl2-music__gem { fill: #c9a86a; }
+.rl2-music__engrave {
+  fill: none;
+  stroke: rgb(213 187 138 / 0.35);
+  stroke-width: 0.5;
+}
+.rl2-music__gold { fill: url(#rl2-music-gold); }
+.rl2-music__neck {
+  fill: none;
+  stroke: url(#rl2-music-gold);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.rl2-music__scroll {
+  fill: none;
+  stroke: url(#rl2-music-gold);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.rl2-music__string {
+  stroke: #ecdcb4;
+  stroke-width: 0.4;
+  opacity: 0.75;
+}
+.rl2-music__harp {
+  transition: opacity 0.6s var(--rl2-ease);
+}
+.rl2-music__mute {
+  fill: none;
+  stroke: #e2c88f;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s var(--rl2-ease);
+}
+.rl2-music[data-state="paused"] .rl2-music__harp { opacity: 0.72; }
+.rl2-music[data-state="playing"] .rl2-music__mute { stroke-dashoffset: 1; }
+
+.rl2-music:hover { scale: 1.06; }
+.rl2-music:hover svg { filter: brightness(1.18); }
+.rl2-music:active { scale: 0.94; transition-duration: 0.6s, 0.12s; }
+.rl2-music:focus-visible {
+  outline: 2px solid #d5bb8a;
+  outline-offset: 2px;
+}
 
 .rl2-experience:not([data-revealed]) .rl2-music {
   opacity: 0;
   pointer-events: none;
+}
+
+/* out of the way while a guest is filling in their reply */
+.rl2-experience:has(.rl2-form:focus-within) .rl2-music {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl2-music__ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rl2-music-turn 60s linear infinite paused;
+  }
+  .rl2-music[data-state="playing"] .rl2-music__ring { animation-play-state: running; }
+
+  .rl2-music[data-state="playing"]::after {
+    animation: rl2-music-breathe 4.8s ease-in-out infinite alternate;
+  }
+
+  .rl2-music[data-state="playing"] .rl2-music__string {
+    animation: rl2-music-pluck 4.2s ease-in-out infinite;
+  }
+
+  @keyframes rl2-music-pluck {
+    0%, 22%, 100% { opacity: 0.75; }
+    8% { opacity: 1; stroke: #fff6e0; }
+  }
+
+  @keyframes rl2-music-turn {
+    to { rotate: 360deg; }
+  }
+
+  @keyframes rl2-music-breathe {
+    from { scale: 1; }
+    to { scale: 1.09; }
+  }
 }
 
 /* ------------------------------------------------------------------ intro */
@@ -1848,11 +2354,11 @@ html:has(.rl2-intro) {
   .rl2 [data-reveal] {
     opacity: 0;
     transition:
-      opacity 1.1s var(--rl2-ease) var(--rl2-d, 0ms),
-      translate 1.4s var(--rl2-ease-out) var(--rl2-d, 0ms),
-      scale 1.5s var(--rl2-ease-out) var(--rl2-d, 0ms),
-      clip-path 2s var(--rl2-ease-ink) var(--rl2-d, 0ms),
-      mask-position 2s var(--rl2-ease-ink) var(--rl2-d, 0ms);
+      opacity 0.85s var(--rl2-ease) var(--rl2-d, 0ms),
+      translate 1.1s var(--rl2-ease-out) var(--rl2-d, 0ms),
+      scale 1.2s var(--rl2-ease-out) var(--rl2-d, 0ms),
+      clip-path 1.6s var(--rl2-ease-ink) var(--rl2-d, 0ms),
+      mask-position 1.6s var(--rl2-ease-ink) var(--rl2-d, 0ms);
   }
 
   .rl2 [data-reveal="rise"] { translate: 0 calc(26 * var(--rl2-u)); }
