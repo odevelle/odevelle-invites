@@ -7,7 +7,8 @@
  * Coverage:
  *  - same theme, different couples:   charlotte-henry vs amelia-oliver (royal-luxury v1)
  *  - released final design:           rafael-isabel (signature), leela-arjun (classic) on royal-luxury v2;
- *                                     chloe-shane: the same design in its Sage green colourway
+ *                                     chloe-shane: the same design in its Sage green colourway;
+ *                                     natasha-ryan on portuguese v3 (Portuguese Heritage)
  *  - same contract, every theme:      royal-luxury, portuguese, floral, beach
  *  - version pinning:                 ines-tomas (portuguese v1) vs sofia-daniel (portuguese v2)
  *  - packages:                        classic, signature, exclusive
@@ -556,6 +557,84 @@ const leelaArjunRecord = {
   media: [],
 } as const;
 
+/**
+ * Portuguese v3 (released): the Portuguese Heritage design, with the brief's demonstration
+ * content. Natasha (bride) and Ryan (groom) are fictional; venues, times and transport are
+ * editable demo data, not confirmed arrangements. No photos yet: the story's porcelain
+ * frames show their placeholders. No map links: none have been checked.
+ */
+const NR_EVENTS = {
+  doce: "d9416e57-f064-4806-a211-ef0e8024d494",
+  roce: "c716acd5-c464-46af-ad5a-ea16b4913a7a",
+  jevon: "acb810e2-02f1-454d-a55e-438134cc86b6",
+  nuptials: "560d7119-a13c-45ec-a294-38e89d0478e7",
+  reception: "87d46b6c-2f69-454d-8d56-d92937df86bf",
+  portonem: "98eba3a5-e1f7-46b4-b962-997aed99be40",
+} as const;
+
+const RESIDENCES = "Respective residences of the couple";
+
+const natashaRyanRecord = {
+  id: "aa9757e1-cb64-4940-b2fb-e1490fa23a4b",
+  slug: "natasha-ryan",
+  title: "Natasha & Ryan",
+  occasion: "wedding",
+  package: "signature",
+  designId: "portuguese",
+  designVersion: 3,
+  locale: "en-GB",
+  timeZone: "Asia/Kolkata",
+  primaryDate: "2027-02-14",
+  content: {
+    // Bride first, as the couple's names are written: "Natasha Dsouza & Ryan Fernandes".
+    hosts: [
+      { displayName: "Natasha", fullName: "Natasha Dsouza", parents: ["d.o. Mr. Cajetan Dsouza", "d.o. Mrs. Philomena Dsouza"] },
+      { displayName: "Ryan", fullName: "Ryan Fernandes", parents: ["s.o. Mr. Francis Fernandes", "s.o. Mrs. Lourdes Fernandes"] },
+    ],
+    scripture: { text: "Serve one another humbly in love.", reference: "Galatians 5:13" },
+    invitationLine: "Together with our families, we invite you to celebrate the sacrament of our Holy Matrimony.",
+    locationLine: "Goa, India",
+    story: {
+      title: "Our Story",
+      chapters: [
+        { title: "First Meet", date: "2021-08-16", body: "On a rainy afternoon in Goa, our paths crossed unexpectedly. What began with a shared umbrella soon became the beginning of something beautiful." },
+        { title: "Friendship", body: "From endless conversations and evening walks to sharing our dreams, our friendship grew stronger with every passing day, even when distance kept us apart." },
+        { title: "The Proposal", date: "2024-10-20", body: "At a dear friend’s wedding, after a beautiful evening of music and dancing, a simple question became the beginning of our forever." },
+      ],
+    },
+    eventTimeLabels: {
+      [NR_EVENTS.jevon]: "Following the Roce ceremony",
+      [NR_EVENTS.reception]: "6:30 PM onwards",
+    },
+    transport: [
+      { title: "Groom’s Side", forName: "Ryan Fernandes", pickup: "Near St. Anthony Chapel", address: "Aquem, Goa", departsAt: "2027-02-14T15:00:00+05:30" },
+      { title: "Bride’s Side", forName: "Natasha Dsouza", pickup: "Near O’Cuzenero", address: "Chandor, Goa", departsAt: "2027-02-14T14:40:00+05:30" },
+    ],
+    rsvpNote: "Your presence would make our celebration even more special. Kindly let us know if you will be joining us.",
+    rsvpDeadline: "2027-02-06",
+    closingMessage: "With love,",
+  },
+  appearance: {
+    palette: { primary: "#1639b0", secondary: "#c4633a", background: "#fcfce3", accent: "#b8892e" },
+    headingFont: "bodoni-moda",
+    bodyFont: "bodoni-moda",
+    scale: "standard",
+  },
+  designOptions: { intro: "video" },
+  // Demo venues: no map links until real, checked ones are added.
+  features: { maps: false },
+  publishedAt: "2026-12-01T12:00:00+00:00",
+  events: [
+    { id: NR_EVENTS.doce, kind: "other", title: "Doce", startsAt: "2027-02-11T16:00:00+05:30", endsAt: null, venueName: RESIDENCES, address: null, latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "Our wedding festivities begin with the traditional preparation of Doce, a beloved Goan sweet, bringing our families together in celebration.", rsvpEnabled: false, sortOrder: 0 },
+    { id: NR_EVENTS.roce, kind: "roce", title: "Roce", startsAt: "2027-02-12T19:30:00+05:30", endsAt: null, venueName: RESIDENCES, address: null, latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "Join us for the traditional Goan Catholic Roce ceremony, where our loved ones bless us with coconut milk as we prepare to begin our married life.", rsvpEnabled: false, sortOrder: 1 },
+    { id: NR_EVENTS.jevon, kind: "party", title: "Jevon", startsAt: "2027-02-12T21:00:00+05:30", endsAt: null, venueName: RESIDENCES, address: null, latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "An evening of traditional Goan food, music, laughter, and treasured moments shared with family and friends.", rsvpEnabled: false, sortOrder: 2 },
+    { id: NR_EVENTS.nuptials, kind: "ceremony", title: "Nuptials", startsAt: "2027-02-14T15:30:00+05:30", endsAt: null, venueName: "Our Lady of Gloria Church", address: "Varca, Goa", latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "Together with our families, we invite you to witness the exchange of our marriage vows and celebrate the sacrament of Holy Matrimony.", rsvpEnabled: true, sortOrder: 3 },
+    { id: NR_EVENTS.reception, kind: "reception", title: "Reception", startsAt: "2027-02-14T18:30:00+05:30", endsAt: null, venueName: "Mushroom Garden", address: "Guidolim, Chandor, Goa", latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "Join us for an unforgettable evening of music, dancing, dinner, laughter, and celebration as we begin our beautiful journey together.", rsvpEnabled: true, sortOrder: 4 },
+    { id: NR_EVENTS.portonem, kind: "party", title: "Second Day / Portonem", startsAt: "2027-02-15T19:30:00+05:30", endsAt: null, venueName: "Bride’s residence", address: "Zorivaddo, Aquem, Goa", latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "Keeping our Goan wedding traditions alive, we invite you to join us for Portonem, a joyful gathering with family and friends as our wedding celebrations continue.", rsvpEnabled: false, sortOrder: 5 },
+  ],
+  media: [],
+} as const;
+
 /** One host, a birthday, Classic: the contract isn't wedding-shaped. */
 const mayaRecord = {
   id: "b4370096-2972-4a9e-92fa-fd72d9cdc5ef",
@@ -637,6 +716,7 @@ export const fixtures: { status: "published" | "draft"; record: { slug: string }
   { status: "published", record: leelaArjunRecord },
   { status: "published", record: royalLuxuryReferenceRecord },
   { status: "published", record: chloeShaneRecord },
+  { status: "published", record: natashaRyanRecord },
   { status: "published", record: brokenThemeRecord },
   { status: "published", record: brokenContentRecord },
   { status: "draft", record: draftRecord },
@@ -655,6 +735,7 @@ export const RENDERABLE_FIXTURE_SLUGS = [
   "leela-arjun",
   "royal-luxury-reference",
   "chloe-shane",
+  "natasha-ryan",
 ] as const;
 
 /** Behaves like the database read: only published records, returned as plain JSON. */

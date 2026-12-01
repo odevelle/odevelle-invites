@@ -35,8 +35,10 @@ export type EventView = {
   endsAt?: string;
   /** e.g. "Saturday 12 June 2027", in the invitation's time zone and locale. */
   dateLabel: string;
-  /** e.g. "2:00 pm – 3:00 pm". */
+  /** e.g. "2:00 pm – 3:00 pm", or the couple's own wording (content.eventTimeLabels). */
   timeLabel: string;
+  /** True when timeLabel is the couple's own wording rather than a formatted time. */
+  timeLabelIsCustom: boolean;
   venueName?: string;
   address?: string;
   dressCode?: string;
@@ -56,8 +58,8 @@ export type InvitationView = {
   content: InvitationContent;
   /** "Charlotte & Henry", "Sofia", "Ana, Rui & family". */
   hostsLine: string;
-  /** The main date, if known: long and compact forms. */
-  date?: { long: string; compact: string };
+  /** The main date, if known: long and compact forms, and the calendar date itself (YYYY-MM-DD). */
+  date?: { long: string; compact: string; iso: string };
   events: EventView[];
   /** ISO instant the countdown runs to (the first event, else the main date). */
   countdownTarget?: string;
@@ -90,6 +92,7 @@ export function buildInvitationView(invitation: PublishedInvitation, mediaUrl: M
   const dateFmt = new Intl.DateTimeFormat(locale, { timeZone, weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const timeFmt = new Intl.DateTimeFormat(locale, { timeZone, hour: "numeric", minute: "2-digit" });
 
+  const timeLabels = invitation.content.eventTimeLabels ?? {};
   const events: EventView[] = [...invitation.events]
     .sort((a, b) => a.sortOrder - b.sortOrder || Date.parse(a.startsAt) - Date.parse(b.startsAt))
     .map((e) => ({
@@ -99,9 +102,12 @@ export function buildInvitationView(invitation: PublishedInvitation, mediaUrl: M
       startsAt: e.startsAt,
       endsAt: e.endsAt,
       dateLabel: dateFmt.format(new Date(e.startsAt)),
-      timeLabel: e.endsAt
-        ? `${timeFmt.format(new Date(e.startsAt))} – ${timeFmt.format(new Date(e.endsAt))}`
-        : timeFmt.format(new Date(e.startsAt)),
+      timeLabel:
+        timeLabels[e.id] ??
+        (e.endsAt
+          ? `${timeFmt.format(new Date(e.startsAt))} – ${timeFmt.format(new Date(e.endsAt))}`
+          : timeFmt.format(new Date(e.startsAt))),
+      timeLabelIsCustom: e.id in timeLabels,
       venueName: e.venueName,
       address: e.address,
       dressCode: e.dressCode,
@@ -166,6 +172,7 @@ function joinNames(names: string[]): string {
 function formatPrimaryDate(isoDate: string, locale: string) {
   const d = new Date(`${isoDate}T12:00:00Z`);
   return {
+    iso: isoDate,
     long: new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d),
     compact: new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" })
       .format(d)

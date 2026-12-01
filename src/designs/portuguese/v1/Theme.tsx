@@ -76,7 +76,7 @@ export default function PortugueseTheme({ invitation, options, appearance, featu
         </section>
       )}
 
-      {features.story && content.story && (
+      {features.story && content.story?.body && (
         <section data-section="story" className="mt-12">
           <h2 className={`${heading} text-3xl`}>{content.story.title ?? "Our story"}</h2>
           <RichText blocks={content.story.body} className="mt-4 space-y-3" />

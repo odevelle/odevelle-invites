@@ -1,7 +1,7 @@
 # Invitation themes
 
-How invitation themes are built, versioned and replaced. **Royal Luxury v2** is the first released final
-design; the other themes (and Royal Luxury v1) are still **provisional mocks** for building the platform.
+How invitation themes are built, versioned and replaced. **Royal Luxury v2** and **Portuguese v3** are the released
+final designs; the other themes (and Royal Luxury v1, Portuguese v1/v2) are still **provisional mocks** for building the platform.
 This guide covers swapping them for the final designs.
 
 ## What a theme is
@@ -152,3 +152,50 @@ Melina's "Cherry Red" design. Source: `design-sources/royal-luxury/`. Code: `src
   slices" (`public/designs/royal-luxury/v2/pearls/`, listed in `pearls.generated.ts`). CSS replays them over the
   ground colour with the video's timing: no video download, about 120 KB. Re-run `pearlsAnimation` if the video changes.
   The fixture `royal-luxury-reference` uses the PSD's placeholder copy for visual comparison with the design.
+
+## Portuguese v3: Portuguese Heritage (released)
+
+The "Port-Goa - Invite" PSD. Source: `design-sources/portuguese/handoff/` (the PSD, the 27 decorative originals and
+`portuguese-intro.mp4`, kept exactly as delivered). Code: `src/designs/portuguese/v3/`. Demo: `/sites/natasha-ryan`.
+Portuguese v1/v2 stay as provisional mocks until their fixtures move (`ines-tomas`, `sofia-daniel`).
+
+- **Assets.** `node scripts/design-assets/portuguese-v3.mjs [psd|art|video]` (needs `ag-psd`, a dev dependency, and
+  `ffmpeg` on PATH: `brew install ffmpeg`). Step `psd` exports the PSD's layers and artboard references to
+  `design-sources/portuguese/psd/`; `art` writes semantic, kebab-case WebP masters to `public/designs/portuguese/v3/`
+  (`{section}/{section}-{element}[-{state}].webp`); `video` writes the intro and loop. Placement (position, size,
+  rotation, mirroring) comes from the PSD; pixels from the handoff originals (the PSD holds them at about a quarter of
+  their resolution). Mirrored copies are one file flipped in CSS. Everything is listed in
+  `src/designs/portuguese/v3/asset-manifest.json`: id, original file name, new name, size, alpha, state and pair,
+  description, and every PSD placement. Components look assets up by id, so the manifest is the
+  original → renamed map.
+- **Layout.** Like Royal Luxury v2, `--pt3-u` is one PSD pixel and art is placed with the PSD's own numbers. The
+  column is the full width on phones; from 768px it is a centred portrait card sized so the 9:16 hero fits the
+  window (440–720px). The PSD's three artboards are stacked in order: hero, then date → ceremonies, then
+  transport → finale.
+- **Film.** `hero-intro-15s.mp4` is the original's first 15 s (the shutters open, the curtains part, the camera goes
+  through the window, the birds bring the name frame, which has unfolded by about 13.3 s). `hero-ambient-loop.mp4`
+  is 15–24 s of the settled scene, its last 2 s cross-dissolved into 13–15 s. Both come from one encode with a
+  keyframe at 15 s, split without re-encoding, so the hand-off and the loop seam are continuous. Both are colour-graded
+  (`GRADE` in the script: per-colour-range saturation so the curtains stay white) and upscaled to 1080 × 1920.
+  Like Royal Luxury's envelope, the film waits for a tap: a ring breathes over the closed shutters with "Tap to open"
+  (intent buffers, the tap plays; no Skip button). `HeroFilm` primes the loop's decoder during the intro,
+  dissolves into it, and pauses off screen. Scrolling on without opening settles the hero on the finished scene with
+  every word. The words come in on cue with the film. Reduced motion,
+  data saver, a refused autoplay or a slow start: the still scene (the loop's first frame) with every word shown.
+  An inline script picks the state before first paint.
+- **Ceremonies.** The PSD's staircase is scaled by 1.3 about the column centre, because the brief's ceremony copy is
+  about twice the PSD's and the PSD leaves only ~140–250px beside each flight. Flights keep their proportions,
+  and doors keep their PSD size. Doors are chosen by event kind (Roce, the church, the reception), with the rest in
+  the PSD's order; more than six ceremonies repeat the rhythm. Open states are laid over the closed art inside a
+  measured opening box (the handoff's pairs are aligned but regenerated, so whole-image crossfades would move the
+  flowers), revealed from the seam; a tap toggles them. Flights unfold with the scroll (CSS scroll-driven
+  animation, or a timed reveal where unsupported).
+- **Content it reads** (all optional, additive to the shared contract): `story.chapters` (up to three are shown,
+  one per porcelain frame, with photos from the gallery in order, or a monogram placeholder), `transport`,
+  `locationLine`, `eventTimeLabels` ("Following the Roce ceremony") and `rsvpDeadline` (enforced by the server
+  through `rsvpRules`). The bride is the first host: parents' lines sit under each name in the same order.
+- **Fonts.** The PSD's Dubiel (Italic and Plain) has no clear web licence (the Italic is marked "All Rights Reserved,
+  commercial distribution prohibited"), so Bodoni Moda (OFL), the closest open Didone, stands in at the PSD's
+  sizes. Newsreader is used for the countdown, as designed.
+- **Not yet in the design.** Lanterns are painted into the balcony (no layer to swing). The RSVP is the shared form
+  (no contact number, per-ceremony attendance or transport question yet: see the open items in the handover).

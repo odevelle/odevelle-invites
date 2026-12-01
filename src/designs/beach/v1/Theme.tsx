@@ -93,7 +93,7 @@ export default function BeachTheme({ invitation, options, appearance, features }
           </section>
         )}
 
-        {features.story && content.story && (
+        {features.story && content.story?.body && (
           <section data-section="story" className="mx-auto max-w-xl text-center">
             <h2 className={`${heading} text-3xl italic`}>{content.story.title ?? "Our story"}</h2>
             <RichText blocks={content.story.body} className="mt-4 space-y-3" />

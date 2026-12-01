@@ -13,7 +13,7 @@ test.describe("design registry", () => {
     expect([...new Set(allDesignDefinitions().map((d) => d.id))].sort()).toEqual([...CATALOGUE_DESIGN_IDS].sort());
     for (const id of CATALOGUE_DESIGN_IDS) expect(designLabels[id].displayName).toMatch(/Theme$/);
     expect(designLabels.beach.displayName).toBe("Destination Beach Theme");
-    expect(latestDesignVersion("portuguese")).toBe(2);
+    expect(latestDesignVersion("portuguese")).toBe(3);
     expect(latestDesignVersion("royal-luxury")).toBe(2);
   });
 
@@ -29,9 +29,10 @@ test.describe("design registry", () => {
     const released = allDesignDefinitions()
       .filter((d) => d.release === "released")
       .map((d) => `${d.id}@${d.version}`);
-    expect(released).toEqual(["royal-luxury@2"]);
+    expect(released.sort()).toEqual(["portuguese@3", "royal-luxury@2"]);
     // New invitations get the latest version, so a released design must be the newest.
     expect(latestDesignVersion("royal-luxury")).toBe(2);
+    expect(latestDesignVersion("portuguese")).toBe(3);
   });
 
   test("every design's defaults satisfy its own schemas and first preset", () => {
