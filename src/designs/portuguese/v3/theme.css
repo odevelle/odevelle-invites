@@ -1,0 +1,1111 @@
+/*
+ * Portuguese v3: Portuguese Heritage.
+ * Every class and keyframe is prefixed pt3- (CSS Modules don't work in this project; see docs/themes.md).
+ *
+ * Contents: page & column · type · art · reveals · hero & film · date · countdown · story ·
+ * ceremonies · transport · rsvp (frame, form) · finale · ambient motion · reduced motion.
+ */
+
+/* ------------------------------------------------------------ page & column */
+
+.pt3-root {
+  /* Brief's tokens; the palette preset supplies the same values, so couples can recolour. */
+  --pt3-ink: var(--inv-primary, #1639b0);
+  --pt3-page: var(--inv-background, #fcfce3);
+  --pt3-porcelain: #ffffff;
+  --pt3-terracotta: #c4633a;
+  --pt3-gold: #b8892e;
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-drive: cubic-bezier(0.45, 0, 0.12, 1);
+
+  container-type: inline-size;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--pt3-page);
+  color: var(--pt3-ink);
+  font-family: var(--inv-heading-font), "Bodoni Moda", Didot, "Bodoni 72", serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * The column: the full width on phones; from 768px a centred portrait card, sized so the
+ * 9:16 hero fits the window (never narrower than 440px, never wider than the PSD's 720).
+ * `--pt3-u` is one PSD pixel.
+ */
+.pt3 {
+  --pt3-w: 100cqw;
+  --pt3-u: calc(var(--pt3-w) / 720);
+  position: relative;
+  width: var(--pt3-w);
+  margin-inline: auto;
+  overflow: clip;
+  background: var(--pt3-page);
+}
+@media (min-width: 768px) {
+  .pt3-root {
+    /* A deeper, complementary ivory around the card. */
+    background: color-mix(in srgb, var(--pt3-page) 88%, #c9c08a);
+  }
+  .pt3 {
+    --pt3-w: min(100cqw, clamp(440px, calc(100svh * 0.5625), 720px));
+    box-shadow: 0 0 0 1px rgb(22 57 176 / 0.06), 0 30px 80px -30px rgb(60 50 10 / 0.25);
+  }
+}
+
+.pt3-sec {
+  position: relative;
+}
+
+.pt3-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pt3-block {
+  display: block;
+}
+.pt3-clip {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------- type */
+
+.pt3 h1,
+.pt3 h2,
+.pt3 h3,
+.pt3 p,
+.pt3 figure,
+.pt3 blockquote,
+.pt3 ol,
+.pt3 ul {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+.pt3 ol,
+.pt3 ul {
+  list-style: none;
+}
+.pt3-italic {
+  font-style: italic;
+}
+.pt3-plain {
+  font-style: normal;
+}
+/* Section headings: the PSD's 60px Dubiel Italic. */
+.pt3-title {
+  font-size: calc(60 * var(--pt3-u));
+  line-height: 1.12;
+  text-align: center;
+  letter-spacing: -0.005em;
+}
+.pt3-link {
+  display: inline-block;
+  margin-top: calc(10 * var(--pt3-u));
+  color: inherit;
+  font-style: italic;
+  font-size: max(calc(22 * var(--pt3-u)), 12px);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.pt3 :focus-visible {
+  outline: 2px solid var(--pt3-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ----------------------------------------------------------------------- art */
+
+.pt3-art {
+  position: absolute;
+  pointer-events: none;
+}
+.pt3-art__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.pt3-parallax {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------- reveals
+ * Each [data-reveal] (alone, or inside a [data-reveal-group]) starts hidden and settles
+ * when reveal.ts marks it (or its group) data-shown. Only with scripting and motion: with
+ * neither, everything is simply in place. Stagger: --pt3-d.
+ */
+
+.pt3 [data-reveal] {
+  transition:
+    opacity 900ms var(--ease-elegant) var(--pt3-d, 0ms),
+    translate 900ms var(--ease-elegant) var(--pt3-d, 0ms),
+    scale 900ms var(--ease-elegant) var(--pt3-d, 0ms),
+    rotate 900ms var(--ease-elegant) var(--pt3-d, 0ms),
+    clip-path 1400ms var(--ease-elegant) var(--pt3-d, 0ms);
+}
+.pt3 [data-reveal="plate"] {
+  transition-duration: 1100ms;
+}
+.pt3 [data-reveal="door"],
+.pt3 [data-reveal="garland"] {
+  transition-duration: 1200ms;
+}
+.pt3 [data-reveal="balcony"] {
+  transition-duration: 1700ms;
+}
+.pt3 [data-reveal="coach"] {
+  transition:
+    translate 1900ms var(--ease-drive) var(--pt3-d, 0ms),
+    opacity 700ms linear var(--pt3-d, 0ms);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :is(.pt3 [data-reveal-group]:not([data-shown]) [data-reveal], .pt3 [data-reveal]:not([data-reveal-group] [data-reveal]):not([data-shown])) {
+    &[data-reveal="rise"] {
+      opacity: 0;
+      translate: 0 calc(18 * var(--pt3-u));
+    }
+    &[data-reveal="fade"] {
+      opacity: 0;
+    }
+    /* Porcelain set down: a short, decelerating drop; solid, no bounce or spin. */
+    &[data-reveal="plate"] {
+      opacity: 0;
+      translate: 0 calc(-20 * var(--pt3-u));
+      scale: 0.975;
+    }
+    &[data-reveal="frame"] {
+      opacity: 0;
+      scale: 0.965;
+    }
+    &[data-reveal="garland"] {
+      opacity: 0;
+      translate: 0 calc(-28 * var(--pt3-u));
+    }
+    &[data-reveal="door"] {
+      opacity: 0;
+      translate: 0 calc(26 * var(--pt3-u));
+    }
+    &[data-reveal="stair"] {
+      clip-path: inset(0 0 100% 0);
+    }
+    &[data-reveal="photo"] {
+      opacity: 0;
+    }
+    &[data-reveal="balcony"] {
+      opacity: 0;
+      translate: 0 calc(44 * var(--pt3-u));
+    }
+    &[data-reveal="monogram"] {
+      opacity: 0;
+      scale: 0.88;
+    }
+    &[data-reveal="from-left"] {
+      opacity: 0;
+      translate: calc(-36 * var(--pt3-u)) 0;
+    }
+    &[data-reveal="from-right"] {
+      opacity: 0;
+      translate: calc(36 * var(--pt3-u)) 0;
+    }
+    &[data-reveal="coach"].pt3-coach--from-left {
+      opacity: 0;
+      translate: -78% 0;
+    }
+    &[data-reveal="coach"].pt3-coach--from-right {
+      opacity: 0;
+      translate: 78% 0;
+    }
+  }
+}
+
+/* -------------------------------------------------------------- hero & film */
+
+.pt3-hero__stage {
+  position: relative;
+  overflow: hidden;
+  background: #8fc0ea;
+}
+.pt3-hero__still,
+.pt3-film,
+.pt3-film__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pt3-hero__still,
+.pt3-film__video {
+  object-fit: cover;
+}
+.pt3-film__video,
+.pt3-film__poster {
+  display: none;
+  background: transparent;
+}
+.pt3-hero:is([data-film="intro"], [data-film="playing"]) .pt3-film__poster {
+  display: block;
+}
+.pt3-hero:is([data-film="intro"], [data-film="playing"]) .pt3-film__intro,
+.pt3-hero:is([data-film="playing"], [data-film="loop"]) .pt3-film__loop {
+  display: block;
+}
+
+.pt3-hero__words {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  /* A breath of light behind the cobalt, for legibility over the painted sky. */
+  text-shadow: 0 0 calc(14 * var(--pt3-u)) rgb(255 255 255 / 0.45);
+}
+.pt3-hero__quote {
+  font-size: calc(35 * var(--pt3-u));
+  line-height: 1.08;
+}
+.pt3-hero__ref {
+  margin-top: calc(10 * var(--pt3-u));
+  font-size: calc(25 * var(--pt3-u));
+}
+.pt3-hero__names {
+  font-size: calc(47 * var(--pt3-u));
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+}
+.pt3-amp {
+  font-size: 0.82em;
+}
+.pt3-hero__parents {
+  font-size: calc(22.5 * var(--pt3-u));
+  line-height: 1.12;
+}
+.pt3-hero__parents--left {
+  text-align: left;
+}
+.pt3-hero__parents--right {
+  text-align: right;
+}
+.pt3-hero__line {
+  font-size: calc(24 * var(--pt3-u));
+  line-height: 1.17;
+}
+.pt3-hero__date {
+  margin-top: calc(9 * var(--pt3-u));
+  font-size: calc(26 * var(--pt3-u));
+  line-height: 1.15;
+}
+.pt3-hero__place {
+  margin-top: calc(2 * var(--pt3-u));
+  font-size: calc(24 * var(--pt3-u));
+}
+
+/* The words come in on cue with the film (HeroFilm sets data-cues). */
+@media (prefers-reduced-motion: no-preference) {
+  .pt3-hero [data-cue] {
+    transition:
+      opacity 1000ms var(--ease-elegant) var(--pt3-d, 0ms),
+      translate 1000ms var(--ease-elegant) var(--pt3-d, 0ms);
+  }
+  .pt3-hero:is([data-film="intro"], [data-film="playing"]) [data-cue] {
+    opacity: 0;
+    translate: 0 calc(12 * var(--pt3-u));
+  }
+  .pt3-hero[data-cues~="quote"] [data-cue="quote"],
+  .pt3-hero[data-cues~="names"] [data-cue="names"],
+  .pt3-hero[data-cues~="rest"] [data-cue="rest"] {
+    opacity: 1;
+    translate: none;
+  }
+  .pt3-hero [data-cue="names"] {
+    transition-duration: 1400ms;
+  }
+}
+
+/* The intro dissolves into the loop (the loop runs beneath it), so the hand-off has no cut. */
+.pt3-hero[data-film="loop"] .pt3-film__intro {
+  display: block;
+  opacity: 0;
+  transition: opacity 520ms var(--ease-gentle);
+}
+
+/*
+ * Tap to open, in the manner of Royal Luxury's seal: over the closed shutters a cream ring
+ * breathes around their seam, with "Tap to open" beneath; the whole window is the
+ * button. It gives a little under the finger; on the tap it opens outward and fades as the
+ * shutters begin to part.
+ */
+.pt3-open {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pt3-hero[data-film="intro"] .pt3-open {
+  display: block;
+}
+.pt3-open:focus-visible {
+  outline: none;
+}
+.pt3-open__halo {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transition:
+    opacity 0.8s var(--ease-elegant),
+    scale 0.9s var(--ease-elegant);
+}
+.pt3-open__halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 calc(1.6 * var(--pt3-u)) rgb(255 251 234 / 0.85),
+    0 0 calc(34 * var(--pt3-u)) calc(6 * var(--pt3-u)) rgb(255 248 222 / 0.5),
+    inset 0 0 calc(28 * var(--pt3-u)) rgb(255 248 222 / 0.35);
+}
+.pt3-open:focus-visible .pt3-open__halo::before {
+  box-shadow:
+    0 0 0 calc(3 * var(--pt3-u)) #fffbea,
+    0 0 calc(40 * var(--pt3-u)) calc(10 * var(--pt3-u)) rgb(255 248 222 / 0.7);
+}
+.pt3-open:active .pt3-open__halo {
+  scale: 0.93;
+  transition-duration: 0.15s;
+}
+.pt3-open__glint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(14 * var(--pt3-u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(circle, #fffbea 0%, rgb(255 248 222 / 0.6) 45%, transparent 72%);
+  box-shadow: 0 0 calc(18 * var(--pt3-u)) calc(4 * var(--pt3-u)) rgb(255 248 222 / 0.55);
+}
+.pt3-hero[data-film]:not([data-film="intro"]) .pt3-open__halo {
+  opacity: 0;
+  scale: 1.35;
+}
+.pt3-open__hint {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+/* A small frosted cobalt pill, so the words read cleanly over the beaded slats. */
+.pt3-open__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.5em 1.15em 0.55em 0.9em;
+  border: 1px solid rgb(255 251 234 / 0.45);
+  border-radius: 999px;
+  background: rgb(14 30 98 / 0.52);
+  box-shadow: 0 6px 22px -8px rgb(6 14 50 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(6px) saturate(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  color: #fffbea;
+  font-size: max(calc(25 * var(--pt3-u)), 14px);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgb(6 14 50 / 0.5);
+}
+.pt3-open__icon {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+}
+.pt3-open__ripple {
+  transform-origin: 12px 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt3-open__halo::before {
+    animation: pt3-halo 2.8s var(--ease-gentle) infinite;
+  }
+  .pt3-open__pill {
+    animation: pt3-hint 2.8s var(--ease-gentle) infinite;
+  }
+  .pt3-open__ripple {
+    animation: pt3-ripple 2.8s var(--ease-elegant) infinite;
+  }
+  .pt3-open__glint {
+    animation: pt3-hint 2.8s var(--ease-gentle) infinite;
+  }
+}
+@keyframes pt3-ripple {
+  0% {
+    scale: 0.55;
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    scale: 1.25;
+    opacity: 0;
+  }
+}
+@keyframes pt3-halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.95;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+@keyframes pt3-hint {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------- date */
+
+.pt3-date__time {
+  display: block;
+}
+.pt3-plate {
+  position: absolute;
+  display: block;
+}
+.pt3-plate__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The PSD's group shadow: 10px at 120°, 13px, umber 29%. */
+  filter: drop-shadow(calc(5 * var(--pt3-u)) calc(8.7 * var(--pt3-u)) calc(6.5 * var(--pt3-u)) rgb(64 44 0 / 0.29));
+}
+.pt3-plate__text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--fs) * var(--pt3-u));
+  line-height: 1;
+}
+.pt3-plate__text--month {
+  letter-spacing: -0.021em;
+}
+
+/* ----------------------------------------------------------------- countdown */
+
+.pt3-countdown__title {
+  font-size: calc(50 * var(--pt3-u));
+  line-height: 1.1;
+  text-align: center;
+}
+.pt3-clock__unit {
+  display: grid;
+  justify-items: center;
+  font-family: var(--pt3-countdown-font), Georgia, serif;
+}
+.pt3-clock__value {
+  font-size: calc(63.7 * var(--pt3-u));
+  line-height: 1;
+  font-variation-settings: "opsz" 36;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.pt3-clock__label {
+  margin-top: calc(4 * var(--pt3-u));
+  font-size: max(calc(17.2 * var(--pt3-u)), 9px);
+  font-style: italic;
+  font-variation-settings: "opsz" 24;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.pt3-clock__message {
+  font-size: calc(44 * var(--pt3-u));
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------- story */
+
+.pt3-porcelain .pt3-art__img {
+  /* The PSD's plate shadow: 8px at 120°, 16px, olive 22%. */
+  filter: drop-shadow(calc(4 * var(--pt3-u)) calc(6.9 * var(--pt3-u)) calc(8 * var(--pt3-u)) rgb(90 90 66 / 0.22));
+}
+.pt3-photo {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pt3-photo__img {
+  object-fit: cover;
+  transition: scale 1800ms var(--ease-elegant) var(--pt3-d, 0ms);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .pt3 [data-reveal-group]:not([data-shown]) .pt3-photo__img {
+    scale: 1.07;
+  }
+}
+.pt3-photo__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #fbfbf3 55%, #f1f0e2 100%);
+  box-shadow: inset 0 0 calc(18 * var(--pt3-u)) rgb(60 60 30 / 0.12);
+  color: rgb(22 57 176 / 0.34);
+  font-size: calc(38 * var(--pt3-u));
+  letter-spacing: 0.02em;
+}
+.pt3-chapter__title {
+  font-size: calc(44 * var(--pt3-u));
+  line-height: 1.12;
+}
+.pt3-chapter__date {
+  margin-top: calc(4 * var(--pt3-u));
+  font-size: calc(26 * var(--pt3-u));
+  line-height: 1.2;
+}
+.pt3-chapter__body {
+  margin-top: calc(12 * var(--pt3-u));
+  font-size: max(calc(25 * var(--pt3-u)), 11.5px);
+  line-height: 1.22;
+}
+.pt3-chapter__text--right {
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------- ceremonies */
+
+.pt3-ceremonies__subtitle {
+  font-size: calc(30 * var(--pt3-u));
+  line-height: 1.2;
+  text-align: center;
+}
+.pt3-flight {
+  position: absolute;
+  pointer-events: none;
+}
+/* The staircase unfolds with the scroll where scroll-driven animations exist; else the reveal transition. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pt3-flight {
+      animation: pt3-stair linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 52%;
+    }
+  }
+}
+@keyframes pt3-stair {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.pt3-door {
+  position: absolute;
+}
+.pt3-door__closed,
+.pt3-door__open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+/* Open state: laid over the closed art inside the opening, revealed from the seam outwards. */
+.pt3-door__open {
+  opacity: 0;
+  clip-path: inset(var(--seam-t) calc(100% - var(--seam-x)) var(--seam-b) var(--seam-x));
+  transition:
+    clip-path 1500ms var(--ease-elegant),
+    opacity 450ms linear;
+}
+.pt3-door[data-open="true"] .pt3-door__open {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+/* Opening by itself: after the words have come in. A tap answers at once. */
+.pt3-door[data-open="true"]:not([data-tapped]) .pt3-door__open {
+  transition-delay: 950ms;
+}
+.pt3-door[data-door="portonem"] .pt3-door__open {
+  transition:
+    clip-path 1800ms var(--ease-gentle),
+    opacity 600ms linear;
+}
+.pt3-door__toggle {
+  position: absolute;
+  inset: 8% 10%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.pt3-ceremony__text {
+  position: absolute;
+}
+.pt3-ceremony__text--right {
+  text-align: right;
+}
+.pt3-ceremony__title {
+  font-size: calc(48 * var(--pt3-u));
+  line-height: 1.1;
+}
+.pt3-ceremony__when {
+  margin-top: calc(6 * var(--pt3-u));
+  font-size: max(calc(25 * var(--pt3-u)), 11.5px);
+  line-height: 1.18;
+}
+.pt3-ceremony__time {
+  font-size: 0.92em;
+}
+.pt3-ceremony__desc {
+  margin-top: calc(10 * var(--pt3-u));
+  font-size: max(calc(22.5 * var(--pt3-u)), 11px);
+  line-height: 1.24;
+}
+.pt3-ceremony__venue {
+  margin-top: calc(8 * var(--pt3-u));
+  font-size: max(calc(22.5 * var(--pt3-u)), 11px);
+  line-height: 1.24;
+  font-weight: 600;
+}
+.pt3-ceremony__venue-line {
+  display: block;
+}
+
+/* ----------------------------------------------------------------- transport */
+
+.pt3-coach-window {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pt3-coach {
+  position: absolute;
+}
+.pt3-coach .pt3-art__img {
+  filter: drop-shadow(calc(5 * var(--pt3-u)) calc(8.7 * var(--pt3-u)) calc(6.5 * var(--pt3-u)) rgb(64 44 0 / 0.29));
+}
+.pt3-leg__text {
+  position: absolute;
+}
+.pt3-leg__text--right {
+  text-align: right;
+}
+.pt3-leg__title {
+  font-size: calc(44 * var(--pt3-u));
+  line-height: 1.1;
+}
+.pt3-leg__for {
+  font-size: max(calc(23 * var(--pt3-u)), 11px);
+  line-height: 1.3;
+}
+.pt3-leg__body {
+  margin-top: calc(10 * var(--pt3-u));
+  font-size: max(calc(25 * var(--pt3-u)), 11.5px);
+  line-height: 1.16;
+}
+.pt3-leg__note {
+  margin-top: calc(8 * var(--pt3-u));
+  font-size: max(calc(22 * var(--pt3-u)), 11px);
+}
+
+/* ---------------------------------------------------------------------- rsvp */
+
+.pt3-rsvp {
+  position: relative;
+  padding-bottom: calc(60 * var(--pt3-u));
+}
+/* The floral outline as a nine-slice: corners and crests keep their shape, side vines repeat. */
+.pt3-rsvp__frame {
+  position: relative;
+  box-sizing: border-box;
+  min-height: calc(960 * var(--pt3-u));
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(87.5 * var(--pt3-u)) calc(68.75 * var(--pt3-u));
+  /* Fetched only as the section nears (Experience sets data-near), or always without scripting. */
+  border-image-slice: 140 110;
+  border-image-width: calc(87.5 * var(--pt3-u)) calc(68.75 * var(--pt3-u));
+  border-image-repeat: round;
+}
+.pt3-rsvp__frame[data-near] {
+  border-image-source: var(--frame-src);
+}
+@media (scripting: none) {
+  .pt3-rsvp__frame {
+    border-image-source: var(--frame-src);
+  }
+}
+.pt3-rsvp__decor {
+  /* Positions are frame-relative (PSD units), measured from the border box. */
+  position: absolute;
+  inset: calc(-87.5 * var(--pt3-u)) calc(-68.75 * var(--pt3-u));
+  pointer-events: none;
+  z-index: 0;
+}
+.pt3-rsvp__vase .pt3-art__img {
+  filter: drop-shadow(calc(5 * var(--pt3-u)) calc(8.7 * var(--pt3-u)) calc(6.5 * var(--pt3-u)) rgb(64 44 0 / 0.29));
+}
+.pt3-rsvp__content {
+  position: relative;
+  z-index: 1;
+  padding: calc(68 * var(--pt3-u)) calc(16 * var(--pt3-u)) calc(250 * var(--pt3-u));
+  text-align: center;
+}
+.pt3-rsvp__title {
+  font-size: calc(60 * var(--pt3-u));
+}
+.pt3-rsvp__note {
+  max-width: 30em;
+  margin: calc(18 * var(--pt3-u)) auto 0;
+  font-size: max(calc(25 * var(--pt3-u)), 13px);
+  line-height: 1.3;
+}
+.pt3-rsvp__deadline {
+  margin-top: calc(14 * var(--pt3-u));
+  font-size: max(calc(25 * var(--pt3-u)), 13px);
+  font-weight: 600;
+}
+.pt3-rsvp__form {
+  margin-top: calc(34 * var(--pt3-u));
+}
+
+/* rsvp form: Portuguese stationery. Real px sizes (inputs ≥ 16px so iOS doesn't zoom). */
+.pt3-form {
+  display: grid;
+  gap: clamp(14px, calc(26 * var(--pt3-u)), 22px);
+  text-align: left;
+  font-family: var(--inv-body-font), var(--inv-heading-font), serif;
+  color: var(--pt3-ink);
+}
+.pt3-form__field,
+.pt3-form__group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pt3-form__label {
+  font-style: italic;
+  font-size: clamp(15px, calc(27 * var(--pt3-u)), 18px);
+  line-height: 1.25;
+}
+.pt3-form__legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.pt3-form__hint {
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgb(22 57 176 / 0.78);
+}
+.pt3-form__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid rgb(22 57 176 / 0.55);
+  border-radius: 2px;
+  background: rgb(255 255 248 / 0.94);
+  box-shadow: inset 0 0 0 3px rgb(252 252 227 / 0.9), inset 0 0 0 4px rgb(22 57 176 / 0.12);
+  color: #142f8f;
+  font: 16px/1.3 var(--inv-body-font), serif;
+}
+.pt3-form__input::placeholder {
+  color: rgb(22 57 176 / 0.45);
+  font-style: italic;
+}
+.pt3-form__input:focus-visible {
+  outline: 2px solid var(--pt3-ink);
+  outline-offset: 1px;
+}
+.pt3-form__textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+.pt3-form__select {
+  max-width: 11rem;
+  cursor: pointer;
+}
+.pt3-form__choices {
+  display: grid;
+  gap: 8px;
+}
+.pt3-form__choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid rgb(22 57 176 / 0.45);
+  border-radius: 2px;
+  background: rgb(255 255 248 / 0.9);
+  font-style: italic;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.pt3-form__choice:has(:checked) {
+  border-color: var(--pt3-ink);
+  background: rgb(22 57 176 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--pt3-ink);
+}
+.pt3-form__choice:has(:focus-visible) {
+  outline: 2px solid var(--pt3-ink);
+  outline-offset: 2px;
+}
+.pt3-form__choice-input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--pt3-ink);
+}
+.pt3-form__error {
+  font-size: 14px;
+  font-style: italic;
+  color: #a3241b;
+}
+.pt3-form__alert {
+  padding: 10px 12px;
+  border: 1px solid rgb(163 36 27 / 0.4);
+  background: rgb(255 244 240 / 0.95);
+  color: #8a1f17;
+  font-size: 15px;
+}
+.pt3-form__privacy {
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.4;
+  color: rgb(22 57 176 / 0.78);
+}
+.pt3-form__submit {
+  justify-self: center;
+  min-height: 48px;
+  padding: 0 34px;
+  border: 1px solid var(--pt3-ink);
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--pt3-page), inset 0 0 0 4px rgb(22 57 176 / 0.35);
+  color: var(--pt3-ink);
+  font: italic 17px/1 var(--inv-heading-font), serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.pt3-form__submit:hover:not(:disabled) {
+  background: var(--pt3-ink);
+  color: var(--pt3-page);
+  box-shadow: inset 0 0 0 3px var(--pt3-ink), inset 0 0 0 4px rgb(252 252 227 / 0.5);
+}
+.pt3-form__submit:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+.pt3-form__status {
+  display: grid;
+  gap: 8px;
+  padding: 18px 6px;
+  text-align: center;
+  font-style: italic;
+  font-size: 16px;
+}
+.pt3-form__status:focus {
+  outline: none;
+}
+.pt3-form__status-title {
+  font-size: clamp(20px, calc(40 * var(--pt3-u)), 26px);
+}
+.pt3-form__again {
+  justify-self: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: italic 15px var(--inv-heading-font), serif;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------------------- finale */
+
+.pt3-finale__title {
+  font-size: calc(45.9 * var(--pt3-u));
+  line-height: 1.1;
+  text-align: center;
+}
+.pt3-monogram {
+  position: absolute;
+}
+.pt3-monogram__a,
+.pt3-monogram__b,
+.pt3-monogram__amp {
+  position: absolute;
+  line-height: 1;
+}
+/* Interlaced initials, as the PSD's G/B: the first high left, the second low right. */
+.pt3-monogram__a {
+  left: 28%;
+  top: 22%;
+  font-size: calc(58 * var(--pt3-u));
+}
+.pt3-monogram__amp {
+  left: 47%;
+  top: 43%;
+  font-size: calc(20 * var(--pt3-u));
+  opacity: 0.8;
+}
+.pt3-monogram__b {
+  left: 50%;
+  top: 41%;
+  font-size: calc(54 * var(--pt3-u));
+}
+.pt3-finale__save {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  /* Light behind the words where they cross the beadwork. */
+  text-shadow: 0 0 calc(10 * var(--pt3-u)) rgb(252 252 227 / 0.9), 0 0 calc(3 * var(--pt3-u)) rgb(252 252 227 / 0.9);
+}
+.pt3-finale__save-label {
+  font-size: calc(35 * var(--pt3-u));
+  line-height: 1.15;
+}
+.pt3-finale__save-date {
+  font-size: calc(40 * var(--pt3-u));
+  line-height: 1.15;
+  font-weight: 600;
+  font-style: italic;
+}
+.pt3-finale__signoff {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.pt3-finale__couple {
+  font-size: calc(54 * var(--pt3-u));
+  line-height: 1.1;
+}
+.pt3-finale__closing {
+  margin-top: calc(24 * var(--pt3-u));
+  font-size: max(calc(26 * var(--pt3-u)), 13px);
+}
+.pt3-finale__names {
+  margin-top: calc(6 * var(--pt3-u));
+  font-size: max(calc(28 * var(--pt3-u)), 13px);
+}
+
+/* ------------------------------------------------------------ ambient motion
+ * Fabric, petals and fronds on their own slow breeze; only while their section is on
+ * screen (Experience sets data-inview) and only with motion welcome.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .pt3-garland .pt3-art__img {
+    transform-origin: 50% 2%;
+    animation: pt3-sway 6.6s var(--ease-gentle) infinite alternate both;
+  }
+  .pt3-garland--b .pt3-art__img {
+    animation-duration: 7.8s;
+    animation-delay: -3.1s;
+  }
+  .pt3-palm .pt3-art__img {
+    transform-origin: 40% 96%;
+    animation: pt3-palm 7.4s var(--ease-gentle) infinite alternate both;
+  }
+  .pt3-palm--right .pt3-art__img {
+    transform-origin: 60% 96%;
+    animation-duration: 8.3s;
+    animation-delay: -2.6s;
+  }
+  [data-ambient-scope]:not([data-inview]) :is(.pt3-garland, .pt3-palm) .pt3-art__img {
+    animation-play-state: paused;
+  }
+
+  /* A little depth with the scroll, where scroll-driven animations exist. */
+  @supports (animation-timeline: view()) {
+    .pt3-parallax--garland {
+      animation: pt3-drift-down linear both;
+      animation-timeline: view();
+    }
+    .pt3-parallax--palm {
+      animation: pt3-drift-up linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes pt3-sway {
+  from {
+    rotate: -0.9deg;
+  }
+  to {
+    rotate: 0.9deg;
+  }
+}
+@keyframes pt3-palm {
+  from {
+    rotate: -1.3deg;
+  }
+  to {
+    rotate: 1deg;
+  }
+}
+@keyframes pt3-drift-down {
+  from {
+    translate: 0 calc(-12 * var(--pt3-u));
+  }
+  to {
+    translate: 0 calc(12 * var(--pt3-u));
+  }
+}
+@keyframes pt3-drift-up {
+  from {
+    translate: 0 calc(16 * var(--pt3-u));
+  }
+  to {
+    translate: 0 calc(-10 * var(--pt3-u));
+  }
+}
+@keyframes pt3-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .pt3 [data-reveal],
+  .pt3-door__open,
+  .pt3-photo__img {
+    transition: none !important;
+  }
+}

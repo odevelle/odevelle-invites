@@ -6,6 +6,7 @@ import { beachV1 } from "./beach/v1/definition";
 import { floralV1 } from "./floral/v1/definition";
 import { portugueseV1 } from "./portuguese/v1/definition";
 import { portugueseV2 } from "./portuguese/v2/definition";
+import { portugueseV3 } from "./portuguese/v3/definition";
 import { royalLuxuryV1 } from "./royal-luxury/v1/definition";
 import { royalLuxuryV2 } from "./royal-luxury/v2/definition";
 
@@ -29,14 +30,18 @@ import { royalLuxuryV2 } from "./royal-luxury/v2/definition";
  */
 const definitions = {
   "royal-luxury": { 1: royalLuxuryV1, 2: royalLuxuryV2 },
-  portuguese: { 1: portugueseV1, 2: portugueseV2 },
+  portuguese: { 1: portugueseV1, 2: portugueseV2, 3: portugueseV3 },
   floral: { 1: floralV1 },
   beach: { 1: beachV1 },
 } as const satisfies Record<DesignId, Record<number, AnyDesignDefinition>>;
 
 const loaders = {
   "royal-luxury": { 1: () => import("./royal-luxury/v1/Theme"), 2: () => import("./royal-luxury/v2/Theme") },
-  portuguese: { 1: () => import("./portuguese/v1/Theme"), 2: () => import("./portuguese/v2/Theme") },
+  portuguese: {
+    1: () => import("./portuguese/v1/Theme"),
+    2: () => import("./portuguese/v2/Theme"),
+    3: () => import("./portuguese/v3/Theme"),
+  },
   floral: { 1: () => import("./floral/v1/Theme") },
   beach: { 1: () => import("./beach/v1/Theme") },
 } as const satisfies Record<DesignId, Record<number, ThemeLoader>>;

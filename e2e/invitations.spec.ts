@@ -20,6 +20,7 @@ const RENDERABLE = [
   { slug: "leela-arjun", theme: "royal-luxury", version: "2", hosts: "Leela & Arjun" },
   { slug: "royal-luxury-reference", theme: "royal-luxury", version: "2", hosts: "Groom & Bride" },
   { slug: "chloe-shane", theme: "royal-luxury", version: "2", hosts: "Shane & Chloe" },
+  { slug: "natasha-ryan", theme: "portuguese", version: "3", hosts: "Ryan Fernandes" },
 ];
 
 const open = async (page: Page, slug: string) => {

@@ -27,7 +27,10 @@ export function rsvpRules(invitation: PublishedInvitation): RsvpRules | undefine
   if (!invitation.features.rsvp) return undefined;
 
   const rsvpEvents = invitation.events.filter((e) => e.rsvpEnabled);
-  const closes = closesAt(invitation, rsvpEvents.length ? rsvpEvents : invitation.events);
+  let closes = closesAt(invitation, rsvpEvents.length ? rsvpEvents : invitation.events);
+  // The couple's own deadline (end of that day, their time zone), if it comes first.
+  const deadline = invitation.content.rsvpDeadline;
+  if (deadline) closes = Math.min(closes, endOfDayIn(deadline, invitation.timeZone));
   return {
     closesAt: Number.isFinite(closes) ? new Date(closes).toISOString() : undefined,
     maxPartySize: RSVP_MAX_GUESTS,
@@ -37,6 +40,25 @@ export function rsvpRules(invitation: PublishedInvitation): RsvpRules | undefine
 
 export const isRsvpOpen = (rules: Pick<RsvpRules, "closesAt">, now: Date): boolean =>
   !rules.closesAt || now.getTime() < Date.parse(rules.closesAt);
+
+/** The instant a calendar day ends (next midnight) in an IANA time zone. */
+export function endOfDayIn(isoDate: string, timeZone: string): number {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const midnightUtc = Date.UTC(y, m - 1, d + 1);
+  // Offset of the zone at that moment (twice, in case the guess crosses a DST change).
+  let t = midnightUtc - zoneOffset(midnightUtc, timeZone);
+  t = midnightUtc - zoneOffset(t, timeZone);
+  return t;
+}
+
+function zoneOffset(at: number, timeZone: string): number {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(new Date(at))
+      .map((p) => [p.type, Number(p.value)]),
+  );
+  return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second) - Math.floor(at / 1000) * 1000;
+}
 
 function closesAt(invitation: PublishedInvitation, events: { startsAt: string }[]): number {
   if (events.length) return Math.max(...events.map((e) => Date.parse(e.startsAt)));

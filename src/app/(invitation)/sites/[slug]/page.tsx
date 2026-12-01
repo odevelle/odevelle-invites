@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getPublishedInvitationRecord } from "@/invitation/queries";
+import { parsePublishedInvitation } from "@/invitation/parse";
 import { InvitationRenderer } from "@/invitation/render";
 import { isUsableSlug } from "@/lib/tenant/slug";
 
@@ -19,8 +20,22 @@ export async function generateMetadata({ params }: PageProps<"/sites/[slug]">): 
   const { slug } = await params;
   if (!isUsableSlug(slug)) return {};
   const record = await getPublishedInvitationRecord(slug);
-  const title = record && typeof record === "object" && "title" in record ? String(record.title) : undefined;
-  return title ? { title: `${title} · Invitation` } : {};
+  const parsed = record ? parsePublishedInvitation(record) : null;
+  if (!parsed?.ok) {
+    const title = record && typeof record === "object" && "title" in record ? String(record.title) : undefined;
+    return title ? { title: `${title} · Invitation` } : {};
+  }
+  // Link previews (WhatsApp, Messages…): the couple, their invitation line and the date.
+  const inv = parsed.invitation;
+  const when = inv.primaryDate
+    ? new Intl.DateTimeFormat(inv.locale, { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(`${inv.primaryDate}T12:00:00Z`))
+    : undefined;
+  const description = [inv.content.invitationLine ?? inv.content.eyebrow, when].filter(Boolean).join(" · ") || undefined;
+  return {
+    title: `${inv.title} · Invitation`,
+    description,
+    openGraph: { title: inv.title, description, type: "website" },
+  };
 }
 
 export default function InvitationPage({ params }: PageProps<"/sites/[slug]">) {

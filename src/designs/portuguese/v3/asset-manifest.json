@@ -1,0 +1,1056 @@
+{
+ "theme": "portuguese",
+ "version": 3,
+ "generatedBy": "scripts/design-assets/portuguese-v3.mjs",
+ "basePath": "/designs/portuguese/v3/",
+ "units": "PSD pixels; each artboard is 720 wide (hero 720×1280, main 720×5178, closing 720×2993)",
+ "originals": "design-sources/portuguese/handoff/ (git-ignored, kept unmodified)",
+ "assets": [
+  {
+   "id": "hero-intro-15s",
+   "originalFilename": "portuguese-intro.mp4",
+   "filename": "hero-intro-15s.mp4",
+   "path": "videos/hero-intro-15s.mp4",
+   "description": "Intro: blue shutters open, curtains part, through the window to the beaded villa; two birds bring the name frame (0–15 s of the original, colour-graded, 1080 × 1920, H.264)",
+   "section": "hero",
+   "category": "video",
+   "width": 1080,
+   "height": 1920,
+   "bytes": 4596288,
+   "transparent": false,
+   "decorative": true,
+   "durationSeconds": 15,
+   "plays": "once",
+   "placements": [
+    {
+     "artboard": "hero",
+     "x": 0,
+     "y": 0,
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "hero-ambient-loop",
+   "originalFilename": "portuguese-intro.mp4",
+   "filename": "hero-ambient-loop.mp4",
+   "path": "videos/hero-ambient-loop.mp4",
+   "description": "The settled hero scene breathing (palms, curtains, birds), 9 s, seamless loop; continues from the intro's last frame",
+   "section": "hero",
+   "category": "video",
+   "width": 1080,
+   "height": 1920,
+   "bytes": 1698854,
+   "transparent": false,
+   "decorative": true,
+   "durationSeconds": 9,
+   "plays": "loop",
+   "pairedAssetId": "hero-intro-15s",
+   "placements": [
+    {
+     "artboard": "hero",
+     "x": 0,
+     "y": 0,
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "hero-intro-poster",
+   "originalFilename": "portuguese-intro.mp4",
+   "filename": "hero-intro-poster.webp",
+   "path": "hero/hero-intro-poster.webp",
+   "description": "First frame of the intro: closed blue shutters (poster while the intro loads)",
+   "section": "hero",
+   "category": "poster",
+   "width": 1080,
+   "height": 1920,
+   "bytes": 287072,
+   "transparent": false,
+   "decorative": true,
+   "placements": [
+    {
+     "artboard": "hero",
+     "x": 0,
+     "y": 0,
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "hero-video-poster",
+   "originalFilename": "portuguese-intro.mp4",
+   "filename": "hero-video-poster.webp",
+   "path": "hero/hero-video-poster.webp",
+   "description": "The settled hero scene: sky, curtains, birds and name frame, villa and palms (static fallback and reduced-motion hero)",
+   "section": "hero",
+   "category": "poster",
+   "width": 1080,
+   "height": 1920,
+   "bytes": 348562,
+   "transparent": false,
+   "decorative": true,
+   "placements": [
+    {
+     "artboard": "hero",
+     "x": 0,
+     "y": 0,
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "porcelain-cobalt-scalloped-plate",
+   "originalFilename": "Scalloped Cobalt Blue Floral Plate.png",
+   "filename": "porcelain-cobalt-scalloped-plate.webp",
+   "path": "porcelain/porcelain-cobalt-scalloped-plate.webp",
+   "description": "Scalloped white porcelain plate with a cobalt blue floral rim",
+   "section": "date",
+   "category": "porcelain",
+   "width": 570,
+   "height": 565,
+   "bytes": 80002,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Scalloped Cobalt Blue Floral Plate",
+     "artboard": "main",
+     "x": 46,
+     "y": 104,
+     "w": 186,
+     "h": 184,
+     "role": "day"
+    },
+    {
+     "psdLayer": "Scalloped Cobalt Blue Floral Plate copy",
+     "artboard": "main",
+     "x": 243,
+     "y": 85,
+     "w": 228,
+     "h": 226,
+     "role": "month"
+    },
+    {
+     "psdLayer": "Scalloped Cobalt Blue Floral Plate copy 2",
+     "artboard": "main",
+     "x": 482,
+     "y": 108,
+     "w": 186,
+     "h": 184,
+     "role": "year"
+    }
+   ]
+  },
+  {
+   "id": "countdown-blue-beaded-frame",
+   "originalFilename": "Ornate Blue Beaded Frame.png",
+   "filename": "countdown-blue-beaded-frame.webp",
+   "path": "countdown/countdown-blue-beaded-frame.webp",
+   "description": "Ornate cobalt bead-embroidered baroque frame with crystal fleurons",
+   "section": "countdown",
+   "category": "frame",
+   "width": 1767,
+   "height": 883,
+   "bytes": 676710,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Ornate Blue Beaded Frame",
+     "artboard": "main",
+     "x": -3,
+     "y": 411,
+     "w": 718,
+     "h": 358
+    }
+   ]
+  },
+  {
+   "id": "countdown-frame-panel",
+   "originalFilename": "Port-Goa - Invite.psd › Artboard 5 / Layer 3",
+   "filename": "countdown-frame-panel.webp",
+   "path": "countdown/countdown-frame-panel.webp",
+   "description": "White panel behind the countdown, inside the beaded frame",
+   "section": "countdown",
+   "category": "frame",
+   "width": 641,
+   "height": 277,
+   "bytes": 5414,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Layer 3",
+     "artboard": "main",
+     "x": 45,
+     "y": 448,
+     "w": 641,
+     "h": 277
+    }
+   ]
+  },
+  {
+   "id": "decor-pink-bougainvillea",
+   "originalFilename": "Beaded Bougainvillea Cascading Garland.png",
+   "filename": "decor-pink-bougainvillea.webp",
+   "path": "decorations/decor-pink-bougainvillea.webp",
+   "description": "Cascading garland of bead-embroidered pink bougainvillea",
+   "section": "story, rsvp",
+   "category": "botanical",
+   "width": 1200,
+   "height": 1235,
+   "bytes": 689096,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Beaded Bougainvillea Cascading Garland",
+     "artboard": "main",
+     "x": 487,
+     "y": 775,
+     "w": 327,
+     "h": 336,
+     "role": "story-right"
+    },
+    {
+     "psdLayer": "Beaded Bougainvillea Cascading Garland copy",
+     "artboard": "main",
+     "x": -111,
+     "y": 775,
+     "w": 327,
+     "h": 336,
+     "role": "story-left",
+     "mirrored": true
+    },
+    {
+     "psdLayer": "Beaded Bougainvillea Cascading Garland",
+     "artboard": "closing",
+     "x": 589,
+     "y": 692,
+     "w": 689,
+     "h": 709,
+     "role": "rsvp-right"
+    },
+    {
+     "psdLayer": "Beaded Bougainvillea Cascading Garland copy 2",
+     "artboard": "closing",
+     "x": -585,
+     "y": 1023,
+     "w": 689,
+     "h": 709,
+     "role": "rsvp-left",
+     "mirrored": true
+    }
+   ]
+  },
+  {
+   "id": "story-azulejo-border-top-left",
+   "originalFilename": "Port-Goa - Invite.psd › Artboard 5 / Layer 4",
+   "filename": "story-azulejo-border-top-left.webp",
+   "path": "story/story-azulejo-border-top-left.webp",
+   "description": "Left azulejo tile column with a blue flourish, upper half",
+   "section": "story",
+   "category": "azulejo",
+   "width": 316,
+   "height": 608,
+   "bytes": 98578,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Layer 4",
+     "artboard": "main",
+     "x": -85,
+     "y": 898,
+     "w": 317,
+     "h": 608
+    }
+   ]
+  },
+  {
+   "id": "story-azulejo-border-top-right",
+   "originalFilename": "Port-Goa - Invite.psd › Artboard 5 / Layer 4 copy",
+   "filename": "story-azulejo-border-top-right.webp",
+   "path": "story/story-azulejo-border-top-right.webp",
+   "description": "Right azulejo tile column with a blue flourish, upper half",
+   "section": "story",
+   "category": "azulejo",
+   "width": 316,
+   "height": 608,
+   "bytes": 98034,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Layer 4 copy",
+     "artboard": "main",
+     "x": 477,
+     "y": 897,
+     "w": 317,
+     "h": 608
+    }
+   ]
+  },
+  {
+   "id": "story-azulejo-border-bottom-left",
+   "originalFilename": "Port-Goa - Invite.psd › Artboard 5 / Layer 4 copy 2",
+   "filename": "story-azulejo-border-bottom-left.webp",
+   "path": "story/story-azulejo-border-bottom-left.webp",
+   "description": "Left azulejo tile column with a corner flourish, lower half",
+   "section": "story",
+   "category": "azulejo",
+   "width": 316,
+   "height": 807,
+   "bytes": 117990,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Layer 4 copy 2",
+     "artboard": "main",
+     "x": -84,
+     "y": 1502,
+     "w": 316,
+     "h": 807
+    }
+   ]
+  },
+  {
+   "id": "story-azulejo-border-bottom-right",
+   "originalFilename": "Port-Goa - Invite.psd › Artboard 5 / Layer 4 copy 3",
+   "filename": "story-azulejo-border-bottom-right.webp",
+   "path": "story/story-azulejo-border-bottom-right.webp",
+   "description": "Right azulejo tile column with a corner flourish, lower half",
+   "section": "story",
+   "category": "azulejo",
+   "width": 316,
+   "height": 807,
+   "bytes": 114062,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Layer 4 copy 3",
+     "artboard": "main",
+     "x": 478,
+     "y": 1502,
+     "w": 317,
+     "h": 807
+    }
+   ]
+  },
+  {
+   "id": "porcelain-blue-floral-oval-frame",
+   "originalFilename": "Blue Floral Scalloped Porcelain Plate.png",
+   "filename": "porcelain-blue-floral-oval-frame.webp",
+   "path": "story/porcelain-blue-floral-oval-frame.webp",
+   "description": "Upright oval scalloped porcelain platter with blue floral rim (first chapter photo frame)",
+   "section": "story",
+   "category": "porcelain",
+   "width": 793,
+   "height": 1148,
+   "bytes": 174102,
+   "transparent": true,
+   "decorative": true,
+   "orientation": {
+    "rot": 270
+   },
+   "placements": [
+    {
+     "psdLayer": "Blue Floral Scalloped Porcelain Plate",
+     "artboard": "main",
+     "x": 72,
+     "y": 1045,
+     "w": 317,
+     "h": 459,
+     "opening": {
+      "psdLayer": "Shape 2 copy",
+      "x": 120,
+      "y": 1105,
+      "w": 220,
+      "h": 343,
+      "shape": "ellipse"
+     }
+    }
+   ]
+  },
+  {
+   "id": "porcelain-antique-gold-plate-frame",
+   "originalFilename": "Ornate Gold Filigree Porcelain Plate.png",
+   "filename": "porcelain-antique-gold-plate-frame.webp",
+   "path": "story/porcelain-antique-gold-plate-frame.webp",
+   "description": "Round porcelain plate with antique gold filigree (second chapter photo frame)",
+   "section": "story",
+   "category": "porcelain",
+   "width": 950,
+   "height": 946,
+   "bytes": 176836,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Ornate Gold Filigree Porcelain Plate",
+     "artboard": "main",
+     "x": 276,
+     "y": 1486,
+     "w": 380,
+     "h": 379,
+     "opening": {
+      "psdLayer": "Shape 2 copy 2",
+      "x": 337,
+      "y": 1549,
+      "w": 251,
+      "h": 251,
+      "shape": "ellipse"
+     }
+    }
+   ]
+  },
+  {
+   "id": "porcelain-pink-rococo-oval-frame",
+   "originalFilename": "Ornate Pink Rococo Porcelain Plate.png",
+   "filename": "porcelain-pink-rococo-oval-frame.webp",
+   "path": "story/porcelain-pink-rococo-oval-frame.webp",
+   "description": "Upright oval pink rococo porcelain platter with pearl beading (third chapter photo frame)",
+   "section": "story",
+   "category": "porcelain",
+   "width": 768,
+   "height": 1047,
+   "bytes": 95540,
+   "transparent": true,
+   "decorative": true,
+   "orientation": {
+    "rot": 90
+   },
+   "placements": [
+    {
+     "psdLayer": "Ornate Pink Rococo Porcelain Plate",
+     "artboard": "main",
+     "x": 71,
+     "y": 1858,
+     "w": 307,
+     "h": 418,
+     "opening": {
+      "psdLayer": "Shape 2",
+      "x": 122,
+      "y": 1914,
+      "w": 208,
+      "h": 301,
+      "shape": "ellipse"
+     }
+    }
+   ]
+  },
+  {
+   "id": "decor-azulejo-tile-strip",
+   "originalFilename": "Portuguese Azulejo Tile Strip.png",
+   "filename": "decor-azulejo-tile-strip.webp",
+   "path": "decorations/decor-azulejo-tile-strip.webp",
+   "description": "Horizontal band of hand-painted blue and yellow azulejo tiles",
+   "section": "story, ceremonies",
+   "category": "azulejo",
+   "width": 2298,
+   "height": 141,
+   "bytes": 201258,
+   "transparent": true,
+   "decorative": true,
+   "orientation": {
+    "rot": 270
+   },
+   "placements": [
+    {
+     "psdLayer": "Portuguese Azulejo Tile Strip",
+     "artboard": "main",
+     "x": -13,
+     "y": 2305,
+     "w": 1760,
+     "h": 108,
+     "role": "after-story"
+    },
+    {
+     "psdLayer": "Portuguese Azulejo Tile Strip copy",
+     "artboard": "main",
+     "x": -919,
+     "y": 5067,
+     "w": 1760,
+     "h": 108,
+     "role": "after-ceremonies"
+    }
+   ]
+  },
+  {
+   "id": "doce-door-closed",
+   "originalFilename": "WhatsApp Image 2026-11-28 at 3.00.41 AM.png",
+   "filename": "ceremony-doce-door-closed.webp",
+   "path": "ceremonies/doce/ceremony-doce-door-closed.webp",
+   "description": "Carved wooden Portuguese double door in a terracotta arch, with potted bougainvillea",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 545,
+   "height": 718,
+   "bytes": 121802,
+   "transparent": true,
+   "state": "closed",
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "WhatsApp Image 2026-11-28 at 3.00.41 AM",
+     "artboard": "main",
+     "x": 407,
+     "y": 2554,
+     "w": 218,
+     "h": 288,
+     "ceremony": 1
+    }
+   ]
+  },
+  {
+   "id": "roce-palm-door",
+   "originalFilename": "WhatsApp Image 2026-11-28 at 2.49.32 AM.png",
+   "filename": "ceremony-roce-palm-door.webp",
+   "path": "ceremonies/roce/ceremony-roce-palm-door.webp",
+   "description": "Woven palm-leaf doorway with coconut shells, earthen pots, baskets and flowers",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 515,
+   "height": 706,
+   "bytes": 171830,
+   "transparent": true,
+   "state": "closed",
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "WhatsApp Image 2026-11-28 at 2.49.32 AM",
+     "artboard": "main",
+     "x": 97,
+     "y": 2917,
+     "w": 206,
+     "h": 282,
+     "ceremony": 2
+    }
+   ]
+  },
+  {
+   "id": "jevon-door-closed",
+   "originalFilename": "file_0000000071b08208b3ae4647bbbc67e1 (1).webp",
+   "filename": "ceremony-jevon-door-closed.webp",
+   "path": "ceremonies/jevon/ceremony-jevon-door-closed.webp",
+   "description": "Green Portuguese arched double door with glass panels and white flowers, closed",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 473,
+   "height": 665,
+   "bytes": 104872,
+   "transparent": true,
+   "state": "closed",
+   "pairedAssetId": "jevon-door-open",
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "file_0000000071b08208b3ae4647bbbc67e1 (1).webp",
+     "artboard": "main",
+     "x": 451,
+     "y": 3316,
+     "w": 189,
+     "h": 267,
+     "ceremony": 3
+    }
+   ]
+  },
+  {
+   "id": "jevon-door-open",
+   "originalFilename": "file_00000000d6a882089335a881aff49c48.png",
+   "filename": "ceremony-jevon-door-open.webp",
+   "path": "ceremonies/jevon/ceremony-jevon-door-open.webp",
+   "description": "The green double door swung open (only the door opening; laid over the closed state)",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 473,
+   "height": 665,
+   "bytes": 108144,
+   "transparent": true,
+   "state": "open",
+   "pairedAssetId": "jevon-door-closed",
+   "decorative": true,
+   "openingBox": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "placements": []
+  },
+  {
+   "id": "nuptials-door-closed",
+   "originalFilename": "file_00000000ea2882088e8b727f36ce11fa.png",
+   "filename": "ceremony-nuptials-door-closed.webp",
+   "path": "ceremonies/nuptials/ceremony-nuptials-door-closed.webp",
+   "description": "Baroque church doorway with a cross, blue azulejo panels and white flowers; blue doors closed",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 578,
+   "height": 864,
+   "bytes": 201110,
+   "transparent": true,
+   "state": "closed",
+   "pairedAssetId": "nuptials-door-open",
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "file_00000000ea2882088e8b727f36ce11fa",
+     "artboard": "main",
+     "x": 55,
+     "y": 3678,
+     "w": 231,
+     "h": 344,
+     "ceremony": 4
+    }
+   ]
+  },
+  {
+   "id": "nuptials-door-open",
+   "originalFilename": "file_00000000922482088f0c67fc5ae0defb (1).png",
+   "filename": "ceremony-nuptials-door-open.webp",
+   "path": "ceremonies/nuptials/ceremony-nuptials-door-open.webp",
+   "description": "The church's blue doors open (only the door opening; laid over the closed state)",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 578,
+   "height": 864,
+   "bytes": 30976,
+   "transparent": true,
+   "state": "open",
+   "pairedAssetId": "nuptials-door-closed",
+   "decorative": true,
+   "openingBox": {
+    "x": 0.24,
+    "y": 0.4,
+    "w": 0.52,
+    "h": 0.585
+   },
+   "placements": []
+  },
+  {
+   "id": "reception-door-closed",
+   "originalFilename": "file_000000003f4482088d46580754f5cf78.png",
+   "filename": "ceremony-reception-door-closed.webp",
+   "path": "ceremonies/reception/ceremony-reception-door-closed.webp",
+   "description": "White colonnaded reception entrance with floral arch, candles and amber glass doors, closed",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 668,
+   "height": 760,
+   "bytes": 196128,
+   "transparent": true,
+   "state": "closed",
+   "pairedAssetId": "reception-door-open",
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "file_000000003f4482088d46580754f5cf78",
+     "artboard": "main",
+     "x": 376,
+     "y": 4157,
+     "w": 267,
+     "h": 303,
+     "ceremony": 5
+    }
+   ]
+  },
+  {
+   "id": "reception-door-open",
+   "originalFilename": "file_0000000035408208898a0982fd0f5320.png",
+   "filename": "ceremony-reception-door-open.webp",
+   "path": "ceremonies/reception/ceremony-reception-door-open.webp",
+   "description": "The reception doors open onto a chandelier-lit hall (only the door opening; laid over the closed state)",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 668,
+   "height": 760,
+   "bytes": 35754,
+   "transparent": true,
+   "state": "open",
+   "pairedAssetId": "reception-door-closed",
+   "decorative": true,
+   "openingBox": {
+    "x": 0.32,
+    "y": 0.28,
+    "w": 0.36,
+    "h": 0.45
+   },
+   "placements": []
+  },
+  {
+   "id": "portonem-curtain-closed",
+   "originalFilename": "file_00000000802c820885a593bf536ba743.png",
+   "filename": "ceremony-portonem-curtain-closed.webp",
+   "path": "ceremonies/portonem/ceremony-portonem-curtain-closed.webp",
+   "description": "Wooden ceremonial frame with red drapes, white sheer curtain, lights and red-and-white roses, drawn",
+   "section": "ceremonies",
+   "category": "textile",
+   "width": 653,
+   "height": 867,
+   "bytes": 200662,
+   "transparent": true,
+   "state": "closed",
+   "pairedAssetId": "portonem-curtain-open",
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "file_00000000802c820885a593bf536ba743",
+     "artboard": "main",
+     "x": 74,
+     "y": 4596,
+     "w": 261,
+     "h": 346,
+     "ceremony": 6
+    }
+   ]
+  },
+  {
+   "id": "portonem-curtain-open",
+   "originalFilename": "file_000000005a688211a756987d9c2fd1ce.png",
+   "filename": "ceremony-portonem-curtain-open.webp",
+   "path": "ceremonies/portonem/ceremony-portonem-curtain-open.webp",
+   "description": "The white sheer curtains tied back (only the opening; laid over the drawn state)",
+   "section": "ceremonies",
+   "category": "textile",
+   "width": 653,
+   "height": 867,
+   "bytes": 77566,
+   "transparent": true,
+   "state": "open",
+   "pairedAssetId": "portonem-curtain-closed",
+   "decorative": true,
+   "openingBox": {
+    "x": 0.15,
+    "y": 0.17,
+    "w": 0.7,
+    "h": 0.82
+   },
+   "placements": []
+  },
+  {
+   "id": "azulejo-staircase",
+   "originalFilename": "Portuguese Azulejo Curved Staircase (1).png",
+   "filename": "ceremony-azulejo-staircase.webp",
+   "path": "ceremonies/staircase/ceremony-azulejo-staircase.webp",
+   "description": "Curved white staircase with blue azulejo risers and a painted cityscape on its side",
+   "section": "ceremonies",
+   "category": "architecture",
+   "width": 888,
+   "height": 706,
+   "bytes": 107468,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "First  STairs copy",
+     "artboard": "main",
+     "x": 161,
+     "y": 2812,
+     "w": 439,
+     "h": 349,
+     "flight": 1
+    },
+    {
+     "psdLayer": "Second STairs",
+     "artboard": "main",
+     "x": 111,
+     "y": 3175,
+     "w": 439,
+     "h": 349,
+     "flight": 2,
+     "mirrored": true
+    },
+    {
+     "psdLayer": "Third  STairs copy 2",
+     "artboard": "main",
+     "x": 191,
+     "y": 3577,
+     "w": 439,
+     "h": 349,
+     "flight": 3
+    },
+    {
+     "psdLayer": "Forth\\  STairs copy 3",
+     "artboard": "main",
+     "x": 82,
+     "y": 4009,
+     "w": 439,
+     "h": 349,
+     "flight": 4,
+     "mirrored": true
+    },
+    {
+     "psdLayer": "Fifth  STairs copy 3",
+     "artboard": "main",
+     "x": 156,
+     "y": 4428,
+     "w": 439,
+     "h": 349,
+     "flight": 5
+    }
+   ]
+  },
+  {
+   "id": "decor-azulejo-corner",
+   "originalFilename": "Portuguese Azulejo Corner Ornament.png",
+   "filename": "decor-azulejo-corner.webp",
+   "path": "decorations/decor-azulejo-corner.webp",
+   "description": "Cobalt azulejo corner bracket painted with tulips and blossoms",
+   "section": "transport",
+   "category": "azulejo",
+   "width": 458,
+   "height": 579,
+   "bytes": 91766,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Portuguese Azulejo Corner Ornament",
+     "artboard": "closing",
+     "x": -11,
+     "y": -8,
+     "w": 183,
+     "h": 231,
+     "role": "left"
+    },
+    {
+     "psdLayer": "Portuguese Azulejo Corner Ornament copy",
+     "artboard": "closing",
+     "x": 546,
+     "y": -8,
+     "w": 183,
+     "h": 231,
+     "role": "right",
+     "mirrored": true
+    }
+   ]
+  },
+  {
+   "id": "transport-azulejo-tile-frame",
+   "originalFilename": "Ornate Blue Portuguese Tile Frame.png",
+   "filename": "transport-azulejo-tile-frame.webp",
+   "path": "transport/transport-azulejo-tile-frame.webp",
+   "description": "Rectangular frame of blue and white scrollwork azulejo tiles",
+   "section": "transport",
+   "category": "azulejo",
+   "width": 795,
+   "height": 572,
+   "bytes": 120186,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Ornate Blue Portuguese Tile Frame copy",
+     "artboard": "closing",
+     "x": 49,
+     "y": 241,
+     "w": 318,
+     "h": 229,
+     "role": "groom",
+     "opacity": 0.6
+    },
+    {
+     "psdLayer": "Ornate Blue Portuguese Tile Frame",
+     "artboard": "closing",
+     "x": 328,
+     "y": 555,
+     "w": 318,
+     "h": 229,
+     "role": "bride",
+     "opacity": 0.6
+    }
+   ]
+  },
+  {
+   "id": "transport-blue-bedford-coach",
+   "originalFilename": "Blue and Ivory Beaded Bedford Coach.png",
+   "filename": "transport-blue-bedford-coach.webp",
+   "path": "transport/transport-blue-bedford-coach.webp",
+   "description": "Bead-embroidered blue and ivory vintage Bedford coach with a roof rack",
+   "section": "transport",
+   "category": "transport",
+   "width": 615,
+   "height": 453,
+   "bytes": 166082,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Blue and Ivory Beaded Bedford Coach (1)",
+     "artboard": "closing",
+     "x": 83,
+     "y": 277,
+     "w": 246,
+     "h": 181,
+     "role": "groom"
+    }
+   ]
+  },
+  {
+   "id": "transport-vintage-leyland-bus",
+   "originalFilename": "Intricate Beaded Vintage Leyland Bus.png",
+   "filename": "transport-vintage-leyland-bus.webp",
+   "path": "transport/transport-vintage-leyland-bus.webp",
+   "description": "Bead-embroidered ivory and brown vintage Leyland bus with luggage on the roof",
+   "section": "transport",
+   "category": "transport",
+   "width": 738,
+   "height": 382,
+   "bytes": 153678,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Intricate Beaded Vintage Leyland Bus",
+     "artboard": "closing",
+     "x": 315,
+     "y": 609,
+     "w": 295,
+     "h": 152,
+     "role": "bride"
+    }
+   ]
+  },
+  {
+   "id": "rsvp-portuguese-floral-frame",
+   "originalFilename": "main-frame.jpg",
+   "filename": "rsvp-portuguese-floral-frame.webp",
+   "path": "rsvp/rsvp-portuguese-floral-frame.webp",
+   "description": "Pale blue hand-drawn floral outline frame",
+   "section": "rsvp",
+   "category": "frame",
+   "width": 1069,
+   "height": 1538,
+   "bytes": 335388,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "84c36d52e8329a40a6a7742191df0cda",
+     "artboard": "closing",
+     "x": 22,
+     "y": 951,
+     "w": 668,
+     "h": 960
+    }
+   ]
+  },
+  {
+   "id": "rsvp-porcelain-lily-vase",
+   "originalFilename": "vaz.png",
+   "filename": "rsvp-porcelain-lily-vase.webp",
+   "path": "rsvp/rsvp-porcelain-lily-vase.webp",
+   "description": "Blue and white porcelain jug of white lilies",
+   "section": "rsvp",
+   "category": "porcelain",
+   "width": 450,
+   "height": 723,
+   "bytes": 107776,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "2c713528858699cdb536fdf49c09ded9",
+     "artboard": "closing",
+     "x": 546,
+     "y": 1635,
+     "w": 180,
+     "h": 290
+    }
+   ]
+  },
+  {
+   "id": "finale-coconut-palm",
+   "originalFilename": "Beaded Emerald Palm Tree.png",
+   "filename": "finale-coconut-palm.webp",
+   "path": "finale/finale-coconut-palm.webp",
+   "description": "Bead-embroidered coconut palm leaning outwards",
+   "section": "finale",
+   "category": "botanical",
+   "width": 633,
+   "height": 947,
+   "bytes": 254156,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "Beaded Emerald Palm Tree",
+     "artboard": "closing",
+     "x": -62,
+     "y": 2015,
+     "w": 253,
+     "h": 392,
+     "role": "left",
+     "opacity": 0.6
+    },
+    {
+     "psdLayer": "Beaded Emerald Palm Tree copy",
+     "artboard": "closing",
+     "x": 536,
+     "y": 1990,
+     "w": 253,
+     "h": 392,
+     "role": "right",
+     "mirrored": true,
+     "opacity": 0.6
+    }
+   ]
+  },
+  {
+   "id": "finale-portuguese-balcony-couple",
+   "originalFilename": "Beaded Portuguese Balcony Wedding Couple.png",
+   "filename": "finale-portuguese-balcony-couple.webp",
+   "path": "finale/finale-portuguese-balcony-couple.webp",
+   "description": "Bead-embroidered Portuguese balcony with cobalt railings, azulejo panel, terracotta roof, lanterns and flower baskets; a bride and groom embrace in the doorway",
+   "section": "finale",
+   "category": "architecture",
+   "width": 1105,
+   "height": 1223,
+   "bytes": 639280,
+   "transparent": true,
+   "decorative": false,
+   "placements": [
+    {
+     "psdLayer": "Beaded Portuguese Balcony Wedding Couple",
+     "artboard": "closing",
+     "x": 35,
+     "y": 2178,
+     "w": 651,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "id": "finale-monogram-plaque",
+   "originalFilename": "40510d2bee160563d7f0a35259f48560.png",
+   "filename": "finale-monogram-plaque.webp",
+   "path": "finale/finale-monogram-plaque.webp",
+   "description": "Quatrefoil azulejo plaque with blue outline and fleurons (holds the monogram)",
+   "section": "finale",
+   "category": "azulejo",
+   "width": 378,
+   "height": 374,
+   "bytes": 26676,
+   "transparent": true,
+   "decorative": true,
+   "placements": [
+    {
+     "psdLayer": "40510d2bee160563d7f0a35259f48560",
+     "artboard": "closing",
+     "x": 284,
+     "y": 2169,
+     "w": 151,
+     "h": 149
+    }
+   ]
+  }
+ ]
+}
