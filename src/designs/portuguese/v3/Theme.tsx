@@ -3,7 +3,7 @@ import type { ThemeProps } from "../../theme";
 import { appearanceVars } from "../../shared/appearance";
 import { portugueseV3 } from "./definition";
 import { Experience } from "./Experience";
-import { countdownSerif, didone, fontFamilies } from "./fonts";
+import { didone, fontFamilies } from "./fonts";
 import { Hero } from "./hero/Hero";
 import { ceremonies, chapters, countdown, dayMonthYear, fullNames, longCalendarDate, monogram, plateDate, transport, weddingDay } from "./model";
 import { Ceremonies } from "./sections/Ceremonies";
@@ -37,10 +37,7 @@ export default function PortugueseHeritageTheme({ invitation, options, appearanc
   const events = features.schedule ? ceremonies(invitation) : [];
   const story = features.story ? chapters(invitation, features.gallery ? (invitation.media.hero ? [invitation.media.hero, ...invitation.media.gallery] : invitation.media.gallery) : []) : [];
   const legs = transport(invitation, features.maps);
-  const vars = {
-    ...appearanceVars(appearance, fontFamilies),
-    "--pt3-countdown-font": countdownSerif.style.fontFamily,
-  } as CSSProperties;
+  const vars = appearanceVars(appearance, fontFamilies) as CSSProperties;
 
   return (
     <div className={`pt3-root ${didone.className}`} style={vars}>

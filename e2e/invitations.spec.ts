@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { expect, tapToOpen, test } from "./fixtures";
 
 /*
  * Invitation rendering engine, against the fixture invitations
@@ -25,6 +25,7 @@ const RENDERABLE = [
 
 const open = async (page: Page, slug: string) => {
   await page.goto(`/sites/${slug}`);
+  await tapToOpen(page);
   return page.locator(`[data-invitation="${slug}"]`);
 };
 

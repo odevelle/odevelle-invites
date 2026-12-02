@@ -22,7 +22,8 @@ const optionsSchema = z.strictObject({
 
 const appearanceSchema = defineAppearanceSchema({
   heading: ["bodoni-moda"],
-  body: ["bodoni-moda"],
+  // Libre Baskerville is the theme's reading face; Bodoni Moda stays valid for records made before it.
+  body: ["libre-baskerville", "bodoni-moda"],
 });
 
 const supportedFeatures = ["rsvp", "countdown", "schedule", "maps", "story", "gallery"] as const satisfies readonly FeatureKey[];
@@ -42,6 +43,6 @@ export const portugueseV3 = defineDesign({
   palettePresets: [{ key: "azulejo-cobalt", label: "Azulejo cobalt", palette: azulejo }],
   defaults: {
     options: { intro: "video" },
-    appearance: { palette: azulejo, headingFont: "bodoni-moda", bodyFont: "bodoni-moda", scale: "standard" },
+    appearance: { palette: azulejo, headingFont: "bodoni-moda", bodyFont: "libre-baskerville", scale: "standard" },
   },
 });

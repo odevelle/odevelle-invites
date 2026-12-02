@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     remotePatterns: supabaseImagePatterns(),
+    // 75 is the default for artwork; 90 for couples' photographs shown small (faces), see Portuguese v3 OurStory.
+    qualities: [75, 90],
   },
   turbopack: {
     rules: {

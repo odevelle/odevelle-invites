@@ -20,3 +20,18 @@ export const test = base.extend<{ consoleErrors: string[] }>({
 });
 
 export { expect };
+
+/**
+ * Themes whose hero waits for a tap before the rest of the invitation shows (Portuguese v3's
+ * "Tap to open"): tap it, retrying until the page has hydrated and the film has taken the tap.
+ * A no-op for every other theme.
+ */
+export async function tapToOpen(page: import("@playwright/test").Page) {
+  const hero = page.locator('[data-section="hero"][data-film="intro"]');
+  if ((await hero.count()) === 0) return;
+  await expect(async () => {
+    const button = page.locator("[data-film-open]");
+    if (await button.isVisible()) await button.click({ timeout: 1000 });
+    await expect(hero).toHaveCount(0, { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+}

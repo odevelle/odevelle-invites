@@ -2,19 +2,43 @@
  * Portuguese v3: Portuguese Heritage.
  * Every class and keyframe is prefixed pt3- (CSS Modules don't work in this project; see docs/themes.md).
  *
- * Contents: page & column · type · art · reveals · hero & film · date · countdown · story ·
- * ceremonies · transport · rsvp (frame, form) · finale · ambient motion · reduced motion.
+ * Contents: tokens · page & column · type system · art · reveals · hero & film · date ·
+ * countdown · story · ceremonies · transport · rsvp (frame, form) · finale · ambient
+ * motion · reduced motion.
+ *
+ * Two kinds of length live here:
+ *  - Artwork lengths in PSD units (`--pt3-u`, one PSD pixel): the illustrations and the
+ *    words painted into them (hero, plates, countdown frame) scale as one picture.
+ *  - Reading lengths in real pixels, from the tokens below: headings, prose, dates and
+ *    spacing grow with the column through clamp() but never drop below a size that reads
+ *    on a 320px phone, and never inflate on a wide one.
  */
 
-/* ------------------------------------------------------------ page & column */
+/* --------------------------------------------------------------------- tokens */
 
 .pt3-root {
-  /* Brief's tokens; the palette preset supplies the same values, so couples can recolour. */
+  /* Palette. The cobalt is the artwork's; the couple's palette can recolour it. */
   --pt3-ink: var(--inv-primary, #1639b0);
   --pt3-page: var(--inv-background, #fcfce3);
   --pt3-porcelain: #ffffff;
   --pt3-terracotta: #c4633a;
-  --pt3-gold: #b8892e;
+
+  /*
+   * Ink tones, derived from the cobalt so a recoloured palette keeps its hierarchy.
+   * On the default ivory: display #14328f (10.7:1), text #152d69 (12.5:1),
+   * muted ≈ #4f668d (5.5:1), gold ink #86662c (5.1:1).
+   */
+  --pt3-ink-display: color-mix(in oklab, var(--pt3-ink) 72%, #0e1d3f);
+  --pt3-ink-text: color-mix(in oklab, var(--pt3-ink) 40%, #14223d);
+  --pt3-ink-muted: color-mix(in oklab, var(--pt3-ink-text) 72%, var(--pt3-page));
+  /* Antique gold: ornaments and hairlines only; --pt3-gold-ink where gold must be read. */
+  --pt3-gold: #b08a46;
+  --pt3-gold-ink: #86662c;
+
+  /* Families: Bodoni Moda for display, Libre Baskerville for reading (fonts.ts). */
+  --pt3-font-display: var(--inv-heading-font), "Bodoni Moda", "Bodoni 72", Didot, serif;
+  --pt3-font-text: var(--inv-body-font), "Libre Baskerville", Baskerville, Georgia, serif;
+
   --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-gentle: cubic-bezier(0.45, 0, 0.55, 1);
   --ease-drive: cubic-bezier(0.45, 0, 0.12, 1);
@@ -23,25 +47,70 @@
   min-height: 100dvh;
   overflow-x: clip;
   background: var(--pt3-page);
-  color: var(--pt3-ink);
-  font-family: var(--inv-heading-font), "Bodoni Moda", Didot, "Bodoni 72", serif;
+  color: var(--pt3-ink-text);
+  font-family: var(--pt3-font-display);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
 
+/* --------------------------------------------------------------- page & column */
+
 /*
- * The column: the full width on phones; from 768px a centred portrait card, sized so the
+ * The column: the full width on phones and upright tablets; otherwise from 768px a centred portrait card, sized so the
  * 9:16 hero fits the window (never narrower than 440px, never wider than the PSD's 720).
  * `--pt3-u` is one PSD pixel.
  */
 .pt3 {
   --pt3-w: 100cqw;
   --pt3-u: calc(var(--pt3-w) / 720);
+  /* The column is a container too, so sections can respond to its width (the card on desktop). */
+  container: pt3 / inline-size;
   position: relative;
   width: var(--pt3-w);
   margin-inline: auto;
   overflow: clip;
   background: var(--pt3-page);
+}
+
+/* Size tokens live on the column, where `--pt3-u` is defined. */
+.pt3 {
+  /*
+   * Type scale. Fluid with the column (u = column ÷ 720): the middle term is the size on
+   * the PSD's 720 column, the clamp keeps it legible at 320 and calm at 720.
+   *   390px phone → title 34, ceremony 27, chapter 25, body 15.4, meta 14.6, label 11.4.
+   */
+  --pt3-fs-h3: clamp(24px, calc(50 * var(--pt3-u)), 32px);
+  --pt3-fs-h3-story: clamp(22px, calc(46 * var(--pt3-u)), 30px);
+  --pt3-fs-lede: clamp(15px, calc(30 * var(--pt3-u)), 19px);
+  --pt3-fs-body: clamp(14.5px, calc(28.5 * var(--pt3-u)), 16.5px);
+  --pt3-fs-meta: clamp(14px, calc(27 * var(--pt3-u)), 16px);
+  --pt3-fs-venue: clamp(14.5px, calc(28 * var(--pt3-u)), 16.5px);
+  --pt3-fs-small: clamp(12.5px, calc(24 * var(--pt3-u)), 14px);
+  --pt3-fs-label: clamp(10.5px, calc(21 * var(--pt3-u)), 12.5px);
+  --pt3-lh-display: 1.15;
+  --pt3-lh-heading: 1.2;
+  --pt3-lh-meta: 1.5;
+  --pt3-lh-body: 1.72;
+  --pt3-track-label: 0.16em;
+
+  /* Spacing scale (px): 4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64 · 80 · 96. */
+  --pt3-s1: 4px;
+  --pt3-s2: 8px;
+  --pt3-s3: 12px;
+  --pt3-s4: 16px;
+  --pt3-s5: 24px;
+  --pt3-s6: 32px;
+  --pt3-s7: 40px;
+  --pt3-s8: 48px;
+  --pt3-s9: 64px;
+  --pt3-s10: 80px;
+  --pt3-s11: 96px;
+  /* Content inset from the column edge (plus any border art), and the gaps between blocks. */
+  --pt3-gutter: clamp(24px, calc(52 * var(--pt3-u)), 40px);
+  --pt3-gap-block: clamp(40px, calc(84 * var(--pt3-u)), 64px);
+  --pt3-gap-section: clamp(56px, calc(120 * var(--pt3-u)), 96px);
 }
 @media (min-width: 768px) {
   .pt3-root {
@@ -51,6 +120,13 @@
   .pt3 {
     --pt3-w: min(100cqw, clamp(440px, calc(100svh * 0.5625), 720px));
     box-shadow: 0 0 0 1px rgb(22 57 176 / 0.06), 0 30px 80px -30px rgb(60 50 10 / 0.25);
+  }
+}
+/* Upright screens (iPads and other tablets held upright): the full width, as on phones. Matches layout.tsx TABLET_PORTRAIT. */
+@media (min-width: 768px) and (orientation: portrait) {
+  .pt3 {
+    --pt3-w: 100cqw;
+    box-shadow: none;
   }
 }
 
@@ -74,46 +150,74 @@
   overflow: hidden;
 }
 
-/* ---------------------------------------------------------------------- type */
+/* ---------------------------------------------------------------- type system */
 
-.pt3 h1,
-.pt3 h2,
-.pt3 h3,
-.pt3 p,
-.pt3 figure,
-.pt3 blockquote,
-.pt3 ol,
-.pt3 ul {
+/* Resets at zero specificity, so every component class below wins without fighting them. */
+:where(.pt3) :where(h1, h2, h3, p, figure, blockquote, ol, ul) {
   margin: 0;
   padding: 0;
   font-weight: 400;
 }
-.pt3 ol,
-.pt3 ul {
+:where(.pt3) :where(ol, ul) {
   list-style: none;
 }
-.pt3-italic {
+/* Headings and prose keep their lines even: no lone last words. */
+:where(.pt3) :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+:where(.pt3) :where(p) {
+  text-wrap: pretty;
+}
+
+/* Italic is reserved for the hand-lettered moments: the couple's names, the verse, the monogram. */
+.pt3-script {
+  font-family: var(--pt3-font-display);
   font-style: italic;
 }
-.pt3-plain {
-  font-style: normal;
-}
-/* Section headings: the PSD's 60px Dubiel Italic. */
+
+/* Section headings: upright Didone with a touch of tracking, sized in PSD units with their art. */
 .pt3-title {
-  font-size: calc(60 * var(--pt3-u));
-  line-height: 1.12;
+  font-family: var(--pt3-font-display);
+  font-size: calc(52 * var(--pt3-u));
+  font-weight: 400;
+  line-height: var(--pt3-lh-display);
+  letter-spacing: 0.012em;
   text-align: center;
-  letter-spacing: -0.005em;
+  color: var(--pt3-ink-display);
 }
+/* Small capitals for labels: times, dates under titles, "Departure", form captions. */
+.pt3-label {
+  font-family: var(--pt3-font-text);
+  font-size: var(--pt3-fs-label);
+  line-height: var(--pt3-lh-meta);
+  letter-spacing: var(--pt3-track-label);
+  text-transform: uppercase;
+  color: var(--pt3-ink-muted);
+}
+
+/* Prose. */
+.pt3-body {
+  font-family: var(--pt3-font-text);
+  font-size: var(--pt3-fs-body);
+  line-height: var(--pt3-lh-body);
+  color: var(--pt3-ink-text);
+  hyphens: manual;
+}
+
 .pt3-link {
-  display: inline-block;
-  margin-top: calc(10 * var(--pt3-u));
-  color: inherit;
-  font-style: italic;
-  font-size: max(calc(22 * var(--pt3-u)), 12px);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--pt3-s1);
+  color: var(--pt3-ink-display);
+  font-family: var(--pt3-font-text);
+  font-size: var(--pt3-fs-label);
+  letter-spacing: var(--pt3-track-label);
+  text-transform: uppercase;
   text-decoration: underline;
+  text-decoration-color: var(--pt3-gold);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.45em;
 }
 .pt3 :focus-visible {
   outline: 2px solid var(--pt3-ink);
@@ -157,7 +261,6 @@
 .pt3 [data-reveal="plate"] {
   transition-duration: 1100ms;
 }
-.pt3 [data-reveal="door"],
 .pt3 [data-reveal="garland"] {
   transition-duration: 1200ms;
 }
@@ -192,13 +295,6 @@
     &[data-reveal="garland"] {
       opacity: 0;
       translate: 0 calc(-28 * var(--pt3-u));
-    }
-    &[data-reveal="door"] {
-      opacity: 0;
-      translate: 0 calc(26 * var(--pt3-u));
-    }
-    &[data-reveal="stair"] {
-      clip-path: inset(0 0 100% 0);
     }
     &[data-reveal="photo"] {
       opacity: 0;
@@ -262,20 +358,72 @@
   display: block;
 }
 
+/*
+ * Until the guest taps to open, the invitation is the closed window alone, as Royal Luxury's
+ * envelope: the page doesn't scroll and nothing below the hero shows (or takes focus). The
+ * rest arrives with the film (or the still, if the film can't play).
+ */
+html:has(.pt3-hero[data-film="intro"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.pt3 > :not(.pt3-hero) {
+  transition: opacity 900ms var(--ease-gentle) 350ms;
+}
+
+/*
+ * While it waits, the closed window fills the screen, centred, as Royal Luxury's envelope:
+ * a hero shorter than the screen (phones) is scaled about its top centre by --pt3-cover
+ * (screen height ÷ hero height) so it spans the full height and the column clips the sides
+ * evenly; a taller one (upright tablets) is raised by --pt3-lift so the window sits
+ * mid-screen. Both are set before first paint by Hero's inline script, kept current by HeroFilm. When the film starts the
+ * window eases back to its place in the page as the shutters part. The hero paints above the
+ * sections below while it is enlarged.
+ */
+.pt3-hero {
+  position: relative;
+  z-index: 1;
+}
+.pt3-hero__stage {
+  transform-origin: 50% 0;
+  transition:
+    scale 1.6s var(--ease-elegant),
+    translate 1.6s var(--ease-elegant);
+}
+.pt3-hero[data-film="intro"] .pt3-hero__stage {
+  scale: var(--pt3-cover, 1);
+  translate: 0 var(--pt3-lift, 0px);
+}
+.pt3:has(> .pt3-hero[data-film="intro"]) > :not(.pt3-hero) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/*
+ * The words painted into the hero, where the PSD sets them (verse in the sky, names in the
+ * birds' tile frame). Sized in PSD units with the scene so they keep their places at every
+ * width; the small lines have gentle pixel floors for legibility. Italic only for the verse
+ * and the names.
+ */
 .pt3-hero__words {
   position: absolute;
   inset: 0;
   text-align: center;
+  color: var(--pt3-ink-display);
   /* A breath of light behind the cobalt, for legibility over the painted sky. */
-  text-shadow: 0 0 calc(14 * var(--pt3-u)) rgb(255 255 255 / 0.45);
+  text-shadow: 0 0 calc(14 * var(--pt3-u)) rgb(255 255 255 / 0.5);
 }
 .pt3-hero__quote {
   font-size: calc(35 * var(--pt3-u));
-  line-height: 1.08;
+  line-height: 1.1;
 }
 .pt3-hero__ref {
-  margin-top: calc(10 * var(--pt3-u));
-  font-size: calc(25 * var(--pt3-u));
+  margin-top: calc(12 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(17 * var(--pt3-u)), 8.5px);
+  letter-spacing: var(--pt3-track-label);
+  text-transform: uppercase;
+  color: var(--pt3-ink-text);
 }
 .pt3-hero__names {
   font-size: calc(47 * var(--pt3-u));
@@ -285,9 +433,12 @@
 .pt3-amp {
   font-size: 0.82em;
 }
+/* Parents: upright Didone, quieter than the names. */
 .pt3-hero__parents {
-  font-size: calc(22.5 * var(--pt3-u));
-  line-height: 1.12;
+  font-size: max(calc(19.5 * var(--pt3-u)), 9px);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--pt3-ink-text);
 }
 .pt3-hero__parents--left {
   text-align: left;
@@ -296,17 +447,23 @@
   text-align: right;
 }
 .pt3-hero__line {
-  font-size: calc(24 * var(--pt3-u));
-  line-height: 1.17;
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(19.5 * var(--pt3-u)), 9px);
+  line-height: 1.42;
+  color: var(--pt3-ink-text);
 }
 .pt3-hero__date {
   margin-top: calc(9 * var(--pt3-u));
-  font-size: calc(26 * var(--pt3-u));
+  font-size: calc(25 * var(--pt3-u));
   line-height: 1.15;
 }
 .pt3-hero__place {
-  margin-top: calc(2 * var(--pt3-u));
-  font-size: calc(24 * var(--pt3-u));
+  margin-top: calc(6 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(17 * var(--pt3-u)), 8.5px);
+  letter-spacing: var(--pt3-track-label);
+  text-transform: uppercase;
+  color: var(--pt3-ink-text);
 }
 
 /* The words come in on cue with the film (HeroFilm sets data-cues). */
@@ -421,6 +578,7 @@
   backdrop-filter: blur(6px) saturate(1.1);
   -webkit-backdrop-filter: blur(6px) saturate(1.1);
   color: #fffbea;
+  font-family: var(--pt3-font-display);
   font-size: max(calc(25 * var(--pt3-u)), 14px);
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -498,51 +656,66 @@
   /* The PSD's group shadow: 10px at 120°, 13px, umber 29%. */
   filter: drop-shadow(calc(5 * var(--pt3-u)) calc(8.7 * var(--pt3-u)) calc(6.5 * var(--pt3-u)) rgb(64 44 0 / 0.29));
 }
+/* Upright Didone numerals and capitals, painted into the porcelain's well. */
 .pt3-plate__text {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  font-family: var(--pt3-font-display);
   font-size: calc(var(--fs) * var(--pt3-u));
+  font-variant-numeric: lining-nums;
   line-height: 1;
+  color: var(--pt3-ink-display);
 }
 .pt3-plate__text--month {
-  letter-spacing: -0.021em;
+  letter-spacing: 0.06em;
+  /* Optical centring: tracking adds space after the last capital. */
+  text-indent: 0.06em;
 }
 
 /* ----------------------------------------------------------------- countdown */
 
 .pt3-countdown__title {
-  font-size: calc(50 * var(--pt3-u));
+  font-family: var(--pt3-font-display);
+  font-size: calc(46 * var(--pt3-u));
   line-height: 1.1;
+  letter-spacing: 0.012em;
   text-align: center;
+  color: var(--pt3-ink-display);
 }
 .pt3-clock__unit {
   display: grid;
   justify-items: center;
-  font-family: var(--pt3-countdown-font), Georgia, serif;
 }
 .pt3-clock__value {
-  font-size: calc(63.7 * var(--pt3-u));
+  font-family: var(--pt3-font-display);
+  font-size: calc(60 * var(--pt3-u));
   line-height: 1;
-  font-variation-settings: "opsz" 36;
   font-variant-numeric: tabular-nums lining-nums;
+  color: var(--pt3-ink-display);
 }
 .pt3-clock__label {
-  margin-top: calc(4 * var(--pt3-u));
-  font-size: max(calc(17.2 * var(--pt3-u)), 9px);
-  font-style: italic;
-  font-variation-settings: "opsz" 24;
+  margin-top: calc(10 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(14 * var(--pt3-u)), 8.5px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  color: var(--pt3-ink-muted);
 }
 .pt3-clock__message {
-  font-size: calc(44 * var(--pt3-u));
+  font-family: var(--pt3-font-display);
+  font-size: calc(40 * var(--pt3-u));
   line-height: 1.15;
   text-align: center;
+  color: var(--pt3-ink-display);
 }
 
-/* --------------------------------------------------------------------- story */
+/* --------------------------------------------------------------------- story
+ * The PSD's layout: words beside each porcelain frame, in PSD units. Upright Didone titles,
+ * small-capital dates, Libre Baskerville prose.
+ */
 
 .pt3-porcelain .pt3-art__img {
   /* The PSD's plate shadow: 8px at 120°, 16px, olive 22%. */
@@ -570,62 +743,126 @@
   place-items: center;
   background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #fbfbf3 55%, #f1f0e2 100%);
   box-shadow: inset 0 0 calc(18 * var(--pt3-u)) rgb(60 60 30 / 0.12);
-  color: rgb(22 57 176 / 0.34);
+  color: color-mix(in oklab, var(--pt3-ink) 34%, transparent);
   font-size: calc(38 * var(--pt3-u));
   letter-spacing: 0.02em;
 }
 .pt3-chapter__title {
-  font-size: calc(44 * var(--pt3-u));
-  line-height: 1.12;
+  font-family: var(--pt3-font-display);
+  font-size: calc(37 * var(--pt3-u));
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--pt3-ink-display);
 }
 .pt3-chapter__date {
-  margin-top: calc(4 * var(--pt3-u));
-  font-size: calc(26 * var(--pt3-u));
-  line-height: 1.2;
+  margin-top: calc(8 * var(--pt3-u));
+  font-size: max(calc(16.5 * var(--pt3-u)), 8.5px);
+  line-height: 1.3;
 }
 .pt3-chapter__body {
-  margin-top: calc(12 * var(--pt3-u));
-  font-size: max(calc(25 * var(--pt3-u)), 11.5px);
-  line-height: 1.22;
+  margin-top: calc(14 * var(--pt3-u));
+  font-size: max(calc(21 * var(--pt3-u)), 9px);
+  line-height: 1.5;
+  /* Even lines, no single word left on the last one. */
+  text-wrap: pretty;
 }
-.pt3-chapter__text--right {
-  text-align: right;
+/* Centred on the plate's height (the box's top is the plate's centre line). */
+.pt3-chapter__text {
+  translate: 0 -50%;
+}
+.pt3-chapter__title {
+  text-wrap: balance;
 }
 
 /* ---------------------------------------------------------------- ceremonies */
 
 .pt3-ceremonies__subtitle {
-  font-size: calc(30 * var(--pt3-u));
-  line-height: 1.2;
+  font-family: var(--pt3-font-text);
+  font-size: calc(25 * var(--pt3-u));
+  line-height: 1.3;
   text-align: center;
+  color: var(--pt3-ink-text);
 }
+/*
+ * The staircase is architecture: always whole and in place. Over each flight a soft champagne
+ * light, masked to the tiles (the flight's own image), travels down the steps with the scroll:
+ * a small elliptical pool, two or three steps tall, following the flight's curve (keyframes
+ * read off the art: top landing at the right, curving down to the foot at the left; mirrored
+ * flights mirror it). Screen-blended so the glaze brightens without the tiles changing colour;
+ * it fades in at the top landing and out at the foot. Only with scroll-driven animations and
+ * motion welcome; the mask loads as the flight nears (data-near).
+ */
 .pt3-flight {
   position: absolute;
   pointer-events: none;
+  view-timeline: --pt3-flight block;
 }
-/* The staircase unfolds with the scroll where scroll-driven animations exist; else the reveal transition. */
+/* Hidden (not display: none, so the lazy loader can see it near) until it can run. */
+.pt3-flight__light {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .pt3-flight {
-      animation: pt3-stair linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 52%;
+  @supports (animation-timeline: view()) and ((mask-image: none) or (-webkit-mask-image: none)) {
+    .pt3-flight__light[data-near] {
+      visibility: visible;
+      overflow: hidden;
+      -webkit-mask: var(--stair-src) 0 0 / 100% 100% no-repeat;
+      mask: var(--stair-src) 0 0 / 100% 100% no-repeat;
+      mix-blend-mode: screen;
+    }
+    .pt3-flight__spot {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 21% 10% at 50% 50%, rgb(255 248 228 / 0.62) 0%, rgb(255 242 212 / 0.34) 42%, rgb(255 238 200 / 0.12) 68%, transparent 100%);
+      opacity: 0;
+      animation: pt3-stair-light linear both;
+      animation-timeline: --pt3-flight;
+      animation-range: cover 28% cover 58%;
+      will-change: translate, opacity;
     }
   }
 }
-@keyframes pt3-stair {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+@keyframes pt3-stair-light {
+  0% { translate: 32% -47%; opacity: 0; }
+  6% { translate: 33% -40%; opacity: 1; }
+  15% { translate: 34% -33%; }
+  24% { translate: 35% -26%; }
+  32% { translate: 32% -17%; }
+  40% { translate: 26% -8%; }
+  49% { translate: 19% 2%; }
+  57% { translate: 12% 10%; }
+  65% { translate: 4% 17%; }
+  74% { translate: -6% 25%; }
+  83% { translate: -18% 34%; }
+  91% { translate: -30% 39%; opacity: 1; }
+  100% { translate: -40% 43%; opacity: 0; }
 }
 
+/*
+ * Doorways. Each is its fixed frame (architecture, flowers, lamps), the doors as two leaves
+ * over the opening, a warm interior light behind them, and the painted open state, which
+ * settles in as the leaves finish their swing (pipeline: "door layers"). Hinged leaves turn
+ * about their outer edges in perspective, opening inward; Portonem's curtains gather to the
+ * sides. The leaves darken a little as they turn from the light.
+ *
+ * Without script or with reduced motion: open, at rest. With motion: closed until the
+ * ceremony nears mid-screen, then opened by the scroll itself (scroll-driven animations: right
+ * at any position, reverses with the scroll, never re-triggers) or, without them, once when
+ * the ceremony is shown (transitions on data-open). A tap (data-tapped) hands the door to
+ * data-open, with transitions, whatever the scroll.
+ */
 .pt3-door {
   position: absolute;
+  perspective: calc(1300 * var(--pt3-u));
+  view-timeline: --pt3-door block;
+  /* Swing per kind (inward: each leaf's free edge goes back). */
+  --swing: 74deg;
+  --interior: radial-gradient(90% 70% at 50% 92%, #fff1cf 0%, #f6d39a 38%, #c98e52 78%, #8c5a33 100%);
 }
-.pt3-door__closed,
+.pt3-door__frame,
 .pt3-door__open {
   position: absolute;
   inset: 0;
@@ -633,26 +870,58 @@
   height: 100%;
   user-select: none;
 }
-/* Open state: laid over the closed art inside the opening, revealed from the seam outwards. */
-.pt3-door__open {
+.pt3-door__glow {
+  position: absolute;
+  inset: -8% -12% -2%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 196 / 0.55), rgb(255 236 196 / 0) 100%);
   opacity: 0;
-  clip-path: inset(var(--seam-t) calc(100% - var(--seam-x)) var(--seam-b) var(--seam-x));
-  transition:
-    clip-path 1500ms var(--ease-elegant),
-    opacity 450ms linear;
+  pointer-events: none;
 }
-.pt3-door[data-open="true"] .pt3-door__open {
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
+.pt3-door__interior {
+  position: absolute;
+  background: var(--interior);
+  -webkit-mask: var(--leaves-src) 0 0 / 100% 100% no-repeat;
+  mask: var(--leaves-src) 0 0 / 100% 100% no-repeat;
+  box-shadow: inset 0 0 calc(30 * var(--pt3-u)) rgb(60 34 12 / 0.35);
+  scale: 1.025;
 }
-/* Opening by itself: after the words have come in. A tap answers at once. */
-.pt3-door[data-open="true"]:not([data-tapped]) .pt3-door__open {
-  transition-delay: 950ms;
+/* The light rising inside: a veil that lifts as the doors part. */
+.pt3-door__interior::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(48 28 12 / 0.78), rgb(48 28 12 / 0.5));
+  opacity: 0;
 }
-.pt3-door[data-door="portonem"] .pt3-door__open {
-  transition:
-    clip-path 1800ms var(--ease-gentle),
-    opacity 600ms linear;
+.pt3-door__leaf {
+  position: absolute;
+  overflow: hidden;
+  backface-visibility: hidden;
+  display: none;
+}
+.pt3-door__leaf--left {
+  transform-origin: 0 50%;
+}
+.pt3-door__leaf--right {
+  transform-origin: 100% 50%;
+}
+.pt3-door__leaf-img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  user-select: none;
+}
+.pt3-door__shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(36 20 8);
+  -webkit-mask-image: var(--leaves-src);
+  mask-image: var(--leaves-src);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0;
 }
 .pt3-door__toggle {
   position: absolute;
@@ -662,37 +931,275 @@
   cursor: pointer;
   border-radius: 6px;
 }
+
+/* Per ceremony: the light beyond each door. */
+.pt3-door[data-door="doce"] {
+  /* A Goan kitchen in afternoon sun. */
+  --interior: radial-gradient(70% 55% at 64% 82%, #ffe8b4 0%, #f0bd72 30%, #c47f42 66%, #6d4123 100%);
+}
+.pt3-door[data-door="roce"] {
+  /* Festive lamplight, coconut-gold. */
+  --interior: radial-gradient(70% 55% at 50% 84%, #ffeab0 0%, #efc06a 30%, #c3843a 66%, #6a4220 100%);
+}
+.pt3-door[data-door="jevon"] {
+  /* Candlelit dining, warm and low. */
+  --interior: radial-gradient(65% 50% at 50% 74%, #ffe2a8 0%, #eab070 30%, #a8693a 66%, #55331c 100%);
+}
+.pt3-door[data-door="nuptials"] {
+  /* Sunlight in a whitewashed church: pale gold, soft shafts from above. */
+  --interior: linear-gradient(168deg, rgb(255 255 255 / 0.55) 0 8%, transparent 8% 18%, rgb(255 255 255 / 0.4) 18% 24%, transparent 24%), radial-gradient(75% 65% at 50% 28%, #fffaf0 0%, #f7e8c4 34%, #dcc08a 70%, #a98a58 100%);
+  --swing: 70deg;
+}
+.pt3-door[data-door="reception"] {
+  --interior: radial-gradient(70% 55% at 50% 40%, #fff0d2 0%, #f1cf92 32%, #c9944f 68%, #7a5028 100%);
+}
+.pt3-door[data-door="portonem"] {
+  /* An evening gathering, rose-gold. */
+  --interior: radial-gradient(70% 55% at 50% 82%, #ffe4c8 0%, #f0b98e 30%, #c47852 66%, #6e3822 100%);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Closed, at rest: the leaves over the opening, the open state and interior hidden. */
+  .pt3-door[data-openable] {
+    .pt3-door__leaf {
+      display: block;
+      transition:
+        transform 1600ms var(--ease-elegant),
+        opacity 420ms linear 1150ms;
+    }
+    .pt3-door__shade {
+      transition: opacity 1600ms var(--ease-elegant);
+    }
+    .pt3-door__open {
+      opacity: 0;
+      transition: opacity 700ms var(--ease-gentle) 900ms;
+    }
+    .pt3-door__interior::after {
+      opacity: 1;
+      transition: opacity 1400ms var(--ease-gentle) 200ms;
+    }
+    .pt3-door__interior {
+      scale: 1;
+      transition: scale 2600ms var(--ease-elegant);
+    }
+    .pt3-door__glow {
+      transition: opacity 1200ms var(--ease-gentle);
+    }
+  }
+  .pt3-door[data-swap] .pt3-door__frame {
+    transition: opacity 700ms var(--ease-gentle) 900ms;
+  }
+
+  /* Open (shown, or tapped open): the transition path. */
+  .pt3-door[data-openable][data-open="true"] {
+    .pt3-door__leaf--left {
+      transform: rotateY(var(--swing));
+      opacity: 0;
+    }
+    .pt3-door__leaf--right {
+      transform: rotateY(calc(-1 * var(--swing)));
+      opacity: 0;
+    }
+    .pt3-door__shade {
+      opacity: 0.38;
+    }
+    .pt3-door__open {
+      opacity: 1;
+    }
+    .pt3-door__interior::after {
+      opacity: 0;
+    }
+    .pt3-door__interior {
+      scale: 1.025;
+    }
+    .pt3-door__glow {
+      opacity: 1;
+    }
+  }
+  .pt3-door[data-swap][data-open="true"] .pt3-door__frame {
+    opacity: 0;
+  }
+  .pt3-door[data-motion="curtain"][data-open="true"] {
+    .pt3-door__leaf--left {
+      transform: scaleX(0.16) skewY(-1.5deg);
+    }
+    .pt3-door__leaf--right {
+      transform: scaleX(0.16) skewY(1.5deg);
+    }
+  }
+  /* Closing (tapped shut): the leaves come back at once, then swing to. */
+  .pt3-door[data-openable][data-open="false"] .pt3-door__leaf {
+    transition:
+      transform 1300ms var(--ease-elegant),
+      opacity 160ms linear;
+  }
+  .pt3-door[data-openable][data-open="false"] .pt3-door__open {
+    transition-delay: 0ms;
+    transition-duration: 300ms;
+  }
+
+  /* The scroll path: the doors open as the doorway rises from ~80% of the screen to its middle. */
+  @supports (animation-timeline: view()) {
+    .pt3-door[data-openable]:not([data-tapped]) {
+      .pt3-door__leaf,
+      .pt3-door__shade,
+      .pt3-door__open,
+      .pt3-door__interior,
+      .pt3-door__interior::after,
+      .pt3-door__glow {
+        animation-timeline: --pt3-door;
+        animation-fill-mode: both;
+        animation-range: cover 16% cover 50%;
+        transition: none;
+      }
+      .pt3-door__leaf--left {
+        animation-name: pt3-leaf-left;
+        animation-timing-function: cubic-bezier(0.42, 0, 0.3, 1);
+      }
+      .pt3-door__leaf--right {
+        animation-name: pt3-leaf-right;
+        animation-timing-function: cubic-bezier(0.42, 0, 0.3, 1);
+      }
+      .pt3-door__shade {
+        animation-name: pt3-door-shade;
+      }
+      .pt3-door__open {
+        animation-name: pt3-door-settle;
+      }
+      .pt3-door__interior {
+        animation-name: pt3-door-push;
+        animation-range: cover 20% cover 70%;
+      }
+      .pt3-door__interior::after {
+        animation-name: pt3-door-light;
+      }
+      .pt3-door__glow {
+        animation-name: pt3-door-glow;
+        animation-range: cover 4% cover 46%;
+      }
+    }
+    .pt3-door[data-swap]:not([data-tapped]) .pt3-door__frame {
+      animation: pt3-door-frame-out linear both;
+      animation-timeline: --pt3-door;
+      animation-range: cover 16% cover 50%;
+      transition: none;
+    }
+    .pt3-door[data-motion="curtain"]:not([data-tapped]) {
+      .pt3-door__leaf--left {
+        animation-name: pt3-curtain-left;
+        animation-timing-function: cubic-bezier(0.37, 0, 0.25, 1);
+      }
+      .pt3-door__leaf--right {
+        animation-name: pt3-curtain-right;
+        animation-timing-function: cubic-bezier(0.37, 0, 0.25, 1);
+      }
+    }
+    /* The church doors: a slower, more solemn opening. */
+    .pt3-door[data-door="nuptials"]:not([data-tapped]) :is(.pt3-door__leaf, .pt3-door__shade, .pt3-door__open),
+    .pt3-door[data-door="nuptials"]:not([data-tapped]) .pt3-door__interior::after {
+      animation-range: cover 14% cover 56%;
+    }
+  }
+}
+@keyframes pt3-leaf-left {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: rotateY(var(--swing)); opacity: 0; }
+}
+@keyframes pt3-leaf-right {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: rotateY(calc(-1 * var(--swing))); opacity: 0; }
+}
+@keyframes pt3-curtain-left {
+  0% { transform: scaleX(1) skewY(0deg); opacity: 1; }
+  55% { transform: scaleX(0.55) skewY(-1deg); }
+  82% { opacity: 1; }
+  100% { transform: scaleX(0.16) skewY(-1.5deg); opacity: 0; }
+}
+@keyframes pt3-curtain-right {
+  0% { transform: scaleX(1) skewY(0deg); opacity: 1; }
+  55% { transform: scaleX(0.55) skewY(1deg); }
+  82% { opacity: 1; }
+  100% { transform: scaleX(0.16) skewY(1.5deg); opacity: 0; }
+}
+@keyframes pt3-door-shade {
+  0% { opacity: 0; }
+  100% { opacity: 0.38; }
+}
+@keyframes pt3-door-settle {
+  0%, 62% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes pt3-door-frame-out {
+  0%, 62% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes pt3-door-light {
+  0%, 12% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes pt3-door-push {
+  0% { scale: 1; }
+  100% { scale: 1.025; }
+}
+@keyframes pt3-door-glow {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
 .pt3-ceremony__text {
   position: absolute;
 }
 .pt3-ceremony__text--right {
   text-align: right;
 }
+/* Ceremony: upright Didone title, the date beneath in Didone, the time in small capitals. */
 .pt3-ceremony__title {
-  font-size: calc(48 * var(--pt3-u));
-  line-height: 1.1;
+  font-family: var(--pt3-font-display);
+  font-size: calc(41 * var(--pt3-u));
+  line-height: 1.12;
+  color: var(--pt3-ink-display);
+}
+/* The slash in a two-part name ("Second Day / Portonem"): lighter, so the names lead. */
+.pt3-ceremony__slash {
+  font-size: 0.8em;
+  opacity: 0.7;
 }
 .pt3-ceremony__when {
-  margin-top: calc(6 * var(--pt3-u));
-  font-size: max(calc(25 * var(--pt3-u)), 11.5px);
-  line-height: 1.18;
+  margin-top: calc(8 * var(--pt3-u));
+  font-family: var(--pt3-font-display);
+  font-size: max(calc(23 * var(--pt3-u)), 10px);
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  color: var(--pt3-ink-text);
 }
 .pt3-ceremony__time {
-  font-size: 0.92em;
+  display: inline-block;
+  margin-top: calc(3 * var(--pt3-u));
+  font-size: max(calc(15.5 * var(--pt3-u)), 8.5px);
+  line-height: 1.3;
 }
 .pt3-ceremony__desc {
-  margin-top: calc(10 * var(--pt3-u));
-  font-size: max(calc(22.5 * var(--pt3-u)), 11px);
-  line-height: 1.24;
+  margin-top: calc(12 * var(--pt3-u));
+  font-size: max(calc(19.5 * var(--pt3-u)), 9px);
+  line-height: 1.5;
 }
+/* Venue in a firmer weight; the address beneath it quieter. */
 .pt3-ceremony__venue {
-  margin-top: calc(8 * var(--pt3-u));
-  font-size: max(calc(22.5 * var(--pt3-u)), 11px);
-  line-height: 1.24;
-  font-weight: 600;
+  margin-top: calc(10 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(19.5 * var(--pt3-u)), 9px);
+  line-height: 1.4;
+  color: var(--pt3-ink-display);
 }
 .pt3-ceremony__venue-line {
   display: block;
+}
+.pt3-sr + .pt3-ceremony__venue-line {
+  font-weight: 600;
+}
+.pt3-ceremony__venue-line + .pt3-ceremony__venue-line {
+  color: var(--pt3-ink-muted);
 }
 
 /* ----------------------------------------------------------------- transport */
@@ -715,21 +1222,44 @@
   text-align: right;
 }
 .pt3-leg__title {
-  font-size: calc(44 * var(--pt3-u));
-  line-height: 1.1;
+  font-family: var(--pt3-font-display);
+  font-size: calc(40 * var(--pt3-u));
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--pt3-ink-display);
 }
 .pt3-leg__for {
-  font-size: max(calc(23 * var(--pt3-u)), 11px);
-  line-height: 1.3;
+  margin-top: calc(4 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(19 * var(--pt3-u)), 9.5px);
+  line-height: 1.35;
+  color: var(--pt3-ink-muted);
 }
 .pt3-leg__body {
-  margin-top: calc(10 * var(--pt3-u));
-  font-size: max(calc(25 * var(--pt3-u)), 11.5px);
-  line-height: 1.16;
+  margin-top: calc(12 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(21 * var(--pt3-u)), 10.5px);
+  line-height: 1.4;
+  color: var(--pt3-ink-text);
+}
+.pt3-leg__when .pt3-label {
+  font-size: max(calc(15.5 * var(--pt3-u)), 8.5px);
+  line-height: 1.5;
+}
+.pt3-leg__date {
+  font-family: var(--pt3-font-display);
+  font-size: max(calc(22 * var(--pt3-u)), 11px);
+  letter-spacing: 0.015em;
+}
+.pt3-leg__time {
+  font-size: max(calc(19 * var(--pt3-u)), 9.5px);
+  letter-spacing: 0.03em;
 }
 .pt3-leg__note {
   margin-top: calc(8 * var(--pt3-u));
-  font-size: max(calc(22 * var(--pt3-u)), 11px);
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(19 * var(--pt3-u)), 9.5px);
+  color: var(--pt3-ink-muted);
 }
 
 /* ---------------------------------------------------------------------- rsvp */
@@ -775,19 +1305,20 @@
   padding: calc(68 * var(--pt3-u)) calc(16 * var(--pt3-u)) calc(250 * var(--pt3-u));
   text-align: center;
 }
-.pt3-rsvp__title {
-  font-size: calc(60 * var(--pt3-u));
-}
 .pt3-rsvp__note {
   max-width: 30em;
   margin: calc(18 * var(--pt3-u)) auto 0;
-  font-size: max(calc(25 * var(--pt3-u)), 13px);
-  line-height: 1.3;
+  font-size: max(calc(24 * var(--pt3-u)), 13px);
+  line-height: 1.6;
 }
 .pt3-rsvp__deadline {
   margin-top: calc(14 * var(--pt3-u));
-  font-size: max(calc(25 * var(--pt3-u)), 13px);
+  font-family: var(--pt3-font-text);
+  font-size: var(--pt3-fs-small);
   font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--pt3-ink-display);
 }
 .pt3-rsvp__form {
   margin-top: calc(34 * var(--pt3-u));
@@ -796,58 +1327,58 @@
 /* rsvp form: Portuguese stationery. Real px sizes (inputs ≥ 16px so iOS doesn't zoom). */
 .pt3-form {
   display: grid;
-  gap: clamp(14px, calc(26 * var(--pt3-u)), 22px);
+  gap: var(--pt3-s5);
   text-align: left;
-  font-family: var(--inv-body-font), var(--inv-heading-font), serif;
-  color: var(--pt3-ink);
+  font-family: var(--pt3-font-text);
+  color: var(--pt3-ink-text);
 }
 .pt3-form__field,
 .pt3-form__group {
   display: grid;
-  gap: 6px;
+  gap: var(--pt3-s2);
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 .pt3-form__label {
-  font-style: italic;
-  font-size: clamp(15px, calc(27 * var(--pt3-u)), 18px);
-  line-height: 1.25;
+  font-size: clamp(14px, calc(27 * var(--pt3-u)), 16px);
+  line-height: 1.4;
+  color: var(--pt3-ink-display);
 }
 .pt3-form__legend {
   padding: 0;
-  margin-bottom: 4px;
+  margin-bottom: var(--pt3-s1);
 }
 .pt3-form__hint {
   display: block;
+  margin-top: 2px;
   font-size: 13px;
-  font-style: italic;
-  line-height: 1.35;
-  color: rgb(22 57 176 / 0.78);
+  line-height: 1.45;
+  color: var(--pt3-ink-muted);
 }
 .pt3-form__input {
   box-sizing: border-box;
   width: 100%;
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid rgb(22 57 176 / 0.55);
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in oklab, var(--pt3-ink) 45%, transparent);
   border-radius: 2px;
   background: rgb(255 255 248 / 0.94);
-  box-shadow: inset 0 0 0 3px rgb(252 252 227 / 0.9), inset 0 0 0 4px rgb(22 57 176 / 0.12);
-  color: #142f8f;
-  font: 16px/1.3 var(--inv-body-font), serif;
+  box-shadow: inset 0 0 0 3px rgb(252 252 227 / 0.9), inset 0 0 0 4px color-mix(in oklab, var(--pt3-ink) 10%, transparent);
+  color: var(--pt3-ink-text);
+  font: 16px/1.4 var(--pt3-font-text);
 }
 .pt3-form__input::placeholder {
-  color: rgb(22 57 176 / 0.45);
-  font-style: italic;
+  color: var(--pt3-ink-muted);
+  opacity: 0.75;
 }
 .pt3-form__input:focus-visible {
   outline: 2px solid var(--pt3-ink);
   outline-offset: 1px;
 }
 .pt3-form__textarea {
-  min-height: 108px;
+  min-height: 112px;
   resize: vertical;
 }
 .pt3-form__select {
@@ -856,26 +1387,27 @@
 }
 .pt3-form__choices {
   display: grid;
-  gap: 8px;
+  gap: var(--pt3-s2);
 }
 .pt3-form__choice {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 8px 14px;
-  border: 1px solid rgb(22 57 176 / 0.45);
+  gap: var(--pt3-s3);
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid color-mix(in oklab, var(--pt3-ink) 38%, transparent);
   border-radius: 2px;
   background: rgb(255 255 248 / 0.9);
-  font-style: italic;
-  font-size: 16px;
+  font-size: 15.5px;
+  color: var(--pt3-ink-text);
   cursor: pointer;
   transition: background-color 200ms ease, border-color 200ms ease;
 }
 .pt3-form__choice:has(:checked) {
   border-color: var(--pt3-ink);
-  background: rgb(22 57 176 / 0.07);
+  background: color-mix(in oklab, var(--pt3-ink) 6%, transparent);
   box-shadow: inset 0 0 0 1px var(--pt3-ink);
+  color: var(--pt3-ink-display);
 }
 .pt3-form__choice:has(:focus-visible) {
   outline: 2px solid var(--pt3-ink);
@@ -889,40 +1421,42 @@
 }
 .pt3-form__error {
   font-size: 14px;
-  font-style: italic;
+  line-height: 1.45;
   color: #a3241b;
 }
 .pt3-form__alert {
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid rgb(163 36 27 / 0.4);
   background: rgb(255 244 240 / 0.95);
   color: #8a1f17;
   font-size: 15px;
+  line-height: 1.5;
 }
 .pt3-form__privacy {
   font-size: 13px;
-  font-style: italic;
-  line-height: 1.4;
-  color: rgb(22 57 176 / 0.78);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--pt3-ink-muted);
 }
 .pt3-form__submit {
   justify-self: center;
-  min-height: 48px;
-  padding: 0 34px;
-  border: 1px solid var(--pt3-ink);
+  min-height: 50px;
+  padding: 0 40px;
+  border: 1px solid var(--pt3-ink-display);
   border-radius: 2px;
   background: transparent;
-  box-shadow: inset 0 0 0 3px var(--pt3-page), inset 0 0 0 4px rgb(22 57 176 / 0.35);
-  color: var(--pt3-ink);
-  font: italic 17px/1 var(--inv-heading-font), serif;
-  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 3px var(--pt3-page), inset 0 0 0 4px color-mix(in oklab, var(--pt3-ink) 30%, transparent);
+  color: var(--pt3-ink-display);
+  font: 600 13.5px/1 var(--pt3-font-text);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   cursor: pointer;
   transition: background-color 250ms ease, color 250ms ease;
 }
 .pt3-form__submit:hover:not(:disabled) {
-  background: var(--pt3-ink);
+  background: var(--pt3-ink-display);
   color: var(--pt3-page);
-  box-shadow: inset 0 0 0 3px var(--pt3-ink), inset 0 0 0 4px rgb(252 252 227 / 0.5);
+  box-shadow: inset 0 0 0 3px var(--pt3-ink-display), inset 0 0 0 4px rgb(252 252 227 / 0.5);
 }
 .pt3-form__submit:disabled {
   cursor: progress;
@@ -930,36 +1464,47 @@
 }
 .pt3-form__status {
   display: grid;
-  gap: 8px;
-  padding: 18px 6px;
+  gap: var(--pt3-s2);
+  padding: var(--pt3-s5) var(--pt3-s2);
   text-align: center;
-  font-style: italic;
-  font-size: 16px;
+  font-size: 15.5px;
+  line-height: 1.6;
 }
 .pt3-form__status:focus {
   outline: none;
 }
 .pt3-form__status-title {
-  font-size: clamp(20px, calc(40 * var(--pt3-u)), 26px);
+  font-family: var(--pt3-font-display);
+  font-size: clamp(22px, calc(42 * var(--pt3-u)), 28px);
+  line-height: 1.2;
+  color: var(--pt3-ink-display);
 }
 .pt3-form__again {
   justify-self: center;
   min-height: 44px;
   border: 0;
   background: none;
-  color: inherit;
-  font: italic 15px var(--inv-heading-font), serif;
+  color: var(--pt3-ink-display);
+  font: 13px var(--pt3-font-text);
+  letter-spacing: var(--pt3-track-label);
+  text-transform: uppercase;
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration-color: var(--pt3-gold);
+  text-underline-offset: 0.45em;
   cursor: pointer;
 }
 
-/* -------------------------------------------------------------------- finale */
+/* -------------------------------------------------------------------- finale
+ * The PSD's closing composition; words placed in PSD units.
+ */
 
 .pt3-finale__title {
-  font-size: calc(45.9 * var(--pt3-u));
+  font-family: var(--pt3-font-display);
+  font-size: calc(44 * var(--pt3-u));
   line-height: 1.1;
+  letter-spacing: 0.012em;
   text-align: center;
+  color: var(--pt3-ink-display);
 }
 .pt3-monogram {
   position: absolute;
@@ -969,6 +1514,7 @@
 .pt3-monogram__amp {
   position: absolute;
   line-height: 1;
+  color: var(--pt3-ink-display);
 }
 /* Interlaced initials, as the PSD's G/B: the first high left, the second low right. */
 .pt3-monogram__a {
@@ -987,22 +1533,30 @@
   top: 41%;
   font-size: calc(54 * var(--pt3-u));
 }
+/* "Save the Date" between the corbels: small capitals over the date in upright Didone. */
 .pt3-finale__save {
   display: grid;
   justify-items: center;
+  gap: calc(6 * var(--pt3-u));
   text-align: center;
   /* Light behind the words where they cross the beadwork. */
   text-shadow: 0 0 calc(10 * var(--pt3-u)) rgb(252 252 227 / 0.9), 0 0 calc(3 * var(--pt3-u)) rgb(252 252 227 / 0.9);
 }
 .pt3-finale__save-label {
-  font-size: calc(35 * var(--pt3-u));
-  line-height: 1.15;
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(17 * var(--pt3-u)), 8.5px);
+  line-height: 1.3;
+  letter-spacing: var(--pt3-track-label);
+  text-transform: uppercase;
+  color: var(--pt3-ink-text);
 }
 .pt3-finale__save-date {
-  font-size: calc(40 * var(--pt3-u));
+  font-family: var(--pt3-font-display);
+  font-size: calc(34 * var(--pt3-u));
+  font-weight: 500;
   line-height: 1.15;
-  font-weight: 600;
-  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--pt3-ink-display);
 }
 .pt3-finale__signoff {
   display: grid;
@@ -1012,14 +1566,23 @@
 .pt3-finale__couple {
   font-size: calc(54 * var(--pt3-u));
   line-height: 1.1;
+  color: var(--pt3-ink-display);
 }
 .pt3-finale__closing {
-  margin-top: calc(24 * var(--pt3-u));
-  font-size: max(calc(26 * var(--pt3-u)), 13px);
+  margin-top: calc(22 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(25 * var(--pt3-u)), 12.5px);
+  line-height: 1.4;
+  color: var(--pt3-ink-text);
 }
 .pt3-finale__names {
-  margin-top: calc(6 * var(--pt3-u));
-  font-size: max(calc(28 * var(--pt3-u)), 13px);
+  margin-top: calc(8 * var(--pt3-u));
+  font-family: var(--pt3-font-text);
+  font-size: max(calc(18 * var(--pt3-u)), 9px);
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pt3-ink-text);
 }
 
 /* ------------------------------------------------------------ ambient motion
@@ -1104,8 +1667,34 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pt3 [data-reveal],
-  .pt3-door__open,
+  .pt3-door *,
+  .pt3-door *::after,
   .pt3-photo__img {
     transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------- story columns
+ * When the album is taller than the PSD, each upper column is its top piece drawn as a
+ * three-slice border image: the top slice (with its corner flourish) once, the seamless
+ * tile band repeated down ("round" keeps whole tiles), the foot hidden behind the lower
+ * piece. Fetched as the section nears (data-near), or at once without scripting.
+ */
+.pt3-story__column {
+  position: absolute;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--top) * var(--pt3-u)) var(--pt3-u) calc(var(--bottom) * var(--pt3-u));
+  border-image-slice: var(--top) 1 var(--bottom) fill;
+  border-image-width: calc(var(--top) * var(--pt3-u)) var(--pt3-u) calc(var(--bottom) * var(--pt3-u));
+  border-image-repeat: stretch round;
+}
+.pt3-story__column[data-near] {
+  border-image-source: var(--src);
+}
+@media (scripting: none) {
+  .pt3-story__column {
+    border-image-source: var(--src);
   }
 }

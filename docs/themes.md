@@ -186,10 +186,16 @@ Portuguese v1/v2 stay as provisional mocks until their fixtures move (`ines-toma
 - **Ceremonies.** The PSD's staircase is scaled by 1.3 about the column centre, because the brief's ceremony copy is
   about twice the PSD's and the PSD leaves only ~140–250px beside each flight. Flights keep their proportions,
   and doors keep their PSD size. Doors are chosen by event kind (Roce, the church, the reception), with the rest in
-  the PSD's order; more than six ceremonies repeat the rhythm. Open states are laid over the closed art inside a
-  measured opening box (the handoff's pairs are aligned but regenerated, so whole-image crossfades would move the
-  flowers), revealed from the seam; a tap toggles them. Flights unfold with the scroll (CSS scroll-driven
-  animation, or a timed reveal where unsupported).
+  the PSD's order; more than six ceremonies repeat the rhythm. The staircase is always whole (no unfold); a
+  champagne light masked to the tiles travels down each flight with the scroll (`pt3-stair-light`, keyframes along the
+  flight's curve, screen-blended). Doorways are layered by the pipeline ("door layers" in `stepArt`): each open pair
+  shares the closed image's canvas (`cropAs`), the doorway is a measured arched shape (`doorway`) minus whatever
+  looks the same in both images (flowers, tassels, lamps stay with the frame), giving `-frame.webp` + `-leaves.webp`
+  + an open overlay with a see-through opening. The leaves swing on their hinges in perspective (Portonem's curtains
+  gather), a warm per-ceremony interior light rises behind them, and the painted open state settles in: scroll-linked
+  (view timeline, `cover 16%–50%`), with an IntersectionObserver/transition fallback; a tap toggles. Reduced motion
+  or no script: open and still. The interior is a slot for per-ceremony scene artwork when it exists.
+  Rebuild single files with `node scripts/design-assets/portuguese-v3.mjs art --only=<id>,<id>`.
 - **Content it reads** (all optional, additive to the shared contract): `story.chapters` (up to three are shown,
   one per porcelain frame, with photos from the gallery in order, or a monogram placeholder), `transport`,
   `locationLine`, `eventTimeLabels` ("Following the Roce ceremony") and `rsvpDeadline` (enforced by the server

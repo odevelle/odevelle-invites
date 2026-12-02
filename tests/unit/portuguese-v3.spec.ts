@@ -66,6 +66,9 @@ test.describe("Portuguese v3 · the couple", () => {
       ["Friendship", undefined],
       ["The Proposal", "20 October 2024"],
     ]);
+    // One photo per chapter, in gallery order.
+    expect(chapters(view, view.media.gallery).map((c) => c.photo?.url)).toEqual([1, 2, 3].map((n) => `/fixtures/aa9757e1-cb64-4940-b2fb-e1490fa23a4b/gallery/story-${n}.webp`));
+    expect(chapters(view, view.media.gallery).every((c) => c.photo?.alt && c.photo.blurDataUrl)).toBe(true);
     expect(transport(view, true).map((t) => [t.title, t.forName, t.lines.join(", "), t.departure.date, t.departure.time])).toEqual([
       ["Groom’s Side", "Ryan Fernandes", "Near St. Anthony Chapel, Aquem, Goa", "14 February 2027", "3:00 PM"],
       ["Bride’s Side", "Natasha Dsouza", "Near O’Cuzenero, Chandor, Goa", "14 February 2027", "2:40 PM"],
@@ -127,8 +130,14 @@ test.describe("asset manifest", () => {
   });
 
   test("open/closed doorways come in pairs", () => {
-    for (const k of ["jevon", "nuptials", "reception"]) {
+    for (const k of ["doce", "jevon", "nuptials", "reception"]) {
       expect(manifest.assets.find((a) => a.id === `${k}-door-closed`)?.pairedAssetId).toBe(`${k}-door-open`);
+    }
+    expect(manifest.assets.find((a) => a.id === "roce-palm-door")?.pairedAssetId).toBe("roce-palm-open");
+    // Each open state is the same size as its closed partner, so the two stay registered.
+    for (const a of manifest.assets.filter((x) => "state" in x && x.state === "open")) {
+      const closed = manifest.assets.find((x) => x.id === a.pairedAssetId)!;
+      expect([a.width, a.height], a.id).toEqual([closed.width, closed.height]);
     }
     expect(manifest.assets.find((a) => a.id === "portonem-curtain-closed")?.pairedAssetId).toBe("portonem-curtain-open");
   });

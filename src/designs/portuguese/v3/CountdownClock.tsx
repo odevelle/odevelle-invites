@@ -52,7 +52,7 @@ export function CountdownClock({ target, dayEnds }: { target: string; dayEnds: s
   if (phase === "today" || phase === "after") {
     return (
       <div ref={ref} className="pt3-clock" data-countdown-ready="true" data-phase={phase}>
-        <p className="pt3-italic pt3-clock__message" style={centred(360, 216, 520)} role="status">
+        <p className="pt3-clock__message" style={centred(360, 216, 520)} role="status">
           {phase === "today" ? "Today is our special day!" : "And so our forever begins."}
         </p>
       </div>

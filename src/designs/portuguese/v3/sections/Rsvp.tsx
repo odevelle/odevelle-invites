@@ -44,21 +44,21 @@ export function Rsvp({ note, deadline, form }: { note?: string; deadline?: strin
         </div>
 
         <div className="pt3-rsvp__content">
-          <h2 id="pt3-rsvp-title" className="pt3-italic pt3-title pt3-rsvp__title" data-reveal="rise">
+          <h2 id="pt3-rsvp-title" className="pt3-title pt3-rsvp__title" data-reveal="rise">
             RSVP
           </h2>
           {note && (
-            <p className="pt3-italic pt3-rsvp__note" data-reveal="rise" style={{ "--pt3-d": "120ms" } as CSSProperties}>
+            <p className="pt3-body pt3-rsvp__note" data-reveal="rise" style={{ "--pt3-d": "120ms" } as CSSProperties}>
               {note}
             </p>
           )}
           {deadline && (
-            <p className="pt3-italic pt3-rsvp__deadline" data-reveal="rise" style={{ "--pt3-d": "200ms" } as CSSProperties}>
+            <p className="pt3-rsvp__deadline" data-reveal="rise" style={{ "--pt3-d": "200ms" } as CSSProperties}>
               Kindly respond by {deadline}.
             </p>
           )}
           <div className="pt3-rsvp__form" data-reveal="rise" style={{ "--pt3-d": "300ms" } as CSSProperties}>
-            {form ? <RsvpForm slug={form.slug} hostsLine={form.hostsLine} rsvp={form.rsvp} classes={rsvpClasses} /> : <p className="pt3-italic pt3-rsvp__note">Replies will open soon.</p>}
+            {form ? <RsvpForm slug={form.slug} hostsLine={form.hostsLine} rsvp={form.rsvp} classes={rsvpClasses} /> : <p className="pt3-body pt3-rsvp__note">Replies will open soon.</p>}
           </div>
         </div>
       </div>

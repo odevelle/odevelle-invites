@@ -4,16 +4,27 @@ import type { Asset, Placement } from "./assets";
 
 /*
  * Layout in PSD units. The design is a 720px-wide portrait column; `--pt3-u` is one PSD
- * pixel (the column width ÷ 720). The column is the full width on phones and a centred
- * portrait card on tablets and desktops (theme.css), so every position and size here
+ * pixel (the column width ÷ 720). The column is the full width on phones and upright tablets
+ * and a centred portrait card on desktops and landscape tablets (theme.css), so every position and size here
  * is the number read off the PSD and scales as one piece: nothing reflows between widths.
  */
 
 /** A length of `n` PSD pixels. */
 export const u = (n: number) => `calc(${n} * var(--pt3-u))`;
 
-/** next/image `sizes` for something `w` PSD pixels wide (the column is ≤ 720px from 768px up). */
-export const sizesFor = (w: number) => `(min-width: 768px) ${Math.round(w)}px, ${(w / 7.2).toFixed(2)}vw`;
+/**
+ * Upright screens 768px and wider (iPads and other tablets held upright): the column is the full
+ * width, as on phones, rather than the centred card of landscape screens. Decided by the screen's
+ * shape alone, as Royal Luxury decides by width: no device or pointer check, so an iPad with a
+ * trackpad, or the iOS Simulator, gets it too. Must match theme.css's media query.
+ */
+export const TABLET_PORTRAIT = "(min-width: 768px) and (orientation: portrait)";
+
+/** next/image `sizes` for something `w` PSD pixels wide (full width on phones and upright tablets, else the column is ≤ 720px). */
+export const sizesFor = (w: number) => {
+  const vw = `${(w / 7.2).toFixed(2)}vw`;
+  return `${TABLET_PORTRAIT} ${vw}, (min-width: 768px) ${Math.round(w)}px, ${vw}`;
+};
 
 /** Absolute box in PSD units, relative to the section's top-left. */
 export function box(x: number, y: number, w?: number, h?: number): CSSProperties {

@@ -30,40 +30,40 @@ export function Finale({ monogram, dateLine, coupleLine, closing, fullNames }: {
             <Art asset={palm} at={placement(palm, role)} origin={ORIGIN} className={`pt3-palm pt3-palm--${role}`} data-reveal="fade" style={delay(150)} />
           </div>
         ))}
-        <h2 id="pt3-finale-title" className="pt3-italic pt3-finale__title" style={centred(360, 50, 460)} data-reveal="rise">
+        <h2 id="pt3-finale-title" className="pt3-finale__title" style={centred(360, 50, 460)} data-reveal="rise">
           See you there!
         </h2>
         <Art asset={balcony} at={placement(balcony)} origin={ORIGIN} className="pt3-balcony" data-reveal="balcony" style={delay(250)} alt={balcony.description} />
         <div className="pt3-monogram" style={{ ...box(plaqueAt.x, plaqueAt.y - ORIGIN, plaqueAt.w, plaqueAt.h), ...delay(1300) }} data-reveal="monogram" role="img" aria-label={`Monogram ${monogram}`}>
           <Art asset={plaque} at={{ ...plaqueAt, x: 0, y: 0 }} />
-          <span className="pt3-italic pt3-monogram__a" aria-hidden="true">
+          <span className="pt3-script pt3-monogram__a" aria-hidden="true">
             {a}
           </span>
-          <span className="pt3-italic pt3-monogram__amp" aria-hidden="true">
+          <span className="pt3-script pt3-monogram__amp" aria-hidden="true">
             &amp;
           </span>
-          <span className="pt3-italic pt3-monogram__b" aria-hidden="true">
+          <span className="pt3-script pt3-monogram__b" aria-hidden="true">
             {b}
           </span>
         </div>
         {dateLine && (
           <p className="pt3-finale__save" style={{ ...centred(360, 848, 420), ...delay(900) }} data-reveal="rise">
-            <span className="pt3-italic pt3-finale__save-label">Save the Date</span>
-            <span className="pt3-plain pt3-finale__save-date">{dateLine}</span>
+            <span className="pt3-finale__save-label">Save the Date</span>
+            <span className="pt3-finale__save-date">{dateLine}</span>
           </p>
         )}
       </div>
 
       <div className="pt3-finale__signoff" style={centred(360, 985, 600)} data-reveal-group>
-        <p className="pt3-italic pt3-finale__couple" data-reveal="rise">
+        <p className="pt3-script pt3-finale__couple" data-reveal="rise">
           {coupleLine}
         </p>
         {closing && (
-          <p className="pt3-italic pt3-finale__closing" data-reveal="rise" style={delay(150)}>
+          <p className="pt3-finale__closing" data-reveal="rise" style={delay(150)}>
             {closing}
           </p>
         )}
-        <p className="pt3-plain pt3-finale__names" data-reveal="rise" style={delay(260)}>
+        <p className="pt3-finale__names" data-reveal="rise" style={delay(260)}>
           {fullNames}
         </p>
       </div>

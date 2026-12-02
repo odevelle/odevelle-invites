@@ -25,7 +25,7 @@ export function Transport({ legs }: { legs: TransportLeg[] }) {
       <div data-reveal-group>
         <Art asset={corner} at={placement(corner, "left")} data-reveal="from-left" />
         <Art asset={corner} at={placement(corner, "right")} data-reveal="from-right" />
-        <h2 id="pt3-transport-title" className="pt3-italic pt3-title" style={{ ...centred(360, 92, 400), ...delay(200) }} data-reveal="rise">
+        <h2 id="pt3-transport-title" className="pt3-title" style={{ ...centred(360, 92, 400), ...delay(200) }} data-reveal="rise">
           Transport
         </h2>
       </div>
@@ -47,15 +47,15 @@ export function Transport({ legs }: { legs: TransportLeg[] }) {
                 </div>
               </div>
               <div className={`pt3-leg__text pt3-leg__text--${side ? "right" : "left"}`} style={box(textX, f.y + 2, side ? 270 : 296)}>
-                <h3 className="pt3-italic pt3-leg__title" data-reveal="rise" style={delay(450)}>
+                <h3 className="pt3-leg__title" data-reveal="rise" style={delay(450)}>
                   {leg.title}
                 </h3>
                 {leg.forName && (
-                  <p className="pt3-plain pt3-leg__for" data-reveal="rise" style={delay(520)}>
+                  <p className="pt3-leg__for" data-reveal="rise" style={delay(520)}>
                     {leg.forName}
                   </p>
                 )}
-                <p className="pt3-italic pt3-leg__body" data-reveal="rise" style={delay(600)}>
+                <p className="pt3-leg__body" data-reveal="rise" style={delay(600)}>
                   <span className="pt3-sr">Pick-up: </span>
                   {leg.lines.map((l, k) => (
                     <span key={k} className="pt3-block">
@@ -64,12 +64,12 @@ export function Transport({ legs }: { legs: TransportLeg[] }) {
                     </span>
                   ))}
                 </p>
-                <p className="pt3-italic pt3-leg__body pt3-leg__when" data-reveal="rise" style={delay(700)}>
-                  <span className="pt3-block">Departure</span>
-                  <span className="pt3-block pt3-plain">{leg.departure.date}</span>
-                  <span className="pt3-block pt3-plain">{leg.departure.time}</span>
+                <p className="pt3-leg__body pt3-leg__when" data-reveal="rise" style={delay(700)}>
+                  <span className="pt3-block pt3-label">Departure</span>
+                  <span className="pt3-block pt3-leg__date">{leg.departure.date}</span>
+                  <span className="pt3-block pt3-leg__time">{leg.departure.time}</span>
                 </p>
-                {leg.note && <p className="pt3-italic pt3-leg__note">{leg.note}</p>}
+                {leg.note && <p className="pt3-leg__note">{leg.note}</p>}
                 {leg.mapHref && (
                   <a className="pt3-link" href={leg.mapHref} target="_blank" rel="noopener noreferrer">
                     Directions<span className="pt3-sr"> to the pick-up point (opens Google Maps)</span>

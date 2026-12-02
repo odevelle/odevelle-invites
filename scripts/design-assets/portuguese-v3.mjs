@@ -5,6 +5,8 @@
  *
  *   node scripts/design-assets/portuguese-v3.mjs              # every step
  *   node scripts/design-assets/portuguese-v3.mjs psd art      # selected steps
+ *   node scripts/design-assets/portuguese-v3.mjs art --only=doce-door-open,roce-palm-open
+ *                                                             # rebuild just these art files
  *
  * Input:  design-sources/portuguese/handoff/ (not in git: too large, never served)
  *           Port-Goa - Invite.psd   the design (artboards 1, 5 and 6 are the page)
@@ -197,20 +199,23 @@ const ASSETS = [
   { id: "story-azulejo-border-bottom-left", file: "story/story-azulejo-border-bottom-left.webp", from: { psd: 32, keyWhite: true }, section: "story", category: "azulejo", description: "Left azulejo tile column with a corner flourish, lower half", place: [[32, "Layer 4 copy 2", "main"]] },
   { id: "story-azulejo-border-bottom-right", file: "story/story-azulejo-border-bottom-right.webp", from: { psd: 33, keyWhite: true }, section: "story", category: "azulejo", description: "Right azulejo tile column with a corner flourish, lower half", place: [[33, "Layer 4 copy 3", "main"]] },
   { id: "porcelain-blue-floral-oval-frame", file: "story/porcelain-blue-floral-oval-frame.webp", from: H("Blue Floral Scalloped Porcelain Plate.png"), orient: { rot: 270 }, section: "story", category: "porcelain", description: "Upright oval scalloped porcelain platter with blue floral rim (first chapter photo frame)", place: [[37, "Blue Floral Scalloped Porcelain Plate", "main", { opening: { psdLayer: "Shape 2 copy", x: 120, y: 1105, w: 220, h: 343, shape: "ellipse" } }]] },
-  { id: "porcelain-antique-gold-plate-frame", file: "story/porcelain-antique-gold-plate-frame.webp", from: H("Ornate Gold Filigree Porcelain Plate.png"), section: "story", category: "porcelain", description: "Round porcelain plate with antique gold filigree (second chapter photo frame)", place: [[39, "Ornate Gold Filigree Porcelain Plate", "main", { opening: { psdLayer: "Shape 2 copy 2", x: 337, y: 1549, w: 251, h: 251, shape: "ellipse" } }]] },
+  // 2026-12-02: the designer's upright oval replaces the PSD's round plate; placed as an oval like its neighbours, at the round plate's height (PSD centre y 1675.5), moved right to 20 u from the tile column (inner edge 672) so the chapter's words have room.
+  { id: "porcelain-antique-gold-plate-frame", file: "story/porcelain-antique-gold-plate-frame.webp", from: H("Gold Filigree Oval Porcelain Plate.png"), section: "story", category: "porcelain", description: "Upright oval porcelain platter with antique gold filigree (second chapter photo frame)", place: [[39, "Ornate Gold Filigree Porcelain Plate", "main", { x: 352, y: 1465, w: 300, h: 421, opening: { measured: "inner gold rim of the oval", x: 402, y: 1522, w: 194, h: 298, shape: "ellipse" } }]] },
   { id: "porcelain-pink-rococo-oval-frame", file: "story/porcelain-pink-rococo-oval-frame.webp", from: H("Ornate Pink Rococo Porcelain Plate.png"), orient: { rot: 90 }, section: "story", category: "porcelain", description: "Upright oval pink rococo porcelain platter with pearl beading (third chapter photo frame)", place: [[44, "Ornate Pink Rococo Porcelain Plate", "main", { opening: { psdLayer: "Shape 2", x: 122, y: 1914, w: 208, h: 301, shape: "ellipse" } }]] },
   { id: "decor-azulejo-tile-strip", file: "decorations/decor-azulejo-tile-strip.webp", from: H("Portuguese Azulejo Tile Strip.png"), orient: { rot: 270 }, fit: "fill", section: "story, ceremonies", category: "azulejo", description: "Horizontal band of hand-painted blue and yellow azulejo tiles", place: [[83, "Portuguese Azulejo Tile Strip", "main", { role: "after-story" }], [84, "Portuguese Azulejo Tile Strip copy", "main", { role: "after-ceremonies" }]] },
   // Section 06: ceremonies
-  { id: "doce-door-closed", file: "ceremonies/doce/ceremony-doce-door-closed.webp", from: H("WhatsApp Image 2026-11-28 at 3.00.41 AM.png"), section: "ceremonies", category: "architecture", state: "closed", description: "Carved wooden Portuguese double door in a terracotta arch, with potted bougainvillea", place: [[51, "WhatsApp Image 2026-11-28 at 3.00.41 AM", "main", { ceremony: 1 }]] },
-  { id: "roce-palm-door", file: "ceremonies/roce/ceremony-roce-palm-door.webp", from: H("WhatsApp Image 2026-11-28 at 2.49.32 AM.png"), section: "ceremonies", category: "architecture", state: "closed", description: "Woven palm-leaf doorway with coconut shells, earthen pots, baskets and flowers", place: [[76, "WhatsApp Image 2026-11-28 at 2.49.32 AM", "main", { ceremony: 2 }]] },
+  { id: "doce-door-closed", file: "ceremonies/doce/ceremony-doce-door-closed.webp", from: H("WhatsApp Image 2026-11-28 at 3.00.41 AM.png"), section: "ceremonies", category: "architecture", state: "closed", pairedAssetId: "doce-door-open", description: "Carved wooden Portuguese double door in a terracotta arch, with potted bougainvillea", place: [[51, "WhatsApp Image 2026-11-28 at 3.00.41 AM", "main", { ceremony: 1 }]] },
+  { id: "doce-door-open", file: "ceremonies/doce/ceremony-doce-door-open.webp", from: { handoff: "ceremony-doce-door-open.png", cropAs: "WhatsApp Image 2026-11-28 at 3.00.41 AM.png" }, doorway: { x: 0.21, w: 0.56, top: 0.19, spring: 0.37, bottom: 0.885 }, openOf: "doce-door-closed", openingBox: { x: 0.2, y: 0.17, w: 0.6, h: 0.73 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "doce-door-closed", description: "The carved wooden doors swung open (only the door opening; laid over the closed state)", place: [] },
+  { id: "roce-palm-door", file: "ceremonies/roce/ceremony-roce-palm-door.webp", from: H("WhatsApp Image 2026-11-28 at 2.49.32 AM.png"), section: "ceremonies", category: "architecture", state: "closed", pairedAssetId: "roce-palm-open", description: "Woven palm-leaf doorway with coconut shells, earthen pots, baskets and flowers", place: [[76, "WhatsApp Image 2026-11-28 at 2.49.32 AM", "main", { ceremony: 2 }]] },
+  { id: "roce-palm-open", file: "ceremonies/roce/ceremony-roce-palm-open.webp", from: { handoff: "ceremony-roce-palm-open.png", cropAs: "WhatsApp Image 2026-11-28 at 2.49.32 AM.png" }, doorway: { x: 0.245, w: 0.51, top: 0.29, spring: 0.4, bottom: 0.93 }, openOf: "roce-palm-door", swap: true, fillBox: { x: 0.2, y: 0.1, w: 0.6, h: 0.86 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "roce-palm-door", description: "The woven palm-leaf doors swung open (the whole doorway; replaces the closed state)", place: [] },
   { id: "jevon-door-closed", file: "ceremonies/jevon/ceremony-jevon-door-closed.webp", from: H("file_0000000071b08208b3ae4647bbbc67e1 (1).webp"), section: "ceremonies", category: "architecture", state: "closed", pairedAssetId: "jevon-door-open", description: "Green Portuguese arched double door with glass panels and white flowers, closed", place: [[78, "file_0000000071b08208b3ae4647bbbc67e1 (1).webp", "main", { ceremony: 3 }]] },
-  { id: "jevon-door-open", file: "ceremonies/jevon/ceremony-jevon-door-open.webp", from: H("file_00000000d6a882089335a881aff49c48.png"), openOf: "jevon-door-closed", openingBox: { x: 0, y: 0, w: 1, h: 1 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "jevon-door-closed", description: "The green double door swung open (only the door opening; laid over the closed state)", place: [] },
+  { id: "jevon-door-open", file: "ceremonies/jevon/ceremony-jevon-door-open.webp", from: { handoff: "file_00000000d6a882089335a881aff49c48.png", cropAs: "file_0000000071b08208b3ae4647bbbc67e1 (1).webp" }, doorway: { x: 0.095, w: 0.71, top: 0.075, spring: 0.33, bottom: 0.985 }, seam: 0.472, openOf: "jevon-door-closed", openingBox: { x: 0, y: 0, w: 1, h: 1 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "jevon-door-closed", description: "The green double door swung open (only the door opening; laid over the closed state)", place: [] },
   { id: "nuptials-door-closed", file: "ceremonies/nuptials/ceremony-nuptials-door-closed.webp", from: H("file_00000000ea2882088e8b727f36ce11fa.png"), section: "ceremonies", category: "architecture", state: "closed", pairedAssetId: "nuptials-door-open", description: "Baroque church doorway with a cross, blue azulejo panels and white flowers; blue doors closed", place: [[79, "file_00000000ea2882088e8b727f36ce11fa", "main", { ceremony: 4 }]] },
-  { id: "nuptials-door-open", file: "ceremonies/nuptials/ceremony-nuptials-door-open.webp", from: H("file_00000000922482088f0c67fc5ae0defb (1).png"), openOf: "nuptials-door-closed", openingBox: { x: 0.24, y: 0.4, w: 0.52, h: 0.585 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "nuptials-door-closed", description: "The church's blue doors open (only the door opening; laid over the closed state)", place: [] },
+  { id: "nuptials-door-open", file: "ceremonies/nuptials/ceremony-nuptials-door-open.webp", from: { handoff: "file_00000000922482088f0c67fc5ae0defb (1).png", cropAs: "file_00000000ea2882088e8b727f36ce11fa.png" }, doorway: { x: 0.25, w: 0.495, top: 0.36, spring: 0.52, bottom: 0.975 }, doorShapeOnly: true, openOf: "nuptials-door-closed", openingBox: { x: 0.24, y: 0.4, w: 0.52, h: 0.585 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "nuptials-door-closed", description: "The church's blue doors open (only the door opening; laid over the closed state)", place: [] },
   { id: "reception-door-closed", file: "ceremonies/reception/ceremony-reception-door-closed.webp", from: H("file_000000003f4482088d46580754f5cf78.png"), section: "ceremonies", category: "architecture", state: "closed", pairedAssetId: "reception-door-open", description: "White colonnaded reception entrance with floral arch, candles and amber glass doors, closed", place: [[80, "file_000000003f4482088d46580754f5cf78", "main", { ceremony: 5 }]] },
-  { id: "reception-door-open", file: "ceremonies/reception/ceremony-reception-door-open.webp", from: H("file_0000000035408208898a0982fd0f5320.png"), openOf: "reception-door-closed", openingBox: { x: 0.32, y: 0.28, w: 0.36, h: 0.45 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "reception-door-closed", description: "The reception doors open onto a chandelier-lit hall (only the door opening; laid over the closed state)", place: [] },
+  { id: "reception-door-open", file: "ceremonies/reception/ceremony-reception-door-open.webp", from: { handoff: "file_0000000035408208898a0982fd0f5320.png", cropAs: "file_000000003f4482088d46580754f5cf78.png" }, doorway: { x: 0.335, w: 0.3, top: 0.32, spring: 0.43, bottom: 0.775 }, openOf: "reception-door-closed", openingBox: { x: 0.32, y: 0.28, w: 0.36, h: 0.45 }, section: "ceremonies", category: "architecture", state: "open", pairedAssetId: "reception-door-closed", description: "The reception doors open onto a chandelier-lit hall (only the door opening; laid over the closed state)", place: [] },
   { id: "portonem-curtain-closed", file: "ceremonies/portonem/ceremony-portonem-curtain-closed.webp", from: H("file_00000000802c820885a593bf536ba743.png"), section: "ceremonies", category: "textile", state: "closed", pairedAssetId: "portonem-curtain-open", description: "Wooden ceremonial frame with red drapes, white sheer curtain, lights and red-and-white roses, drawn", place: [[82, "file_00000000802c820885a593bf536ba743", "main", { ceremony: 6 }]] },
-  { id: "portonem-curtain-open", file: "ceremonies/portonem/ceremony-portonem-curtain-open.webp", from: H("file_000000005a688211a756987d9c2fd1ce.png"), openOf: "portonem-curtain-closed", openingBox: { x: 0.15, y: 0.17, w: 0.7, h: 0.82 }, section: "ceremonies", category: "textile", state: "open", pairedAssetId: "portonem-curtain-closed", description: "The white sheer curtains tied back (only the opening; laid over the drawn state)", place: [] },
+  { id: "portonem-curtain-open", file: "ceremonies/portonem/ceremony-portonem-curtain-open.webp", from: { handoff: "file_000000005a688211a756987d9c2fd1ce.png", cropAs: "file_00000000802c820885a593bf536ba743.png" }, doorway: { x: 0.235, w: 0.52, top: 0.31, spring: 0.31, bottom: 0.99 }, openOf: "portonem-curtain-closed", openingBox: { x: 0.15, y: 0.17, w: 0.7, h: 0.82 }, section: "ceremonies", category: "textile", state: "open", pairedAssetId: "portonem-curtain-closed", description: "The white sheer curtains tied back (only the opening; laid over the drawn state)", place: [] },
   { id: "azulejo-staircase", file: "ceremonies/staircase/ceremony-azulejo-staircase.webp", from: H("Portuguese Azulejo Curved Staircase (1).png"), fit: "fill", section: "ceremonies", category: "architecture", description: "Curved white staircase with blue azulejo risers and a painted cityscape on its side", place: [[72, "First  STairs copy", "main", { flight: 1 }], [77, "Second STairs", "main", { flight: 2, mirrored: true }], [73, "Third  STairs copy 2", "main", { flight: 3 }], [74, "Forth\\  STairs copy 3", "main", { flight: 4, mirrored: true }], [81, "Fifth  STairs copy 3", "main", { flight: 5 }]] },
   // Section 07: transport
   { id: "decor-azulejo-corner", file: "decorations/decor-azulejo-corner.webp", from: H("Portuguese Azulejo Corner Ornament.png"), section: "transport", category: "azulejo", description: "Cobalt azulejo corner bracket painted with tulips and blossoms", place: [[115, "Portuguese Azulejo Corner Ornament", "closing", { role: "left" }], [116, "Portuguese Azulejo Corner Ornament copy", "closing", { role: "right", mirrored: true }]] },
@@ -230,7 +235,9 @@ const ASSETS = [
 async function orientedOriginal(entry) {
   const src = path.join(HANDOFF, entry.from.handoff);
   let input = entry.from.keyWhite ? await whiteToAlpha(src) : await sharp(src).ensureAlpha().png().toBuffer();
-  const b = await onBox(input);
+  // `cropAs`: an open state drawn on the same canvas as its closed original takes the closed one's
+  // crop, so the two stay registered (their own visible boxes differ where the doors swing).
+  const b = await onBox(entry.from.cropAs ? await sharp(path.join(HANDOFF, entry.from.cropAs)).ensureAlpha().png().toBuffer() : input);
   let s = sharp(input).extract(b);
   if (entry.orient?.flip) s = s.flop();
   input = await s.png().toBuffer();
@@ -262,11 +269,195 @@ async function openOverlay(openBuf, closedBuf, w, h, box) {
   return { buf: sharp(out, { raw: { width: w, height: h, channels: 4 } }), box };
 }
 
+/**
+ * A whole-doorway open state, at the closed file's size, with its doorway (`box`, fractions of the
+ * image) filled with the page colour where the closed doors were, as the overlaid doors are: the
+ * staircase behind never shows through. Outside the box the outline stays its own.
+ */
+async function swapFill(openBuf, closedBuf, w, h, box) {
+  const o = await sharp(openBuf).resize(w, h, { fit: "fill", kernel: "lanczos3" }).ensureAlpha().raw().toBuffer();
+  const c = await sharp(closedBuf).resize(w, h, { fit: "fill" }).ensureAlpha().raw().toBuffer();
+  const [x0, x1, y0, y1] = [box.x * w, (box.x + box.w) * w, box.y * h, (box.y + box.h) * h].map(Math.round);
+  for (let y = Math.max(0, y0); y < Math.min(h, y1); y++)
+    for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) {
+      const i = (y * w + x) * 4;
+      const ao = o[i + 3] / 255, ab = c[i + 3] / 255;
+      const a = ao + ab * (1 - ao);
+      if (a <= ao) continue;
+      for (let k = 0; k < 3; k++) o[i + k] = Math.round((o[i + k] * ao + PAGE[k] * ab * (1 - ao)) / a);
+      o[i + 3] = Math.round(a * 255);
+    }
+  return o;
+}
+
+/* ------------------------------------------------------ door layers (hinged doors) */
+
+/** Square max (dilate) or min (erode) filter of radius r on a 0/1 mask, separable. */
+function morph(m, w, h, r, dilate) {
+  const pass = (src, horizontal) => {
+    const out = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        let v = dilate ? 0 : 1;
+        for (let k = -r; k <= r; k++) {
+          const xx = horizontal ? x + k : x, yy = horizontal ? y : y + k;
+          const s = xx < 0 || yy < 0 || xx >= w || yy >= h ? 0 : src[yy * w + xx];
+          if (dilate ? s : !s) { v = dilate ? 1 : 0; break; }
+        }
+        out[y * w + x] = v;
+      }
+    return out;
+  };
+  return pass(pass(m, true), false);
+}
+
+/** Keeps the largest 4-connected component of a 0/1 mask. */
+function largest(m, w, h) {
+  const label = new Int32Array(w * h);
+  let best = 0, bestSize = 0, n = 0;
+  const stack = [];
+  for (let p = 0; p < w * h; p++) {
+    if (!m[p] || label[p]) continue;
+    n++;
+    let size = 0;
+    stack.push(p);
+    label[p] = n;
+    while (stack.length) {
+      const q = stack.pop();
+      size++;
+      const x = q % w, y = (q / w) | 0;
+      for (const [xx, yy] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const r = yy * w + xx;
+        if (m[r] && !label[r]) { label[r] = n; stack.push(r); }
+      }
+    }
+    if (size > bestSize) { bestSize = size; best = n; }
+  }
+  const out = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p++) out[p] = label[p] === best ? 1 : 0;
+  return out;
+}
+
+/** Fills the holes of a 0/1 mask (background not reachable from the image border). */
+function fillHoles(m, w, h) {
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  for (let x = 0; x < w; x++) for (const y of [0, h - 1]) if (!m[y * w + x]) stack.push(y * w + x);
+  for (let y = 0; y < h; y++) for (const x of [0, w - 1]) if (!m[y * w + x]) stack.push(y * w + x);
+  while (stack.length) {
+    const q = stack.pop();
+    if (seen[q] || m[q]) continue;
+    seen[q] = 1;
+    const x = q % w, y = (q / w) | 0;
+    if (x > 0) stack.push(q - 1);
+    if (x < w - 1) stack.push(q + 1);
+    if (y > 0) stack.push(q - w);
+    if (y < h - 1) stack.push(q + w);
+  }
+  const out = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p++) out[p] = m[p] || !seen[p] ? 1 : 0;
+  return out;
+}
+
+/**
+ * Splits a closed doorway into its fixed architecture and its moving doors, so the doors can
+ * swing on their hinges in CSS (perspective rotation) instead of crossfading:
+ *  - the doorway: where the closed and open art differ inside `box` (the doors themselves:
+ *    closed leaves against the open state's see-through opening or swung leaves), closed up,
+ *    holes filled, largest piece kept;
+ *  - `frame`: the closed art with the doorway cut out (architecture, flowers, steps);
+ *  - `leaves`: the closed doors alone, cropped to the doorway (split at `seam` in CSS);
+ *  - the open overlay, without the page colour in its opening: the doorway's interior layer
+ *    shows through it.
+ * frame + leaves recompose the closed art exactly (complementary alpha).
+ */
+async function doorLayers(entry, closedBuf, openBuf, w, h) {
+  const c = await sharp(closedBuf).resize(w, h, { fit: "fill" }).ensureAlpha().raw().toBuffer();
+  const o = await sharp(openBuf).resize(w, h, { fit: "fill", kernel: "lanczos3" }).ensureAlpha().raw().toBuffer();
+  // The doorway's shape, measured off the closed art: a rectangle with an elliptical arch on top
+  // (`spring` = where the arch meets the sides; equal to `top` for a square opening).
+  const D = entry.doorway;
+  const shape = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const fy = y / h;
+    if (fy < D.top || fy > D.bottom) continue;
+    const half = fy >= D.spring ? D.w / 2 : (D.w / 2) * Math.sqrt(Math.max(0, 1 - ((D.spring - fy) / (D.spring - D.top)) ** 2));
+    const cx = D.x + D.w / 2;
+    for (let x = Math.max(0, Math.floor((cx - half) * w)); x < Math.min(w, Math.ceil((cx + half) * w)); x++) shape[y * w + x] = 1;
+  }
+  // Inside it, the doors are what differs between the closed and open art (the two share a
+  // canvas): flowers, tassels and lamps hanging in front look the same in both and stay with
+  // the frame, so they never swing with the doors.
+  const T = entry.doorThreshold ?? 110;
+  let m = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p++) {
+    if (!shape[p]) continue;
+    const i = p * 4;
+    if (c[i + 3] < 128) continue;
+    const d = o[i + 3] < 128 ? 999 : Math.abs(c[i] - o[i]) + Math.abs(c[i + 1] - o[i + 1]) + Math.abs(c[i + 2] - o[i + 2]);
+    if (d > T || entry.doorShapeOnly) m[p] = 1;
+  }
+  const r = Math.max(2, Math.round(w / 60));
+  m = morph(morph(m, w, h, r, true), w, h, r, false);
+  m = fillHoles(m, w, h);
+  for (let p = 0; p < w * h; p++) m[p] &= shape[p];
+  m = largest(m, w, h);
+
+  const soft = await sharp(Buffer.from(m.map((v) => v * 255)), { raw: { width: w, height: h, channels: 1 } }).blur(0.6).extractChannel(0).raw().toBuffer();
+  const frame = Buffer.from(c);
+  const leaves = Buffer.from(c);
+  let bx0 = w, by0 = h, bx1 = -1, by1 = -1;
+  for (let p = 0; p < w * h; p++) {
+    const a = c[p * 4 + 3], k = soft[p] / 255;
+    frame[p * 4 + 3] = Math.round(a * (1 - k));
+    leaves[p * 4 + 3] = Math.round(a * k);
+    if (m[p]) {
+      const x = p % w, y = (p / w) | 0;
+      if (x < bx0) bx0 = x;
+      if (x > bx1) bx1 = x;
+      if (y < by0) by0 = y;
+      if (y > by1) by1 = y;
+    }
+  }
+  bx0 = Math.max(0, bx0 - 2); by0 = Math.max(0, by0 - 2); bx1 = Math.min(w - 1, bx1 + 2); by1 = Math.min(h - 1, by1 + 2);
+  const lw = bx1 - bx0 + 1, lh = by1 - by0 + 1;
+  // The seam between the two leaves: the doorway's centre line (`seam` overrides, as a fraction of the image).
+  const seam = entry.seam ?? D.x + D.w / 2;
+  return {
+    frame: sharp(frame, { raw: { width: w, height: h, channels: 4 } }),
+    leaves: sharp(leaves, { raw: { width: w, height: h, channels: 4 } }).extract({ left: bx0, top: by0, width: lw, height: lh }),
+    leavesBox: { x: +(bx0 / w).toFixed(4), y: +(by0 / h).toFixed(4), w: +(lw / w).toFixed(4), h: +(lh / h).toFixed(4) },
+    seam: +seam.toFixed(4),
+    mask: m,
+  };
+}
+
+/** The open state over the doorway, its opening left see-through (no page colour), feathered at `box`. */
+async function openClear(openBuf, w, h, box) {
+  const o = await sharp(openBuf).resize(w, h, { fit: "fill", kernel: "lanczos3" }).ensureAlpha().raw().toBuffer();
+  const [x0, x1, y0, y1] = [box.x * w, (box.x + box.w) * w, box.y * h, (box.y + box.h) * h].map(Math.round);
+  const mask = Buffer.alloc(w * h);
+  for (let y = Math.max(0, y0); y < Math.min(h, y1); y++) for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) mask[y * w + x] = 255;
+  const feather = await sharp(mask, { raw: { width: w, height: h, channels: 1 } }).blur(Math.max(2, w / 80)).extractChannel(0).raw().toBuffer();
+  for (let p = 0; p < w * h; p++) o[p * 4 + 3] = Math.round((o[p * 4 + 3] * feather[p]) / 255);
+  return sharp(o, { raw: { width: w, height: h, channels: 4 } });
+}
+
 async function stepArt() {
-  for (const dir of new Set(ASSETS.map((a) => a.file.split("/")[0]))) rmSync(path.join(OUT, dir), { recursive: true, force: true });
+  // `--only=id,id`: rebuild just those files; every other entry keeps its file and manifest record.
+  const onlyArg = process.argv.find((a) => a.startsWith("--only="));
+  const only = onlyArg ? new Set(onlyArg.slice(7).split(",")) : null;
+  if (!only) for (const dir of new Set(ASSETS.map((a) => a.file.split("/")[0]))) rmSync(path.join(OUT, dir), { recursive: true, force: true });
   const manifest = [];
   const built = new Map();
   for (const entry of ASSETS) {
+    const keep = only && !only.has(entry.id) && previous.find((p) => p.id === entry.id);
+    // Kept: only what a rebuilt open state needs from its closed partner (pixels and size).
+    if (keep && !ASSETS.some((e) => only.has(e.id) && e.openOf === entry.id)) {
+      manifest.push({ ...keep, ...(entry.pairedAssetId && { pairedAssetId: entry.pairedAssetId }) });
+      continue;
+    }
     const placements = [];
     for (const [i, name, artboard, extra] of entry.place) placements.push(await placementOf(i, name, artboard, extra));
     const ref = placements[0] ?? manifest.find((m) => m.id === entry.openOf)?.placements[0];
@@ -315,7 +506,15 @@ async function stepArt() {
       s = sharp(await fillInterior(await s.ensureAlpha().raw().toBuffer(), w, h), { raw: { width: w, height: h, channels: 4 } });
     }
 
-    if (entry.openOf) {
+    if (entry.openOf && entry.swap) {
+      // A whole-doorway open state (redrawn, so its outline differs a little from the closed
+      // one's): the same canvas and size as the closed file; the closed art fades out beneath it.
+      const closed = built.get(entry.openOf);
+      w = closed.w;
+      h = closed.h;
+      s = sharp(await swapFill(input, closed.input, w, h, entry.fillBox), { raw: { width: w, height: h, channels: 4 } });
+      extraMeta = { openingBox: { x: 0, y: 0, w: 1, h: 1 }, swap: true };
+    } else if (entry.openOf) {
       const closed = built.get(entry.openOf);
       w = closed.w;
       h = closed.h;
@@ -324,8 +523,30 @@ async function stepArt() {
       extraMeta = { openingBox: o.box };
     }
 
+    if (keep) {
+      built.set(entry.id, { input, w, h, file: entry.file });
+      manifest.push({ ...keep, ...(entry.pairedAssetId && { pairedAssetId: entry.pairedAssetId }) });
+      continue;
+    }
+    if (entry.openOf) {
+      // Hinged doors: the frame, the leaves, and the open state with a see-through opening.
+      const closed = built.get(entry.openOf);
+      const L = await doorLayers(entry, closed.input, input, w, h);
+      const base = (suffix) => `${path.dirname(closed.file)}/${path.basename(closed.file).replace(/-(closed|door)\.webp$/, "")}-${suffix}.webp`;
+      const frameFile = base("frame");
+      const leavesFile = base("leaves");
+      await webp(L.frame, path.join(OUT, frameFile));
+      await webp(L.leaves, path.join(OUT, leavesFile));
+      if (!entry.swap) s = await openClear(input, w, h, entry.openingBox);
+      const lm = await sharp(path.join(OUT, leavesFile)).metadata();
+      extraMeta = {
+        ...extraMeta,
+        layers: { frame: frameFile, leaves: leavesFile, leavesWidth: lm.width, leavesHeight: lm.height, leavesBox: L.leavesBox, seam: L.seam },
+      };
+      console.log(`art: ${frameFile.padEnd(62)} + leaves ${lm.width}×${lm.height} at ${JSON.stringify(L.leavesBox)} seam ${L.seam}`);
+    }
     await webp(s, outFile);
-    built.set(entry.id, { input, w, h });
+    built.set(entry.id, { input, w, h, file: entry.file });
     const fileMeta = await sharp(outFile).metadata();
     manifest.push({
       id: entry.id,
@@ -366,17 +587,20 @@ async function stepArt() {
  *  - eq + curves: a little contrast and exposure; mids lifted, shadows held, highlights rolled
  *    off below clipping (the nameplate and sky stay detailed).
  *  - huesaturation, per colour range only, so the white curtains stay neutral:
- *    blue +0.18 and slightly deeper (shutters, tiles, birds); cyan +0.26 (the sky);
+ *    blue +0.18 and slightly deeper (shutters, tiles, birds); cyan −0.5 saturation, +0.26
+ *    intensity (the sky: lighter, so the words over it read; asked for on 2026-12-02);
  *    yellow +0.13, nudged warmer (the gold architecture); red/magenta +0.22 (bougainvillea and
  *    geraniums); green +0.14 (palms and garden).
- * Measured on reference frames: shutter saturation 0.73 → 0.84, sky 0.37 → 0.39 with luma
- * 208 → 215 (no clipping), curtains 0.14 → 0.13 (still white).
+ * Measured on reference frames: shutter saturation 0.73 → 0.78; the sky behind the verse
+ * saturation 0.65 → 0.39 and contrast with the cobalt ink 5.2 → 6.9 (behind the invitation
+ * lines 8.0); curtains still white (saturation 0.10).
  */
 const GRADE = [
   "eq=contrast=1.06:brightness=0.006:saturation=1.04",
   "curves=master='0/0 0.15/0.135 0.5/0.512 0.8/0.826 0.94/0.948 1/1'",
   "huesaturation=colors=b:saturation=0.18:intensity=-0.015:strength=1.3",
-  "huesaturation=colors=c:saturation=0.26:strength=1.3",
+  // The sky: paler and airier (not more saturated), so the cobalt words over it read clearly.
+  "huesaturation=colors=c:saturation=-0.5:intensity=0.26:strength=1.7",
   "huesaturation=colors=y:saturation=0.13:hue=-4:strength=1.2",
   "huesaturation=colors=r+m:saturation=0.22:strength=1.3",
   "huesaturation=colors=g:saturation=0.14:strength=1.2",

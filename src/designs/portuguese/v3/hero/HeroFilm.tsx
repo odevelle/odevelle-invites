@@ -13,8 +13,9 @@ import { useEffect, useRef } from "react";
  *   intro    waiting for the tap (the intro's first frame, the closed shutters, shows)
  *   playing  the 15 s intro: shutters → curtains → through the window → the birds bring the frame
  *   loop     the calm 9 s loop of the settled scene; the intro dissolves into it
- *   still    no film: reduced motion, a refused or stalled playback, or the guest scrolled on
- *            without opening (so the names are never left hidden behind closed shutters)
+ *   still    no film: reduced motion, or a refused or stalled playback
+ * While it waits ("intro"), the page is locked on the hero and nothing below shows (theme.css);
+ * the rest of the invitation arrives as the film starts.
  * The words appear on cue with the film (`data-cues`): the verse once the sky is in view
  * (7.6 s), the names once the frame has unfolded (13.3 s), then the rest.
  *
@@ -64,6 +65,19 @@ export function HeroFilm({ introSrc, loopSrc }: { introSrc: string; loopSrc: str
       if (next !== "intro" && next !== "playing") section.dataset.cues = ALL_CUES;
     };
     if (state !== "intro") return;
+    // Start at the top, whatever the browser restored: the rest of the page waits for the tap.
+    window.scrollTo(0, 0);
+    // Keep the waiting window filling the screen as it resizes or rotates (theme.css --pt3-cover).
+    const stage = section.querySelector<HTMLElement>(".pt3-hero__stage");
+    const fit = () => {
+      if (state !== "intro" || !stage?.offsetHeight) return;
+      const vh = window.innerHeight;
+      const h = stage.offsetHeight;
+      section.style.setProperty("--pt3-cover", String(Math.max(1, vh / h)));
+      section.style.setProperty("--pt3-lift", `${Math.min(0, (vh - h) / 2)}px`);
+    };
+    fit();
+    window.addEventListener("resize", fit);
 
     let raf = 0;
     let visible = true;
@@ -181,7 +195,8 @@ export function HeroFilm({ introSrc, loopSrc }: { introSrc: string; loopSrc: str
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
-        // Scrolled on without opening: settle on the finished scene, words and all.
+        // Off screen without opening (the page is locked, so only if something scrolled it anyway):
+        // settle on the finished scene, words and all, rather than leave the rest hidden.
         if (!visible && state === "intro") return setFilm("still");
         // Only a film that is already running pauses and resumes (the waiting intro never autoplays).
         const active = state === "playing" ? intro : state === "loop" ? loop : null;
@@ -197,6 +212,7 @@ export function HeroFilm({ introSrc, loopSrc }: { introSrc: string; loopSrc: str
 
     return () => {
       window.clearTimeout(startTimer);
+      window.removeEventListener("resize", fit);
       cancelAnimationFrame(raf);
       io.disconnect();
       intro.removeEventListener("playing", onPlaying);

@@ -560,8 +560,8 @@ const leelaArjunRecord = {
 /**
  * Portuguese v3 (released): the Portuguese Heritage design, with the brief's demonstration
  * content. Natasha (bride) and Ryan (groom) are fictional; venues, times and transport are
- * editable demo data, not confirmed arrangements. No photos yet: the story's porcelain
- * frames show their placeholders. No map links: none have been checked.
+ * editable demo data, not confirmed arrangements. Three demo photos, one per story chapter
+ * (gallery order = chapter order). No map links: none have been checked.
  */
 const NR_EVENTS = {
   doce: "d9416e57-f064-4806-a211-ef0e8024d494",
@@ -617,7 +617,7 @@ const natashaRyanRecord = {
   appearance: {
     palette: { primary: "#1639b0", secondary: "#c4633a", background: "#fcfce3", accent: "#b8892e" },
     headingFont: "bodoni-moda",
-    bodyFont: "bodoni-moda",
+    bodyFont: "libre-baskerville",
     scale: "standard",
   },
   designOptions: { intro: "video" },
@@ -632,7 +632,12 @@ const natashaRyanRecord = {
     { id: NR_EVENTS.reception, kind: "reception", title: "Reception", startsAt: "2027-02-14T18:30:00+05:30", endsAt: null, venueName: "Mushroom Garden", address: "Guidolim, Chandor, Goa", latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "Join us for an unforgettable evening of music, dancing, dinner, laughter, and celebration as we begin our beautiful journey together.", rsvpEnabled: true, sortOrder: 4 },
     { id: NR_EVENTS.portonem, kind: "party", title: "Second Day / Portonem", startsAt: "2027-02-15T19:30:00+05:30", endsAt: null, venueName: "Bride’s residence", address: "Zorivaddo, Aquem, Goa", latitude: null, longitude: null, mapUrl: null, dressCode: null, notes: "Keeping our Goan wedding traditions alive, we invite you to join us for Portonem, a joyful gathering with family and friends as our wedding celebrations continue.", rsvpEnabled: false, sortOrder: 5 },
   ],
-  media: [],
+  // The story's three chapters, in order (public/fixtures/{id}/gallery/; originals in design-sources/portuguese/demo-photos/).
+  media: [
+    { id: "3b0f6a2e-8c1d-4e57-9a63-1f2d7c4b8e01", kind: "gallery", path: "aa9757e1-cb64-4940-b2fb-e1490fa23a4b/gallery/story-1.webp", mimeType: "image/webp", width: 960, height: 1200, durationMs: null, alt: "Natasha and Ryan laughing under one umbrella on a rainy Goan street", blurDataUrl: "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoIAAoAAsBMJYwCdAEPAojriQAA/uU0k8fu6F9gnsRvfeuNNpwm7Dut0TcnZPSDZJX2rh1Llc4m9li8ZwwAAA==", sortOrder: 0 },
+    { id: "7e4c2d91-5a3b-4f08-b6c2-9d1e8a7f3c42", kind: "gallery", path: "aa9757e1-cb64-4940-b2fb-e1490fa23a4b/gallery/story-2.webp", mimeType: "image/webp", width: 960, height: 1200, durationMs: null, alt: "Natasha and Ryan walking together along a riverside wall at dusk", blurDataUrl: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoIAAoAAsBMJQBOgB5uvqmfwAD+rWtDue2cV0hA3CmXVIWUXdNTTa0CB4RznZv/SNF2VPtdJ7aPvrF1lJOtKBuvrcNukQ5AAAA=", sortOrder: 1 },
+    { id: "c9a15f37-2e6d-4b84-8f19-6a3b0d2e5f73", kind: "gallery", path: "aa9757e1-cb64-4940-b2fb-e1490fa23a4b/gallery/story-3.webp", mimeType: "image/webp", width: 960, height: 1200, durationMs: null, alt: "Ryan on one knee proposing to Natasha at a friend’s wedding, under fairy lights", blurDataUrl: "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoIAAoAAsBMJaACdAD0eya2AAD+2tOQ8y7nL3rq16FZIKWnraxp6aPstXBiY1EQDSNWbhG+T1VpbTKOeBNFBwe3AAA=", sortOrder: 2 },
+  ],
 } as const;
 
 /** One host, a birthday, Classic: the contract isn't wedding-shaped. */

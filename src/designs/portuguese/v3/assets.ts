@@ -32,6 +32,21 @@ export type Asset = {
   decorative: boolean;
   placements: Placement[];
   openingBox?: { x: number; y: number; w: number; h: number };
+  /** An open state that is the whole doorway (not just its opening): the closed art fades out beneath it. */
+  swap?: boolean;
+  /**
+   * Hinged doors (open states only): the closed art split into its fixed frame and its doors,
+   * so the doors can swing in CSS. `leavesBox` places the doors in the doorway image and `seam`
+   * is where the two leaves meet (fractions of the image).
+   */
+  layers?: {
+    frame: string;
+    leaves: string;
+    leavesWidth: number;
+    leavesHeight: number;
+    leavesBox: { x: number; y: number; w: number; h: number };
+    seam: number;
+  };
 };
 
 type ManifestAsset = (typeof manifest.assets)[number];
@@ -48,6 +63,11 @@ const byId = new Map<string, Asset>(
       decorative: a.decorative,
       placements: a.placements as Placement[],
       openingBox: "openingBox" in a ? (a.openingBox as Asset["openingBox"]) : undefined,
+      swap: "swap" in a && a.swap === true,
+      layers:
+        "layers" in a && a.layers
+          ? { ...(a.layers as NonNullable<Asset["layers"]>), frame: `${manifest.basePath}${(a.layers as { frame: string }).frame}`, leaves: `${manifest.basePath}${(a.layers as { leaves: string }).leaves}` }
+          : undefined,
     },
   ]),
 );

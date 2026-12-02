@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import { heroMedia } from "../assets";
-import { centred, box, delay, u } from "../layout";
+import { centred, box, delay, TABLET_PORTRAIT, u } from "../layout";
 import { HeroFilm } from "./HeroFilm";
 
 /*
@@ -29,7 +29,12 @@ export type HeroProps = {
   locationLine?: string;
 };
 
-const PICK_STATE = `(function(s){s.dataset.film=matchMedia("(prefers-reduced-motion: reduce)").matches?"still":"intro"})(document.currentScript.parentElement)`;
+// While waiting for the tap the page is locked at the top (theme.css), so a reload never restores
+// mid-page, and the closed window fills the screen, centred: --pt3-cover scales a hero shorter
+// than the screen up to its height; --pt3-lift raises a taller one (upright tablets) so the
+// window sits mid-screen. The column is the full width on phones and upright tablets, else
+// theme.css's portrait card. HeroFilm keeps both current.
+const PICK_STATE = `(function(s){var w=!matchMedia("(prefers-reduced-motion: reduce)").matches;s.dataset.film=w?"intro":"still";if(!w)return;if("scrollRestoration"in history){history.scrollRestoration="manual";scrollTo(0,0)}var vw=document.documentElement.clientWidth,vh=innerHeight,c=innerWidth<768||matchMedia(${JSON.stringify(TABLET_PORTRAIT)}).matches?vw:Math.min(vw,Math.max(440,Math.min(vh*0.5625,720))),h=c*16/9;s.style.setProperty("--pt3-cover",String(Math.max(1,vh/h)));s.style.setProperty("--pt3-lift",Math.min(0,(vh-h)/2)+"px")})(document.currentScript.parentElement)`;
 
 export function Hero({ film, scripture, names, parents, invitationLine, dateLine, locationLine }: HeroProps) {
   const [verse, ...rest] = scripture ? splitVerse(scripture.text) : [];
@@ -45,7 +50,7 @@ export function Hero({ film, scripture, names, parents, invitationLine, dateLine
           loading="eager"
           preload={!film}
           fetchPriority={film ? "auto" : "high"}
-          sizes="(min-width: 768px) 720px, 100vw"
+          sizes={`${TABLET_PORTRAIT} 100vw, (min-width: 768px) 720px, 100vw`}
           className="pt3-hero__still"
         />
         {film && (
@@ -57,7 +62,7 @@ export function Hero({ film, scripture, names, parents, invitationLine, dateLine
             alt=""
             preload
             fetchPriority="high"
-            sizes="(min-width: 768px) 720px, 100vw"
+            sizes={`${TABLET_PORTRAIT} 100vw, (min-width: 768px) 720px, 130vw`}
             className="pt3-hero__still pt3-film__poster"
           />
         )}
@@ -66,7 +71,7 @@ export function Hero({ film, scripture, names, parents, invitationLine, dateLine
         <div className="pt3-hero__words">
           {scripture && (
             <figure className="pt3-hero__verse" style={centred(360, 50, 340)} data-cue="quote">
-              <blockquote className="pt3-italic pt3-hero__quote">
+              <blockquote className="pt3-script pt3-hero__quote">
                 <p>
                   “{verse}
                   {rest.length > 0 && (
@@ -78,11 +83,11 @@ export function Hero({ film, scripture, names, parents, invitationLine, dateLine
                   ”
                 </p>
               </blockquote>
-              <figcaption className="pt3-italic pt3-hero__ref">{scripture.reference}</figcaption>
+              <figcaption className="pt3-hero__ref">{scripture.reference}</figcaption>
             </figure>
           )}
 
-          <h1 id="pt3-names" className="pt3-italic pt3-hero__names" style={centred(360, names.length > 1 ? 342 : 370, 540)} data-cue="names">
+          <h1 id="pt3-names" className="pt3-script pt3-hero__names" style={centred(360, names.length > 1 ? 342 : 370, 540)} data-cue="names">
             {names.map((n, i) => (
               <Fragment key={i}>
                 {i > 0 && (
@@ -100,7 +105,7 @@ export function Hero({ film, scripture, names, parents, invitationLine, dateLine
           {parents.slice(0, 2).map(
             (lines, i) =>
               lines && (
-                <p key={i} className={`pt3-italic pt3-hero__parents pt3-hero__parents--${i ? "right" : "left"}`} style={box(i ? 384 : 66, 526, 270)} data-cue="rest">
+                <p key={i} className={`pt3-hero__parents pt3-hero__parents--${i ? "right" : "left"}`} style={box(i ? 384 : 66, 526, 270)} data-cue="rest">
                   {lines.map((l, k) => (
                     <Fragment key={k}>
                       {k > 0 && <br />}
@@ -112,9 +117,9 @@ export function Hero({ film, scripture, names, parents, invitationLine, dateLine
           )}
 
           <div className="pt3-hero__invite" style={{ ...centred(360, 592, 360), ...delay(150) }} data-cue="rest">
-            {invitationLine && <p className="pt3-italic pt3-hero__line">{invitationLine}</p>}
-            {dateLine && <p className="pt3-plain pt3-hero__date">{dateLine}</p>}
-            {locationLine && <p className="pt3-italic pt3-hero__place">{locationLine}</p>}
+            {invitationLine && <p className="pt3-hero__line">{invitationLine}</p>}
+            {dateLine && <p className="pt3-hero__date">{dateLine}</p>}
+            {locationLine && <p className="pt3-hero__place">{locationLine}</p>}
           </div>
         </div>
 
@@ -133,7 +138,7 @@ export function Hero({ film, scripture, names, parents, invitationLine, dateLine
                   <circle className="pt3-open__ripple" cx="12" cy="12" r="6.5" />
                   <path d="M5.2 7.5a8.5 8.5 0 0 1 2.3-2.3M18.8 7.5a8.5 8.5 0 0 0-2.3-2.3M5.2 16.5a8.5 8.5 0 0 0 2.3 2.3M18.8 16.5a8.5 8.5 0 0 1-2.3 2.3" opacity="0.6" />
                 </svg>
-                <span className="pt3-italic">Tap to open</span>
+                <span>Tap to open</span>
               </span>
             </span>
           </button>

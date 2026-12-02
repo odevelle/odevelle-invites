@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { asset, placement, type Placement } from "../assets";
-import { Art, box, centred, delay, u } from "../layout";
+import { Art, box, centred, delay, sizesFor, u } from "../layout";
 import type { Chapter } from "../model";
 
 /*
@@ -20,18 +20,39 @@ const HEIGHT = 1638;
 /** Vertical space one chapter takes (PSD: frame tops 1045 → 1486 → 1858). */
 const ROW = 412;
 const BORDER_TOP_H = 608;
+/**
+ * Breathing room added below each chapter's frame (PSD units), so one chapter doesn't
+ * crowd the next or the tile strip. The layout is the PSD's; each chapter just moves down
+ * by the room above it. Three of them make 456 = two whole periods of the side columns'
+ * tile repeat (228), so the taller columns stay seamless.
+ */
+const AIR = [152, 152, 152];
+/** The top column pieces: rows 306–534 repeat seamlessly (a 228 PSD px tile period). */
+const COLUMN = { top: 306, bottom: 74 };
 
-type Slot = { frame: string; textX: number; textY: number; textW: number; align: "left" | "right" };
-const SLOTS: Slot[] = [
-  { frame: "porcelain-blue-floral-oval-frame", textX: 398, textY: 330, textW: 250, align: "left" },
-  { frame: "porcelain-antique-gold-plate-frame", textX: 40, textY: 756, textW: 234, align: "right" },
-  { frame: "porcelain-pink-rococo-oval-frame", textX: 388, textY: 1118, textW: 248, align: "left" },
-];
+/** The tile columns' inner edges (PSD x), and the space kept from them and from each plate. */
+const TILES = { left: 37, right: 672 };
+const GAP_TILES = 20;
+const GAP_PLATE = 30;
+const FRAMES = ["porcelain-blue-floral-oval-frame", "porcelain-antique-gold-plate-frame", "porcelain-pink-rococo-oval-frame"];
+
+/**
+ * A chapter's words take the room beside its plate, between the plate and the tile column,
+ * centred on the plate's height, always left-aligned (one reading edge, whichever side the
+ * plate is on).
+ */
+function textBox(at: Placement) {
+  const plateOnLeft = at.x + at.w / 2 < 360;
+  const x = plateOnLeft ? at.x + at.w + GAP_PLATE : TILES.left + GAP_TILES;
+  const right = plateOnLeft ? TILES.right - GAP_TILES : at.x - GAP_PLATE;
+  return { x, w: right - x, centreY: at.y + at.h / 2 - ORIGIN };
+}
 
 export function OurStory({ title, chapters, monogram }: { title: string; chapters: Chapter[]; monogram: string }) {
   const n = Math.min(3, chapters.length);
   const shift = (3 - n) * ROW;
-  const height = HEIGHT - shift;
+  const extra = AIR.slice(0, n).reduce((a, b) => a + b, 0);
+  const height = HEIGHT - shift + extra;
   const garland = asset("decor-pink-bougainvillea");
   const strip = asset("decor-azulejo-tile-strip");
   const stripAt = placement(strip, "after-story");
@@ -43,19 +64,30 @@ export function OurStory({ title, chapters, monogram }: { title: string; chapter
   const tr = border("story-azulejo-border-top-right");
   const bl = border("story-azulejo-border-bottom-left");
   const br = border("story-azulejo-border-bottom-right");
-  // With fewer chapters the upper columns are cut short where the lower ones begin.
-  const topVisible = Math.max(0, Math.min(BORDER_TOP_H, bl.at.y - shift - tl.at.y + 4));
+  // The upper columns run down to where the lower pieces begin: cut short with fewer
+  // chapters, extended by repeating their tile band when the album is taller.
+  const topVisible = Math.max(0, bl.at.y - shift + extra - tl.at.y + 4);
 
   return (
     <section data-section="story" className="pt3-sec pt3-story" aria-labelledby="pt3-story-title" style={{ height: u(height) }} data-ambient-scope>
       <div className="pt3-story__columns" aria-hidden="true">
-        {[tl, tr].map((b, i) => (
-          <div key={i} className="pt3-clip" style={box(b.at.x, b.at.y - ORIGIN, b.at.w, topVisible)}>
-            <Art asset={b.a} at={{ ...b.at, x: 0, y: 0 }} />
-          </div>
-        ))}
+        {[tl, tr].map((b, i) =>
+          topVisible > BORDER_TOP_H ? (
+            // Top slice once, the tile band repeated, foot under the lower piece (theme.css).
+            <div
+              key={i}
+              className="pt3-story__column"
+              data-lazy-bg
+              style={{ ...box(b.at.x, b.at.y - ORIGIN, b.at.w, topVisible), "--src": `url("${b.a.src}")`, "--top": COLUMN.top, "--bottom": COLUMN.bottom } as CSSProperties}
+            />
+          ) : (
+            <div key={i} className="pt3-clip" style={box(b.at.x, b.at.y - ORIGIN, b.at.w, topVisible)}>
+              <Art asset={b.a} at={{ ...b.at, x: 0, y: 0 }} />
+            </div>
+          ),
+        )}
         {[bl, br].map((b, i) => (
-          <Art key={i} asset={b.a} at={{ ...b.at, y: b.at.y - shift }} origin={ORIGIN} />
+          <Art key={i} asset={b.a} at={{ ...b.at, y: b.at.y - shift + extra }} origin={ORIGIN} />
         ))}
       </div>
 
@@ -65,30 +97,32 @@ export function OurStory({ title, chapters, monogram }: { title: string; chapter
             <Art asset={garland} at={placement(garland, role)} origin={ORIGIN} className={`pt3-garland pt3-garland--${i ? "b" : "a"}`} data-reveal="garland" style={delay(i * 180)} />
           </div>
         ))}
-        <h2 id="pt3-story-title" className="pt3-italic pt3-title" style={{ ...centred(360, 106, 420), ...delay(300) }} data-reveal="rise">
+        <h2 id="pt3-story-title" className="pt3-title" style={{ ...centred(360, 106, 420), ...delay(300) }} data-reveal="rise">
           {title}
         </h2>
       </div>
 
       <ol className="pt3-story__chapters">
         {chapters.slice(0, 3).map((c, i) => {
-          const slot = SLOTS[i];
-          const frame = asset(slot.frame);
-          const at = placement(frame);
+          const frame = asset(FRAMES[i]);
+          const dy = AIR.slice(0, i).reduce((a, b) => a + b, 0);
+          const psd = placement(frame);
+          const at = { ...psd, y: psd.y + dy, opening: psd.opening && { ...psd.opening, y: psd.opening.y + dy } };
+          const t = textBox(at);
           return (
             <li key={i} className="pt3-chapter" data-reveal-group>
               <Art asset={frame} at={at} origin={ORIGIN} className="pt3-porcelain" data-reveal="plate" />
               <Photo opening={at.opening!} chapter={c} monogram={monogram} />
-              <div className={`pt3-chapter__text pt3-chapter__text--${slot.align}`} style={box(slot.textX, slot.textY, slot.textW)}>
-                <h3 className="pt3-italic pt3-chapter__title" data-reveal="rise" style={delay(260)}>
+              <div className="pt3-chapter__text" style={box(t.x, t.centreY, t.w)}>
+                <h3 className="pt3-chapter__title" data-reveal="rise" style={delay(260)}>
                   {c.title}
                 </h3>
                 {c.date && (
-                  <p className="pt3-plain pt3-chapter__date" data-reveal="rise" style={delay(360)}>
+                  <p className="pt3-label pt3-chapter__date" data-reveal="rise" style={delay(360)}>
                     {c.date}
                   </p>
                 )}
-                <p className="pt3-italic pt3-chapter__body" data-reveal="rise" style={delay(460)}>
+                <p className="pt3-body pt3-chapter__body" data-reveal="rise" style={delay(460)}>
                   {c.body}
                 </p>
               </div>
@@ -97,13 +131,18 @@ export function OurStory({ title, chapters, monogram }: { title: string; chapter
         })}
       </ol>
 
-      <Art asset={strip} at={{ ...stripAt, y: stripAt.y - shift }} origin={ORIGIN} className="pt3-strip" />
+      <Art asset={strip} at={{ ...stripAt, y: stripAt.y - shift + extra }} origin={ORIGIN} className="pt3-strip" />
     </section>
   );
 }
 
 function Photo({ opening, chapter, monogram }: { opening: NonNullable<Placement["opening"]>; chapter: Chapter; monogram: string }) {
   const style: CSSProperties = { ...box(opening.x, opening.y - ORIGIN, opening.w, opening.h), ...delay(220) };
+  // The photo covers the oval, so it is drawn wider than the oval whenever it is less tall and
+  // narrow than it (a 4:5 portrait in a ~2:3 oval): ask for that drawn width, so phones get
+  // enough pixels, at a higher quality than the default (faces at small sizes show compression).
+  const p = chapter.photo;
+  const drawnW = p?.width && p.height ? Math.max(opening.w, (opening.h * p.width) / p.height) : opening.w;
   return (
     <div className="pt3-photo" style={style} data-reveal="photo">
       {chapter.photo ? (
@@ -111,7 +150,8 @@ function Photo({ opening, chapter, monogram }: { opening: NonNullable<Placement[
           src={chapter.photo.url}
           alt={chapter.photo.alt}
           fill
-          sizes={`(min-width: 768px) ${opening.w}px, ${(opening.w / 7.2).toFixed(1)}vw`}
+          sizes={sizesFor(drawnW)}
+          quality={90}
           className="pt3-photo__img"
           placeholder={chapter.photo.blurDataUrl ? "blur" : "empty"}
           blurDataURL={chapter.photo.blurDataUrl}
@@ -119,7 +159,7 @@ function Photo({ opening, chapter, monogram }: { opening: NonNullable<Placement[
       ) : (
         // Replaceable placeholder: porcelain-white with the couple's monogram, until photos are added.
         <span className="pt3-photo__placeholder" aria-hidden="true">
-          <span className="pt3-italic">{monogram}</span>
+          <span className="pt3-script">{monogram}</span>
         </span>
       )}
     </div>

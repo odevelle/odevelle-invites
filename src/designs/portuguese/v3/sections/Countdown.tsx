@@ -19,7 +19,7 @@ export function Countdown({ target, dayEnds }: { target: string; dayEnds: string
       <div data-reveal-group>
         <Art asset={panel} at={placement(panel)} origin={ORIGIN} data-reveal="fade" />
         <Art asset={frame} at={placement(frame)} origin={ORIGIN} data-reveal="frame" />
-        <h2 id="pt3-countdown-title" className="pt3-italic pt3-countdown__title" style={{ ...centred(360, 120, 460), ...delay(260) }} data-reveal="rise">
+        <h2 id="pt3-countdown-title" className="pt3-countdown__title" style={{ ...centred(360, 120, 460), ...delay(260) }} data-reveal="rise">
           Counting the days…
         </h2>
       </div>
